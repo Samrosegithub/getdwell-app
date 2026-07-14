@@ -59,12 +59,23 @@ async function fetchAcuityAppointments(email) {
   }
 }
 
+function loadSession() {
+  try {
+    const active = localStorage.getItem('wb_active_user');
+    if (!active) return {};
+    const saved = localStorage.getItem(`getdwell_user_${active}`);
+    if (!saved) return {};
+    return JSON.parse(saved);
+  } catch { return {}; }
+}
+
 export function AppProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [dog, setDog] = useState({});
-  const [walks, setWalks] = useState([]);
+  const session = loadSession();
+  const [user, setUser] = useState(session.user || null);
+  const [dog, setDog] = useState(session.dog || {});
+  const [walks, setWalks] = useState(session.walks || []);
   const [acuityLoading, setAcuityLoading] = useState(false);
-  const [acuityLinked, setAcuityLinked] = useState(false);
+  const [acuityLinked, setAcuityLinked] = useState(session.acuityLinked || false);
 
   function login(first, last) {
     const key = `getdwell_user_${last.toLowerCase()}`;
@@ -75,6 +86,7 @@ export function AppProvider({ children }) {
     setDog(data.dog || {});
     setWalks(data.walks || []);
     setAcuityLinked(data.acuityLinked || false);
+    localStorage.setItem('wb_active_user', last.toLowerCase());
     return true;
   }
 
@@ -91,6 +103,7 @@ export function AppProvider({ children }) {
     setWalks(finalWalks);
     setAcuityLinked(linked);
     setAcuityLoading(false);
+    localStorage.setItem('wb_active_user', last.toLowerCase());
     return { user: newUser, acuityLinked: linked };
   }
 
@@ -107,7 +120,7 @@ export function AppProvider({ children }) {
 
   function saveDog(dogData) { setDog(dogData); }
   function addWalk(walk) { setWalks(prev => [...prev, { ...walk, id: Date.now() }]); }
-  function logout() { setUser(null); setDog({}); setWalks([]); setAcuityLinked(false); }
+  function logout() { setUser(null); setDog({}); setWalks([]); setAcuityLinked(false); localStorage.removeItem('wb_active_user'); }
 
   useEffect(() => {
     if (!user) return;
