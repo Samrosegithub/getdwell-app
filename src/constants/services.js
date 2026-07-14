@@ -10,7 +10,7 @@ export const SERVICES = [
     features: ['Neighborhood route', 'GPS tracking', 'Post-walk update', 'Fresh water'],
   },
   {
-    id: 95709520,
+    id: 95715308,
     name: 'Explorer',
     duration: '60 min',
     price: 50,
@@ -21,7 +21,7 @@ export const SERVICES = [
     features: ['Parks & trail routes', 'Treats included', 'Photo updates', 'Priority scheduling'],
   },
   {
-    id: 95709520,
+    id: 95715366,
     name: 'Adventure',
     duration: '90 min',
     price: 70,
