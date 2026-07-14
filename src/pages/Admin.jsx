@@ -208,7 +208,7 @@ export default function Admin() {
 
         {/* Notification setup banner */}
         <div style={{ background: '#fff8e8', border: '1px solid #f0c040', borderRadius: 10, padding: '12px 16px', marginBottom: 20, fontSize: '0.85rem', color: '#7a5a00' }}>
-          <strong>📱 SMS Notifications:</strong> Add <code>NOTIFY_PHONE=+18479222361</code>, <code>TWILIO_SID</code>, <code>TWILIO_AUTH</code>, <code>TWILIO_FROM</code> to Render env vars — then set up a free cron at{' '}
+          <strong>📧 Walk Notifications:</strong> Add <code>NOTIFY_EMAIL</code> (your Gmail) + <code>NOTIFY_EMAIL_PASS</code> (Gmail app password) to Render env vars — then set up a free cron at{' '}
           <a href="https://cron-job.org" target="_blank" rel="noreferrer" style={{ color: '#7a5a00' }}>cron-job.org</a>{' '}
           to ping <code>GET https://walking-buddys-backend.onrender.com/cron/notify?key=wb-admin-2024</code> every 5 minutes.
         </div>
