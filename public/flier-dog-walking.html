@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GetDwell Dog Walking Flier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #eee; display: flex; justify-content: center; padding: 40px 20px; font-family: 'Open Sans', sans-serif; }
+    .flier { width: 600px; background: #F7F2E8; border: 2px solid #1B2F5E; }
+    .top-bar { background: #1B2F5E; padding: 18px 28px; }
+    .top-bar .eyebrow { font-size: 9px; letter-spacing: 6px; color: #8899cc; margin-bottom: 4px; }
+    .top-bar h1 { font-family: 'Oswald', sans-serif; font-size: 28px; font-weight: 700; color: #F7F2E8; letter-spacing: 4px; }
+    .top-bar .sub { font-size: 11px; color: #aab8d8; margin-top: 2px; font-style: italic; }
+    .neighborhoods { background: #e8911a; text-align: center; padding: 6px 28px; font-family: 'Oswald', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 4px; color: #1B2F5E; }
+    .body { padding: 22px 28px; }
+    .tiers { display: flex; gap: 16px; margin-bottom: 20px; }
+    .tier { flex: 1; border: 1px solid #ddd; border-radius: 3px; padding: 14px 12px; text-align: center; background: #fff; }
+    .tier.featured { border: 2px solid #1B2F5E; position: relative; }
+    .tier .badge { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: #1B2F5E; color: #e8911a; font-family: 'Oswald', sans-serif; font-size: 9px; letter-spacing: 2px; padding: 2px 8px; white-space: nowrap; }
+    .tier .name { font-family: 'Oswald', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 3px; color: #1B2F5E; margin-bottom: 2px; }
+    .tier .duration { font-size: 10px; color: #999; letter-spacing: 2px; margin-bottom: 8px; }
+    .tier .price { font-family: 'Oswald', sans-serif; font-size: 38px; font-weight: 700; color: #e8911a; line-height: 1; }
+    .tier .features { font-size: 10px; color: #555; margin-top: 10px; line-height: 1.8; list-style: none; text-align: left; }
+    .tier .features li::before { content: "— "; color: #e8911a; }
+    .mid { display: flex; align-items: center; gap: 20px; border-top: 1px solid #ddd; padding-top: 18px; }
+    .mid-text { flex: 1; }
+    .mid-text p { font-size: 12px; color: #555; line-height: 1.7; margin-bottom: 10px; font-style: italic; }
+    .mid-text .url { font-family: 'Oswald', sans-serif; font-size: 12px; letter-spacing: 2px; color: #1B2F5E; }
+    .qr-wrap { flex-shrink: 0; text-align: center; }
+    .qr-label { font-size: 8px; letter-spacing: 2px; color: #999; margin-top: 4px; }
+    .cta-bar { background: #1B2F5E; padding: 10px 28px; text-align: center; }
+    .cta-bar span { font-family: 'Oswald', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 4px; color: #e8911a; }
+    .tabs-bar { background: #1B2F5E; display: flex; border-top: 2px solid #e8911a; }
+    .tab { flex: 1; border-right: 1px dashed #e8911a; padding: 10px 4px; display: flex; align-items: center; justify-content: center; }
+    .tab:last-child { border-right: none; }
+    .tab span { font-family: 'Oswald', sans-serif; font-size: 9px; letter-spacing: 1px; color: #e8911a; writing-mode: vertical-rl; transform: rotate(180deg); }
+    .scissor { text-align: center; font-size: 8px; color: #556688; letter-spacing: 3px; padding: 4px; background: #1B2F5E; }
+    @media print {
+      body { background: none; padding: 0; }
+      .flier { width: 100%; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="flier">
+    <div class="top-bar">
+      <div class="eyebrow">PROFESSIONAL DOG WALKING · CHICAGO</div>
+      <h1>PICK YOUR WALK.</h1>
+      <div class="sub">Choose a tier and book in seconds — no apps, no accounts.</div>
+    </div>
+    <div class="neighborhoods">GOLD COAST &nbsp;·&nbsp; LINCOLN PARK</div>
+    <div class="body">
+      <div class="tiers">
+        <div class="tier">
+          <div class="name">STARTER</div>
+          <div class="duration">30 MIN</div>
+          <div class="price">$35</div>
+          <ul class="features">
+            <li>Neighborhood route</li>
+            <li>GPS tracking</li>
+            <li>Post-walk update</li>
+            <li>Fresh water</li>
+          </ul>
+        </div>
+        <div class="tier featured">
+          <div class="badge">★ MOST POPULAR</div>
+          <div class="name">EXPLORER</div>
+          <div class="duration">60 MIN</div>
+          <div class="price">$50</div>
+          <ul class="features">
+            <li>Parks &amp; trails</li>
+            <li>Treats included</li>
+            <li>Photo updates</li>
+            <li>Priority booking</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <div class="name">ADVENTURE</div>
+          <div class="duration">90 MIN</div>
+          <div class="price">$70</div>
+          <ul class="features">
+            <li>Group socialization</li>
+            <li>Training reinforcement</li>
+            <li>Monthly report</li>
+            <li>Priority recurring</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mid">
+        <div class="mid-text">
+          <p>Scan to book instantly or visit us online. Cancel or reschedule 24 hrs in advance.</p>
+          <div class="url">GETDWELL.COM/DOG-WALKING</div>
+        </div>
+        <div class="qr-wrap">
+          <canvas id="qr"></canvas>
+          <div class="qr-label">SCAN TO BOOK</div>
+        </div>
+      </div>
+    </div>
+    <div class="cta-bar"><span>(847) 922-2361 · GETDWELL.COM</span></div>
+    <div class="tabs-bar" id="tabs"></div>
+    <div class="scissor">✂ &nbsp; TEAR OFF A TAB &nbsp; ✂</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <script>
+    QRCode.toCanvas(document.getElementById('qr'), 'https://www.getdwell.com/dog-walking', {
+      width: 90, margin: 1,
+      color: { dark: '#1B2F5E', light: '#F7F2E8' }
+    });
+    const tabs = document.getElementById('tabs');
+    for (let i = 0; i < 9; i++) {
+      const d = document.createElement('div');
+      d.className = 'tab';
+      d.innerHTML = '<span>(847) 922-2361</span>';
+      tabs.appendChild(d);
+    }
+  </script>
+</body>
+</html>
