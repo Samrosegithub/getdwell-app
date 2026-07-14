@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useEffect } from 'react';
 
 const AppContext = createContext();
 
-const ACUITY_BASE = 'http://localhost:8248';
+const ACUITY_BASE = 'https://walking-buddys-backend.onrender.com';
 
 // Map an Acuity appointment to a walk record
 function acuityApptToWalk(appt, idx) {

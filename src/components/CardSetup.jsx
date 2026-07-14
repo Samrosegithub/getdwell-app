@@ -3,7 +3,7 @@ import { loadStripe } from '@stripe/stripe-js';
 import { Elements, CardElement, useStripe, useElements } from '@stripe/react-stripe-js';
 
 const STRIPE_PK = 'pk_live_Sr6iKN9vHmIiPh7vx2YWtCCf';
-const BACKEND   = 'http://localhost:8248';
+const BACKEND   = 'https://walking-buddys-backend.onrender.com';
 
 const stripePromise = loadStripe(STRIPE_PK);
 
@@ -33,7 +33,7 @@ function CardForm({ user, onSuccess }) {
 
     try {
       // 1. Get a SetupIntent from our backend
-      const res = await fetch(`${BACKEND}/stripe/getdwell/setup-intent`, {
+      const res = await fetch(`${BACKEND}/stripe/setup-intent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: user.email, name: `${user.first} ${user.last}` }),
@@ -89,7 +89,7 @@ function SavedCards({ email, refresh }) {
   useEffect(() => {
     if (!email) return;
     setLoading(true);
-    fetch(`${BACKEND}/stripe/getdwell/payment-methods?email=${encodeURIComponent(email)}`)
+    fetch(`${BACKEND}/stripe/payment-methods?email=${encodeURIComponent(email)}`)
       .then(r => r.json())
       .then(d => { setCards(d.cards || []); setLoading(false); })
       .catch(() => setLoading(false));
