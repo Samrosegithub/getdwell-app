@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
+import { SERVICES } from '../constants/services';
 
 const PERSONALITIES = ['Playful','Calm','Energetic','Shy','Friendly','Protective','Cuddly','Independent'];
 const AVATARS = ['🐕','🐩','🦮','🐕‍🦺','🐶'];
@@ -24,7 +25,7 @@ export default function Onboarding() {
   const [avatar, setAvatar]       = useState('🐕');
 
   // Step 3
-  const [plan, setPlan]         = useState(28);
+  const [plan, setPlan]         = useState(50);
   const [walksPerWeek, setWpw]  = useState(3);
   const [notes, setNotes]       = useState('');
 
@@ -136,9 +137,9 @@ export default function Onboarding() {
             <div className="form-group">
               <label>Preferred Walk Plan</label>
               <div className="plan-picker">
-                {[{price:18,dur:'30 min',label:'Starter'},{price:28,dur:'60 min',label:'Explorer ⭐'},{price:45,dur:'90 min',label:'Adventure'}].map(p => (
-                  <div key={p.price} className={`plan-pick${plan === p.price ? ' active' : ''}`} onClick={() => setPlan(p.price)}>
-                    <div>🕐 {p.dur}</div><strong>${p.price}</strong><small>{p.label}</small>
+                {SERVICES.map(s => (
+                  <div key={s.price} className={`plan-pick${plan === s.price ? ' active' : ''}`} onClick={() => setPlan(s.price)}>
+                    <div>{s.icon} {s.duration}</div><strong>${s.price}</strong><small>{s.name}</small>
                   </div>
                 ))}
               </div>

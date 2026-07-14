@@ -31,7 +31,7 @@ export default function Login() {
     setError('');
     if (!sFirst || !sLast) { setError('Please enter first and last name.'); return; }
     if (!sEmail) { setError('Please enter your email.'); return; }
-    await signup(sFirst, sLast, sEmail);
+    await signup(sFirst, sLast, sEmail, sPhone);
     navigate('/onboarding');
   }
 

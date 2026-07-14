@@ -71,13 +71,26 @@ export function AppProvider({ children }) {
     return true;
   }
 
-  async function signup(first, last, email) {
-    const newUser = { first, last, email };
+  async function signup(first, last, email, phone) {
+    const newUser = { first, last, email, phone };
     setUser(newUser);
     setDog({});
     setAcuityLoading(true);
 
-    // Try Acuity first, fall back to demo walks
+    // Save customer to DB
+    try {
+      const res = await fetch(`${ACUITY_BASE}/customers`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ first_name: first, last_name: last, email, phone }),
+      });
+      const dbCustomer = await res.json();
+      newUser.db_id = dbCustomer.id;
+    } catch (e) {
+      console.warn('DB save failed:', e.message);
+    }
+
+    // Sync Acuity appointments
     const acuityWalks = email ? await fetchAcuityAppointments(email) : null;
     const linked = !!(acuityWalks && acuityWalks.length > 0);
     setWalks(acuityWalks || []);
@@ -98,7 +111,16 @@ export function AppProvider({ children }) {
     setAcuityLoading(false);
   }
 
-  function saveDog(dogData) { setDog(dogData); }
+  function saveDog(dogData) {
+    setDog(dogData);
+    if (user?.db_id) {
+      fetch(`${ACUITY_BASE}/dogs`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ customer_id: user.db_id, ...dogData }),
+      }).catch(e => console.warn('Dog save failed:', e.message));
+    }
+  }
   function addWalk(walk) { setWalks(prev => [...prev, { ...walk, id: Date.now() }]); }
   function logout() { setUser(null); setDog({}); setWalks([]); setAcuityLinked(false); localStorage.removeItem('wb_active_user'); }
 
