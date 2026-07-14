@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import CardSetup from '../components/CardSetup';
 import BookingPage from './Booking';
+import { SERVICES } from '../constants/services';
 
 function AcuityBanner({ acuityLinked, acuityLoading, syncAcuity }) {
   if (acuityLoading) return (
@@ -19,7 +20,7 @@ function AcuityBanner({ acuityLinked, acuityLoading, syncAcuity }) {
       📅 Have existing bookings?{' '}
       <button className="acuity-sync-btn" onClick={syncAcuity}>Sync from GetDwell scheduling</button>
       {' · '}
-      <a href="https://www.getdwell.com/contact" target="_blank" rel="noreferrer">Book a new walk</a>
+      <a href="https://app.acuityscheduling.com/schedule.php?owner=15437659&appointmentType=95709520" target="_blank" rel="noreferrer">Book a new walk</a>
     </div>
   );
 }
@@ -27,7 +28,8 @@ function AcuityBanner({ acuityLinked, acuityLoading, syncAcuity }) {
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 function planName(price) {
-  return price === 18 ? 'Starter 30min' : price === 28 ? 'Explorer 60min' : 'Adventure 90min';
+  const s = SERVICES.find(s => s.price === price);
+  return s ? `${s.name} ${s.duration}` : `Walk ($${price})`;
 }
 
 function WalkItem({ walk }) {
@@ -64,7 +66,7 @@ function OverviewTab({ walks, dog, user, addWalk }) {
 
   const [bookDate, setBookDate] = useState(now.toISOString().split('T')[0]);
   const [bookTime, setBookTime] = useState('09:00');
-  const [bookPlan, setBookPlan] = useState(28);
+  const [bookPlan, setBookPlan] = useState(50);
   const [bookMsg, setBookMsg]   = useState('');
 
   function bookWalk() {
@@ -73,6 +75,32 @@ function OverviewTab({ walks, dog, user, addWalk }) {
     setBookMsg(`✅ Walk booked for ${new Date(bookDate+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})} at ${bookTime}!`);
     setTimeout(() => setBookMsg(''), 3000);
   }
+
+  if (walks.length === 0) return (
+    <div className="tab-content">
+      <div className="dash-header">
+        <div>
+          <h1>{greeting}, {user?.first}! {emoji}</h1>
+          <p>Welcome to Walking Buddy's — let's get your first walk booked!</p>
+        </div>
+        <div className="dog-avatar-dash">{dog?.avatar || '🐕'}</div>
+      </div>
+      <div className="empty-state">
+        <div className="empty-icon">🐾</div>
+        <h2>No walks yet</h2>
+        <p>Book your first walk and it'll show up here automatically.</p>
+        <div style={{display:'flex',gap:12,justifyContent:'center',flexWrap:'wrap',marginTop:16}}>
+          {SERVICES.map(s => (
+            <a key={s.name} className="btn-primary"
+              href={`https://app.acuityscheduling.com/schedule.php?owner=15437659&appointmentType=${s.id}`}
+              target="_blank" rel="noreferrer">
+              {s.icon} Book {s.name} — ${s.price}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <div className="tab-content">
@@ -113,9 +141,7 @@ function OverviewTab({ walks, dog, user, addWalk }) {
           <div className="form-group">
             <label>Plan</label>
             <select value={bookPlan} onChange={e => setBookPlan(+e.target.value)}>
-              <option value={18}>Starter 30min — $18</option>
-              <option value={28}>Explorer 60min — $28</option>
-              <option value={45}>Adventure 90min — $45</option>
+              {SERVICES.map(s => <option key={s.name} value={s.price}>{s.name} {s.duration} — ${s.price}</option>)}
             </select>
           </div>
           <button className="btn-primary btn-wide" onClick={bookWalk}>Book Walk 🐕</button>

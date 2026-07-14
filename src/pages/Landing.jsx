@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import QRCode from '../components/QRCode';
+import { SERVICES } from '../constants/services';
 
 const REVIEWS = [
   { stars: 5, text: "Biscuit absolutely LOVES his walker! The GPS tracking gives me so much peace of mind.", name: "Sarah M.", dog: "Biscuit, Golden Retriever", avatar: "🐕" },
@@ -180,20 +181,16 @@ export default function Landing() {
         <h2 className="section-title">Simple, Transparent Pricing 💰</h2>
         <p className="section-sub">No hidden fees. Just happy dogs.</p>
         <div className="pricing-cards">
-          {[
-            { name:'Starter', price:35, dur:'30-minute walk', acuityId: 95709520, features:['Neighborhood route','GPS tracking','Post-walk update','Fresh water'] },
-            { name:'Explorer', price:50, dur:'60-minute walk', acuityId: 95709520, popular:true, features:['Parks & trail routes','Treats included','Photo updates','Priority scheduling'] },
-            { name:'Adventure', price:70, dur:'90-minute walk', acuityId: 95709520, features:['Group socialization','Training reinforcement','Monthly report','Priority recurring'] },
-          ].map(plan => (
+          {SERVICES.map(plan => (
             <div className={`pricing-card${plan.popular ? ' popular' : ''}`} key={plan.name}>
               {plan.popular && <div className="popular-tag">Most Popular ⭐</div>}
               <div className="plan-badge">{plan.name}</div>
               <div className="plan-price">${plan.price}<span>/walk</span></div>
-              <div className="plan-duration">{plan.dur}</div>
+              <div className="plan-duration">{plan.duration}</div>
               <ul className="plan-features">{plan.features.map(f => <li key={f}>✅ {f}</li>)}</ul>
               <a
                 className="btn-plan"
-                href={`https://app.acuityscheduling.com/schedule.php?owner=15437659&appointmentType=${plan.acuityId}`}
+                href={`https://app.acuityscheduling.com/schedule.php?owner=15437659&appointmentType=${plan.id}`}
                 target="_blank"
                 rel="noreferrer"
               >Book Now →</a>

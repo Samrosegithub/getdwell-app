@@ -1,0 +1,33 @@
+export const SERVICES = [
+  {
+    id: 95709520,
+    name: 'Starter',
+    duration: '30 min',
+    price: 35,
+    label: 'Starter',
+    icon: '🐕',
+    color: '#e8911a',
+    features: ['Neighborhood route', 'GPS tracking', 'Post-walk update', 'Fresh water'],
+  },
+  {
+    id: 95709520,
+    name: 'Explorer',
+    duration: '60 min',
+    price: 50,
+    label: 'Explorer',
+    icon: '🦮',
+    color: '#003087',
+    popular: true,
+    features: ['Parks & trail routes', 'Treats included', 'Photo updates', 'Priority scheduling'],
+  },
+  {
+    id: 95709520,
+    name: 'Adventure',
+    duration: '90 min',
+    price: 70,
+    label: 'Adventure',
+    icon: '🏃',
+    color: '#1565c0',
+    features: ['Group socialization', 'Training reinforcement', 'Monthly report', 'Priority recurring'],
+  },
+];

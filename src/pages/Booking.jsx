@@ -1,38 +1,5 @@
 import { useState } from 'react';
-
-const SERVICES = [
-  {
-    id: 95709520,
-    name: 'Dog Walking',
-    label: 'Starter',
-    duration: '30 min',
-    price: '$35',
-    icon: '🐕',
-    color: '#e8911a',
-    features: ['Neighborhood route', 'Post-walk update', 'Real-time tracking'],
-  },
-  {
-    id: 95709520,
-    name: 'Explorer Walk',
-    label: 'Explorer',
-    duration: '60 min',
-    price: '$50',
-    icon: '🦮',
-    color: '#003087',
-    popular: true,
-    features: ['Park & trail routes', 'Treats included', 'Priority scheduling'],
-  },
-  {
-    id: 95709520,
-    name: 'Adventure Walk',
-    label: 'Adventure',
-    duration: '90 min',
-    price: '$70',
-    icon: '🏃',
-    color: '#1565c0',
-    features: ['Group socialization', 'Training reinforcement', 'Monthly report'],
-  },
-];
+import { SERVICES } from '../constants/services';
 
 export default function BookingPage() {
   const [selected, setSelected] = useState(null);
@@ -60,7 +27,7 @@ export default function BookingPage() {
             {s.popular && <div className="service-popular">Most Popular ⭐</div>}
             <div className="service-icon">{s.icon}</div>
             <div className="service-label">{s.label}</div>
-            <div className="service-price">{s.price}<span>/{s.duration}</span></div>
+            <div className="service-price">${s.price}<span>/{s.duration}</span></div>
             <ul className="service-features">
               {s.features.map(f => <li key={f}>✅ {f}</li>)}
             </ul>
@@ -74,7 +41,7 @@ export default function BookingPage() {
       {iframeSrc ? (
         <div className="booking-iframe-wrap">
           <div className="booking-iframe-header">
-            <span>{active.icon} Booking: <strong>{active.label} {active.duration}</strong> — {active.price}</span>
+            <span>{active.icon} Booking: <strong>{active.label} {active.duration}</strong> — ${active.price}</span>
           </div>
           <iframe
             key={iframeSrc}

@@ -391,3 +391,10 @@ body { font-family: 'Open Sans', Arial, sans-serif; background: var(--gd-light);
 .booking-iframe-wrap { border-radius: 20px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,.1); border: 2px solid var(--gd-border); }
 .booking-iframe-header { background: var(--gd-grad2); color: #fff; padding: 14px 24px; font-size: .95rem; font-weight: 600; }
 .booking-cta { text-align: center; padding: 48px; background: #fff; border-radius: 20px; color: #888; font-size: 1.05rem; border: 2px dashed var(--gd-border); }
+
+
+/* ── EMPTY STATE ───────────────────────────────────────────────── */
+.empty-state { text-align: center; padding: 60px 24px; background: #fff; border-radius: 20px; border: 2px dashed var(--gd-border); margin-top: 24px; }
+.empty-icon { font-size: 4rem; margin-bottom: 16px; }
+.empty-state h2 { font-size: 1.5rem; color: var(--gd-navy); margin-bottom: 8px; }
+.empty-state p { color: #888; font-size: 1rem; margin-bottom: 8px; }

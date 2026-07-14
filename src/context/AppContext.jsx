@@ -24,25 +24,6 @@ function acuityApptToWalk(appt, idx) {
   };
 }
 
-function generateDemoWalks() {
-  const now = new Date();
-  const plans = [18, 28, 28, 45, 28, 18];
-  const demoWalks = [];
-  for (let i = 0; i < 12; i++) {
-    const d = new Date(now);
-    d.setDate(now.getDate() - (i * 4 + Math.floor(Math.random() * 3)));
-    const price = plans[i % plans.length];
-    const miles = price === 18 ? +(0.8 + Math.random()).toFixed(1)
-      : price === 28 ? +(1.5 + Math.random() * 0.8).toFixed(1)
-      : +(2.2 + Math.random()).toFixed(1);
-    demoWalks.push({ id: Date.now() + i, date: d.toISOString().split('T')[0], time: ['08:00','09:30','14:00','16:00'][i % 4], price, miles, status: 'completed' });
-  }
-  const u1 = new Date(now); u1.setDate(now.getDate() + 2);
-  const u2 = new Date(now); u2.setDate(now.getDate() + 5);
-  demoWalks.push({ id: Date.now() + 100, date: u1.toISOString().split('T')[0], time: '09:00', price: 28, miles: 0, status: 'upcoming' });
-  demoWalks.push({ id: Date.now() + 101, date: u2.toISOString().split('T')[0], time: '14:00', price: 45, miles: 0, status: 'upcoming' });
-  return demoWalks;
-}
 
 // Try to fetch real Acuity appointments for this email
 async function fetchAcuityAppointments(email) {
@@ -99,8 +80,7 @@ export function AppProvider({ children }) {
     // Try Acuity first, fall back to demo walks
     const acuityWalks = email ? await fetchAcuityAppointments(email) : null;
     const linked = !!(acuityWalks && acuityWalks.length > 0);
-    const finalWalks = acuityWalks && acuityWalks.length > 0 ? acuityWalks : generateDemoWalks();
-    setWalks(finalWalks);
+    setWalks(acuityWalks || []);
     setAcuityLinked(linked);
     setAcuityLoading(false);
     localStorage.setItem('wb_active_user', last.toLowerCase());
