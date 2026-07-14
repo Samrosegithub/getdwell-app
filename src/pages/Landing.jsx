@@ -127,8 +127,8 @@ export default function Landing() {
           <h1>Your Dog Deserves the <span className="highlight">Best Walks</span></h1>
           <p>Walking Buddy's brings trusted, tail-wagging adventures to Gold Coast & Lincoln Park. GPS tracked, treat-included, and booked in seconds.</p>
           <div className="hero-btns">
-            <button className="btn-primary" onClick={() => navigate('/login')}>Get Started 🐾</button>
-            <button className="btn-secondary" onClick={() => document.getElementById('pricing-section').scrollIntoView({behavior:'smooth'})}>See Pricing</button>
+            <a className="btn-primary" href="https://app.acuityscheduling.com/schedule.php?owner=15437659&appointmentType=95709520" target="_blank" rel="noreferrer">Book a Walk 🐾</a>
+            <button className="btn-secondary" onClick={() => navigate('/login')}>Client Login</button>
           </div>
           <div className="hero-stats">
             <div><span className="stat-num">2,400+</span><span className="stat-label">Happy Dogs</span></div>
@@ -181,9 +181,9 @@ export default function Landing() {
         <p className="section-sub">No hidden fees. Just happy dogs.</p>
         <div className="pricing-cards">
           {[
-            { name:'Starter', price:35, dur:'30-minute walk', features:['Neighborhood route','GPS tracking','Post-walk update','Fresh water'] },
-            { name:'Explorer', price:50, dur:'60-minute walk', popular:true, features:['Parks & trail routes','Treats included','Photo updates','Priority scheduling'] },
-            { name:'Adventure', price:70, dur:'90-minute walk', features:['Group socialization','Training reinforcement','Monthly report','Priority recurring'] },
+            { name:'Starter', price:35, dur:'30-minute walk', acuityId: 95709520, features:['Neighborhood route','GPS tracking','Post-walk update','Fresh water'] },
+            { name:'Explorer', price:50, dur:'60-minute walk', acuityId: 95709520, popular:true, features:['Parks & trail routes','Treats included','Photo updates','Priority scheduling'] },
+            { name:'Adventure', price:70, dur:'90-minute walk', acuityId: 95709520, features:['Group socialization','Training reinforcement','Monthly report','Priority recurring'] },
           ].map(plan => (
             <div className={`pricing-card${plan.popular ? ' popular' : ''}`} key={plan.name}>
               {plan.popular && <div className="popular-tag">Most Popular ⭐</div>}
@@ -191,7 +191,12 @@ export default function Landing() {
               <div className="plan-price">${plan.price}<span>/walk</span></div>
               <div className="plan-duration">{plan.dur}</div>
               <ul className="plan-features">{plan.features.map(f => <li key={f}>✅ {f}</li>)}</ul>
-              <button className="btn-plan" onClick={() => navigate('/login')}>Get Started</button>
+              <a
+                className="btn-plan"
+                href={`https://app.acuityscheduling.com/schedule.php?owner=15437659&appointmentType=${plan.acuityId}`}
+                target="_blank"
+                rel="noreferrer"
+              >Book Now →</a>
             </div>
           ))}
         </div>
