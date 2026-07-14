@@ -5,14 +5,14 @@ import QRCode from '../components/QRCode';
 const REVIEWS = [
   { stars: 5, text: "Biscuit absolutely LOVES his walker! The GPS tracking gives me so much peace of mind.", name: "Sarah M.", dog: "Biscuit, Golden Retriever", avatar: "🐕" },
   { stars: 5, text: "We've tried 3 other services and nothing compares. Luna has never been happier.", name: "James T.", dog: "Luna, Border Collie", avatar: "🦮" },
-  { stars: 5, text: "As a busy mom of twins AND a dog, GetDwell has been a lifesaver. Scheduling is so easy!", name: "Priya K.", dog: "Mochi, Shiba Inu", avatar: "🐩" },
+  { stars: 5, text: "As a busy mom of twins AND a dog, Walking Buddy's has been a lifesaver. Scheduling is so easy!", name: "Priya K.", dog: "Mochi, Shiba Inu", avatar: "🐩" },
   { stars: 5, text: "My senior dog Max needs extra care, and our walker handles him with such patience.", name: "David L.", dog: "Max, Labrador", avatar: "🐶" },
   { stars: 5, text: "The dog profile feature is SO cute. Rosie earned her '10 Walks' badge last week!", name: "Emma R.", dog: "Rosie, Dachshund", avatar: "🐕" },
   { stars: 4, text: "Really reliable service. Our walker sends the cutest photos mid-walk. Overall amazing.", name: "Carlos B.", dog: "Churro, Chihuahua", avatar: "🐩" },
 ];
 
 function Calculator() {
-  const [price, setPrice] = useState(28);
+  const [price, setPrice] = useState(50);
   const [wks, setWks] = useState(3);
   const [dogs, setDogs] = useState(1);
 
@@ -26,9 +26,9 @@ function Calculator() {
       <div className="calc-row">
         <label>Walk Type</label>
         <select value={price} onChange={e => setPrice(+e.target.value)}>
-          <option value={18}>Starter (30 min) — $18</option>
-          <option value={28}>Explorer (60 min) — $28</option>
-          <option value={45}>Adventure (90 min) — $45</option>
+          <option value={35}>Starter (30 min) — $35</option>
+          <option value={50}>Explorer (60 min) — $50</option>
+          <option value={70}>Adventure (90 min) — $70</option>
         </select>
       </div>
       <div className="calc-row">
@@ -51,14 +51,33 @@ function Calculator() {
 
 function ContactForm() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
   const [form, setForm] = useState({ name:'', email:'', dog:'', msg:'' });
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    setSending(true);
+    await fetch('https://formsubmit.co/ajax/samuelrose5454@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name: form.name,
+        email: form.email,
+        "Dog's Name": form.dog,
+        message: form.msg,
+        _subject: `New inquiry from ${form.name} — Walking Buddy's`,
+      }),
+    });
+    setSending(false);
     setSent(true);
     setForm({ name:'', email:'', dog:'', msg:'' });
-    setTimeout(() => setSent(false), 4000);
   }
+
+  if (sent) return (
+    <div className="success-msg" style={{padding:'32px',textAlign:'center',fontSize:'1.1rem'}}>
+      ✅ Message sent! We'll be in touch soon. 🐾
+    </div>
+  );
 
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
@@ -78,8 +97,9 @@ function ContactForm() {
         <label>Message</label>
         <textarea rows={4} placeholder="Tell us about your pup..." value={form.msg} onChange={e => setForm({...form, msg: e.target.value})} />
       </div>
-      <button type="submit" className="btn-primary btn-wide">Send Message 🐾</button>
-      {sent && <div className="success-msg">✅ Message sent! We'll be in touch soon.</div>}
+      <button type="submit" className="btn-primary btn-wide" disabled={sending}>
+        {sending ? 'Sending...' : 'Send Message 🐾'}
+      </button>
     </form>
   );
 }
@@ -91,7 +111,7 @@ export default function Landing() {
     <div>
       {/* NAV */}
       <nav className="nav">
-        <span className="nav-logo"><img src="https://getdwell.com/wp-content/uploads/2023/01/get-dwell-logo.svg" alt="GetDwell" style={{height:44,width:"auto"}} /></span>
+        <span className="nav-logo" style={{fontFamily:'Georgia,serif',fontWeight:700,fontSize:'1.3rem',color:'#003087'}}>Walking Buddy's 🐾</span>
         <div className="nav-links">
           <a href="#reviews-section">Reviews</a>
           <a href="#pricing-section">Pricing</a>
@@ -103,9 +123,9 @@ export default function Landing() {
       {/* HERO */}
       <section className="hero">
         <div className="hero-text">
-          <div className="hero-badge">🐕 Professional Dog Walking</div>
+          <div className="hero-badge">🐕 Professional Dog Walking · Chicago</div>
           <h1>Your Dog Deserves the <span className="highlight">Best Walks</span></h1>
-          <p>Trusted, fun, and tail-wagging adventures for your furry family member. Track every walk, read real reviews, and manage it all in one place.</p>
+          <p>Walking Buddy's brings trusted, tail-wagging adventures to Gold Coast & Lincoln Park. GPS tracked, treat-included, and booked in seconds.</p>
           <div className="hero-btns">
             <button className="btn-primary" onClick={() => navigate('/login')}>Get Started 🐾</button>
             <button className="btn-secondary" onClick={() => document.getElementById('pricing-section').scrollIntoView({behavior:'smooth'})}>See Pricing</button>
@@ -161,9 +181,9 @@ export default function Landing() {
         <p className="section-sub">No hidden fees. Just happy dogs.</p>
         <div className="pricing-cards">
           {[
-            { name:'Starter', price:18, dur:'30-minute walk', features:['GPS tracked route','Post-walk report card','Photo updates','Real-time notifications'] },
-            { name:'Explorer', price:28, dur:'60-minute walk', popular:true, features:['Everything in Starter','Park & trail routes','Treats included','Priority scheduling'] },
-            { name:'Adventure', price:45, dur:'90-minute walk', features:['Everything in Explorer','Group socialization','Training reinforcement','Monthly progress report'] },
+            { name:'Starter', price:35, dur:'30-minute walk', features:['Neighborhood route','GPS tracking','Post-walk update','Fresh water'] },
+            { name:'Explorer', price:50, dur:'60-minute walk', popular:true, features:['Parks & trail routes','Treats included','Photo updates','Priority scheduling'] },
+            { name:'Adventure', price:70, dur:'90-minute walk', features:['Group socialization','Training reinforcement','Monthly report','Priority recurring'] },
           ].map(plan => (
             <div className={`pricing-card${plan.popular ? ' popular' : ''}`} key={plan.name}>
               {plan.popular && <div className="popular-tag">Most Popular ⭐</div>}
@@ -187,22 +207,16 @@ export default function Landing() {
           <div className="qr-section">
             <h3>Scan to Download Our App</h3>
             <div className="qr-canvas-wrap"><QRCode /></div>
-            <p className="qr-label">GetDwell Dog Walking</p>
+            <p className="qr-label">Walking Buddy's — Book a Walk</p>
             <div className="contact-info">
               {[
-                '📞 (555) PAW-WALK',
-                '📧 hello@getdwell.com',
-                '🌐 www.getdwell.com/contact',
-                '📍 123 Bark Ave, Dog City',
+                '📞 (847) 922-2361',
+                '📧 samuelrose5454@gmail.com',
+                '📍 Gold Coast & Lincoln Park, Chicago',
                 '⏰ Mon–Sun 7am–8pm'
               ].map(r => (
                 <div className="info-row" key={r}>
-                  {r.startsWith('🌐') ? (
-                    <a href="https://www.getdwell.com/contact" target="_blank" rel="noreferrer"
-                      style={{color:'#7c3aed',fontWeight:600,textDecoration:'none'}}>
-                      {r}
-                    </a>
-                  ) : r}
+                  {r}
                 </div>
               ))}
             </div>
@@ -211,11 +225,10 @@ export default function Landing() {
       </section>
 
       <footer className="footer">
-        <div className="footer-logo"><img src="https://getdwell.com/wp-content/uploads/2023/01/get-dwell-logo.svg" alt="GetDwell" style={{height:48,width:"auto",filter:"brightness(0) invert(1)"}} /></div>
-        <p>Making tails wag since 2022 · All walks GPS tracked · Insured & Certified</p>
+        <div className="footer-logo" style={{fontFamily:'Georgia,serif',fontWeight:700,fontSize:'1.6rem',color:'#fff',marginBottom:8}}>Walking Buddy's 🐾</div>
+        <p>Making tails wag in Gold Coast & Lincoln Park · GPS tracked · Insured & Certified</p>
         <p style={{marginTop:8,fontSize:'.85rem'}}>
-          <a href="https://www.getdwell.com/contact" target="_blank" rel="noreferrer" style={{color:'#a78bfa'}}>www.getdwell.com/contact</a>
-          {' · '}hello@getdwell.com
+          (847) 922-2361 · samuelrose5454@gmail.com · Chicago, IL
         </p>
       </footer>
     </div>
