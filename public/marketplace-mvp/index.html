@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Dwell — Schedule the help you need</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@600;700;800;900&amp;family=Open+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;font-family:'Open Sans',Arial,sans-serif;color:#3D3B3F;font-size:18px;line-height:1.55}
+h1,h2,h3,.display{font-family:'Nunito Sans','Open Sans',sans-serif;color:#1F2430;letter-spacing:-0.01em}
+a{color:#004EC2}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #F9A429;outline-offset:3px}
+.hero{background:#004EC2 repeating-conic-gradient(from 0deg at 78% 40%, #0a59cf 0deg 5deg, #004EC2 5deg 12deg)}
+.btn{background:#004EC2;color:#fff;border:0;border-radius:10px;padding:16px 30px;font:800 20px 'Nunito Sans',sans-serif;cursor:pointer;min-height:62px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;box-shadow:0 2px 0 #003D97}
+.btn:hover{background:#0045AC;color:#fff}
+.btn-sun{background:#F9A429;color:#1F2430;box-shadow:0 2px 0 #C97F12}
+.btn-sun:hover{background:#FAB654;color:#1F2430}
+.btn-out{background:#fff;color:#004EC2;border:2px solid #004EC2;border-radius:10px;padding:12px 22px;font:800 18px 'Nunito Sans',sans-serif;cursor:pointer;min-height:56px}
+.btn-out:hover{background:#EEF4FD}
+.chip{background:rgba(255,255,255,0.14);color:#fff;border:2px solid rgba(255,255,255,0.55);border-radius:999px;padding:10px 18px;font:700 17px 'Open Sans',sans-serif;cursor:pointer;min-height:48px}
+.chip:hover{background:rgba(255,255,255,0.26)}
+.searchbox{display:flex;flex-wrap:wrap;gap:10px;background:#fff;border-radius:16px;padding:10px;box-shadow:0 18px 40px rgba(0,30,80,0.28)}
+.searchbox input{flex:1 1 320px;min-width:0;border:0;font:600 23px 'Open Sans',sans-serif;color:#1F2430;padding:14px 16px;background:transparent}
+.searchbox input::placeholder{color:#6B6A70;font-weight:500}
+.results{background:#fff;border-radius:16px;padding:10px;box-shadow:0 18px 40px rgba(0,30,80,0.22);display:flex;flex-direction:column;gap:6px}
+.svc{width:100%;text-align:left;border:2px solid #E3E7EE;background:#fff;border-radius:12px;padding:16px 18px;min-height:76px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;color:#1F2430}
+.svc:hover{border-color:#004EC2;background:#F5F8FE}
+.svcname{font:800 21px 'Nunito Sans',sans-serif}
+.svcsub{font-size:16px;color:#5E5D60}
+.best{align-self:flex-start;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#004EC2;color:#fff;border-radius:6px;padding:2px 8px}
+.arrow{font-size:24px;color:#004EC2;font-weight:800}
+.tb{font-size:15px;font-weight:700;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.tb.hourly{background:#E4F5EA;color:#1A6B37}.tb.estimate{background:#FEF4E7;color:#8A4B00}.tb.fixed{background:#E6EFFE;color:#003D97}
+.trust{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #E3E7EE;border-radius:16px;padding:18px 20px;font-size:17px;color:#3D3B3F}
+.trust strong{color:#1F2430}
+.ticon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:0 0 48px}
+.pillar{width:100%;text-align:left;background:#fff;border:2px solid #E3E7EE;border-radius:20px;padding:0;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;color:#3D3B3F}
+.pillar:hover{border-color:#004EC2;box-shadow:0 12px 28px rgba(0,30,80,0.12)}
+.pillar img{width:100%;height:auto;display:block}
+.ptitle{font:900 26px 'Nunito Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.grp{width:100%;text-align:left;border:2px solid #E3E7EE;background:#fff;border-radius:16px;padding:20px 22px;min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;color:#1F2430}
+.grp:hover{border-color:#004EC2;background:#F5F8FE}
+.gtitle{font:800 23px 'Nunito Sans',sans-serif;display:block}
+.gsub{display:block;font-size:17px;color:#5E5D60;margin-top:2px}
+.choice{width:100%;text-align:left;border:2px solid #E3E7EE;background:#fff;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px;cursor:pointer;font-size:18px;color:#3D3B3F}
+.choice:hover{border-color:#004EC2}
+.choice.on{border:3px solid #004EC2;background:#F5F8FE;box-shadow:0 0 0 4px #DCE8FC}
+.choice{flex-direction:row;align-items:flex-start;gap:18px}
+.cbody{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-width:0}
+.radio{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:3px solid #A9B0BC;box-sizing:border-box;margin-top:4px;display:flex;align-items:center;justify-content:center;background:#fff}
+.radio.on{border-color:#004EC2}
+.radio.on::after{content:"";width:14px;height:14px;border-radius:50%;background:#004EC2}
+.daybox{border:2px solid #E3E7EE;background:#fff;border-radius:18px;overflow:hidden}
+.daybox.on{border:3px solid #004EC2;box-shadow:0 0 0 4px #DCE8FC}
+.daybox .choice{border:0;border-radius:0;box-shadow:none;background:transparent}
+.daybox.on .choice{background:#F5F8FE}
+.chev{flex:0 0 auto;align-self:center;font:900 26px 'Nunito Sans',sans-serif;color:#004EC2;transition:transform .2s}
+.chev.open{transform:rotate(180deg)}
+.btn-out.on{background:#004EC2;color:#fff;border-color:#004EC2}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.dtile{border:2px solid #E3E7EE;background:#fff;border-radius:16px;padding:16px 10px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;color:#1F2430;text-align:center}
+.dtile:hover{border-color:#004EC2}
+.dtile .tg{font:800 13px 'Open Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#5E5D60;margin-bottom:4px}
+.dtile .dn{font:700 18px 'Open Sans',sans-serif;color:#3D3B3F}
+.dtile .dd{font:900 28px 'Nunito Sans',sans-serif}
+.dtile .dp{font:900 26px 'Nunito Sans',sans-serif}
+.dtile .ph{font:600 14px 'Open Sans',sans-serif;color:#5E5D60}
+.dtile.low{background:#E4F5EA;border-color:#3CB464}.dtile.low .tg{color:#1A6B37}
+.dtile.on{background:#004EC2;border-color:#004EC2;color:#fff}.dtile.on .tg,.dtile.on .dn,.dtile.on .ph{color:#fff}
+.dmore{border:2px dashed #004EC2;background:#F5F8FE;border-radius:16px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:#004EC2;font:800 20px 'Nunito Sans',sans-serif}
+.dmore:hover{background:#E6EFFE}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.mhead{font:800 15px 'Open Sans',sans-serif;color:#5E5D60;text-align:center}
+.mcell{border:2px solid #E3E7EE;background:#fff;border-radius:12px;min-height:82px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;color:#1F2430}
+.mcell:hover{border-color:#004EC2}
+.mcell .mn{font:900 20px 'Nunito Sans',sans-serif}
+.mcell .mp{font:700 15px 'Open Sans',sans-serif}
+.mcell .mt{font:800 11px 'Open Sans',sans-serif;color:#1A6B37;text-transform:uppercase}
+.mcell.low{background:#E4F5EA;border-color:#3CB464}
+.mcell.on{background:#004EC2;border-color:#004EC2;color:#fff}.mcell.on .mt{color:#fff}
+.mcell.off{background:#F4F6FA;border-style:dashed;color:#6B6A70;cursor:not-allowed}
+.mcell.blank{border-color:transparent;background:transparent;cursor:default}
+.daylist{border-top:2px solid #DCE5F5;padding:18px 22px 22px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.ctitle{font:800 25px 'Nunito Sans',sans-serif;color:#1F2430}
+.pill{display:inline-block;align-self:flex-start;font-size:14px;font-weight:800;border-radius:999px;padding:4px 12px}
+.row{width:100%;border:2px solid #E3E7EE;background:#fff;border-radius:12px;padding:14px 18px;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:700 19px 'Open Sans',sans-serif;color:#1F2430;cursor:pointer;text-align:left}
+.row:hover{border-color:#004EC2}
+.row.on{border:3px solid #004EC2;background:#F5F8FE}
+.low{font-size:14px;font-weight:800;color:#1A6B37;background:#E4F5EA;border-radius:999px;padding:3px 10px}
+.win{border:2px solid #E3E7EE;background:#fff;color:#1F2430;border-radius:14px;padding:16px 18px;min-height:88px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;font:800 20px 'Nunito Sans',sans-serif;cursor:pointer;text-align:left}
+.win span{font:500 16px 'Open Sans',sans-serif;color:#5E5D60}
+.win.on{border:3px solid #004EC2;background:#F5F8FE}
+.lvl{width:100%;border:2px solid #E3E7EE;background:#fff;border-radius:12px;padding:14px 18px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:700 18px 'Open Sans',sans-serif;color:#1F2430;cursor:pointer;text-align:left}
+.linkbtn{background:none;border:0;color:#004EC2;font:700 18px 'Open Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 4px;align-self:flex-start}
+.card{background:#fff;border:2px solid #E3E7EE;border-radius:20px;padding:26px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font:800 20px 'Nunito Sans',sans-serif;color:#1F2430}
+.field input,.field textarea{font:500 19px 'Open Sans',sans-serif;color:#1F2430;border:2px solid #A9B0BC;border-radius:12px;padding:14px 16px;background:#fff;box-sizing:border-box;width:100%}
+.err{background:#FDECEA;border:2px solid #B3261E;color:#7A1A14;border-radius:12px;padding:12px 16px;font-weight:700}
+.sumrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:16px 0;border-bottom:2px solid #EEF1F5;font-size:19px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.st{display:flex;flex-direction:column;gap:8px;font:700 16px 'Open Sans',sans-serif;color:#6B6A70}
+.st .bar{height:8px;border-radius:99px;background:#E3E7EE}
+.st.done{color:#1A6B37}.st.done .bar{background:#3CB464}
+.st.now{color:#004EC2}.st.now .bar{background:#004EC2}
+.av{width:84px;height:84px;border-radius:50%;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;flex:0 0 84px}
+.av1{background:#E4F5EA;color:#1A6B37}.av2{background:#FEF4E7;color:#8A4B00}.av3{background:#E6EFFE;color:#003D97}.av4{background:#EDE3F5;color:#4B2A66}.av5{background:#FFF6D6;color:#5C4A0B}
+.sumcard{background:#F5F8FE;border:2px solid #CFDDF7;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.sumline{display:flex;flex-direction:column;gap:2px;padding-bottom:12px;border-bottom:1px solid #DCE5F5}
+.sumline span:first-child{font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#5E5D60}
+.sumline span:last-child{font:800 19px 'Nunito Sans',sans-serif;color:#1F2430}
+
+.sm-only{display:none}
+@media (max-width: 640px){
+  body{font-size:17px}
+  .lg-only{display:none}.sm-only{display:inline}
+  .logo{height:40px !important}
+  .hero-in{padding:32px 16px 28px !important}
+  .hero-h1{font-size:38px !important}
+  .hero p{font-size:19px !important}
+  .searchbox{padding:8px}
+  .searchbox input{flex:1 1 100%;font-size:20px;padding:12px}
+  .searchbox .btn{width:100%}
+  .chip{font-size:16px;padding:8px 14px}
+  .pmain{padding:18px 14px 56px !important}
+  h1{font-size:30px !important}
+  h2{font-size:24px !important}
+  .card{padding:18px}
+  .choice{padding:18px;gap:14px}
+  .ctitle{font-size:22px}
+  .steps{gap:6px}.st{font-size:13px}
+  .grp{padding:16px;min-height:84px}.gtitle{font-size:20px}
+  .svc{padding:14px}.svcname{font-size:19px}
+  .ptitle{font-size:22px}
+  .dgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .dtile{min-height:132px;padding:12px 6px}.dtile .dd{font-size:24px}.dtile .dp{font-size:22px}
+  .dmore{min-height:132px;font-size:18px}
+  .mgrid{gap:4px}.mhead{font-size:12px}
+  .mcell{min-height:60px;padding:4px 0;border-radius:8px}
+  .mcell .mn{font-size:16px}.mcell .mp{font-size:11px}.mcell .mt{display:none}
+  .wgrid{grid-template-columns:1fr !important}
+  .win{min-height:64px}
+  .daylist{padding:14px}
+  .row{font-size:17px;padding:12px 14px}
+  .sumrow{font-size:17px}
+  .trust{padding:14px 16px}
+}
+.rqgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.rqgrid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+.rqcheck{display:flex;align-items:center;gap:10px;font-size:17px;min-height:44px;cursor:pointer}
+.rqcheck input{width:22px;height:22px}
+@media (max-width: 640px){.rqgrid3{grid-template-columns:1fr 1fr}.rqgrid3 .field:first-child{grid-column:1 / -1}}
+.svcmenu{margin-top:36px;background:#fff;border-radius:22px;padding:26px 26px 28px;box-shadow:0 18px 40px rgba(0,30,80,0.22);color:#3D3B3F;display:flex;flex-direction:column;gap:18px}
+.smtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-bottom:2px solid #E3E7EE}
+.smtab{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:6px 6px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;font:800 21px 'Nunito Sans',sans-serif;color:#3D3B3F;min-height:44px}
+.smtab:hover{color:#004EC2}
+.smtab.on{border-bottom-color:#004EC2;color:#004EC2}
+.smimg{width:104px;height:104px;border-radius:50%;object-fit:cover;display:block;transition:transform .15s}
+.smtab.on .smimg{box-shadow:0 0 0 5px #DCE8FC;transform:scale(1.04)}
+.smgroup{display:flex;flex-direction:column;gap:10px}
+.smgroup h3{margin:0;font:900 18px 'Nunito Sans',sans-serif;color:#1F2430}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.svcpill{border:2px solid #CFDDF7;background:#F5F8FE;color:#1F2430;border-radius:999px;padding:10px 18px;font:700 17px 'Open Sans',sans-serif;min-height:48px;cursor:pointer;text-align:left}
+.svcpill:hover{border-color:#004EC2;background:#E6EFFE}
+@media (max-width: 640px){.svcmenu{padding:16px 14px 18px;margin-top:24px;border-radius:16px}.smimg{width:68px;height:68px}.smtab{font-size:17px;gap:6px}.svcpill{font-size:15px;padding:8px 14px;min-height:44px}}
+</style>
+<style>[v-cloak]{display:none}</style>
+</head>
+<body>
+<div id="app" v-cloak></div>
+<script type="text/x-template" id="tpl">
+<div style="min-height: 100%; background: #FFFFFF">
+  <header style="background: #FFFFFF; border-bottom: 1px solid #E3E7EE">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <button type="button" @click="v.restart" aria-label="Get Dwell home" style="background: none; border: 0; padding: 0; cursor: pointer; min-height: 44px"><img class="logo" src="https://getdwell.com/wp-content/uploads/2023/01/get-dwell-logo.svg" alt="Get Dwell" style="height: 52px; width: auto; display: block"></button>
+      <a href="tel:0000000000" class="btn" style="min-height: 54px; padding: 12px 22px; font-size: 18px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>
+        <span class="lg-only">Call [PHONE NUMBER]</span><span class="sm-only">Call us</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===== START ===== -->
+  <template v-if="v.isStart">
+    <section class="hero">
+      <div class="hero-in" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 56px; box-sizing: border-box">
+        <div style="max-width: 820px; display: flex; flex-direction: column; gap: 18px">
+          <span style="font: 800 17px 'Open Sans', sans-serif; color: #FFD58F; letter-spacing: .06em; text-transform: uppercase">Chicago &amp; the North Shore</span>
+          <h1 class="hero-h1" style="margin: 0; font-size: 58px; line-height: 1.05; font-weight: 900; color: #FFFFFF">No time? No skills?<br>No problem.</h1>
+          <p style="margin: 0; font-size: 22px; color: #FFFFFF; max-width: 680px">Tell us what needs doing at your home. We’ll find the right pro and show you the price.</p>
+          <label for="q" style="font: 800 20px 'Nunito Sans', sans-serif; color: #FFFFFF; margin-top: 8px">What do you need help with?</label>
+          <div class="searchbox">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5E5D60" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="align-self: center; margin-left: 10px"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+            <input id="q" type="search" autocomplete="off" placeholder="For example: leaky faucet" :value="v.q" @input="v.setQ">
+            <button type="button" class="btn btn-sun" @click="v.submit">Find help</button>
+          </div>
+          <template v-if="v.hasResults">
+            <div class="results" role="region" aria-label="Matching services">
+              <template v-for="(r, idx_r) in v.results" :key="idx_r"><button type="button" class="svc" @click="r.pick">
+              <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+                <template v-if="r.best"><span class="best">Best match</span></template>
+                <span class="svcname">{{ r.name }}</span>
+                <span class="svcsub">{{ r.sub }}</span>
+              </span>
+              <span style="display: flex; align-items: center; gap: 12px"><span :class="r.tbCls">{{ r.tbLabel }}</span><span class="arrow" aria-hidden="true">→</span></span>
+            </button></template>
+            </div>
+          </template>
+          <template v-if="v.isTyping">
+            <p style="margin: 0; font-size: 18px; color: #FFFFFF" aria-live="polite">Keep typing. We’ll show matches when you pause, or press <strong>Find help</strong>.</p>
+          </template>
+          <template v-if="v.noResults">
+            <div class="results" style="padding: 22px; font-size: 19px; color: #1F2430">
+              <strong>We couldn’t find that one.</strong> Try other words, choose a type of job below, or call us at <strong>[PHONE NUMBER]</strong>. We’re happy to help.
+            </div>
+          </template>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+            <span style="font-size: 17px; font-weight: 700; color: #FFFFFF">Most requested:</span>
+            <template v-for="(c, idx_c) in v.chips" :key="idx_c">
+              <button type="button" class="chip" @click="c.pick">{{ c.label }}</button>
+            </template>
+          </div>
+        </div>
+        <div class="svcmenu" role="region" aria-label="Browse Get Dwell services">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px">
+            <h2 style="margin: 0; font-size: 30px; font-weight: 900">Explore our services</h2>
+            <span style="font-size: 17px; color: #5E5D60">Tap a category, then tap a service to book it.</span>
+          </div>
+          <div class="smtabs" role="tablist" aria-label="Service categories">
+            <button type="button" role="tab" :class="v.catTab.repair" :aria-selected="v.catSel.repair" @click="v.catShow.repair"><img class="smimg" src="https://getdwell.com/wp-content/uploads/2023/01/home-repair-with-burst.svg" alt=""><span>Repair</span></button>
+            <button type="button" role="tab" :class="v.catTab.improve" :aria-selected="v.catSel.improve" @click="v.catShow.improve"><img class="smimg" src="https://getdwell.com/wp-content/uploads/2023/01/home-improvement-with-burst.svg" alt=""><span>Improve</span></button>
+            <button type="button" role="tab" :class="v.catTab.maintain" :aria-selected="v.catSel.maintain" @click="v.catShow.maintain"><img class="smimg" src="https://getdwell.com/wp-content/uploads/2023/01/home-maintenance-with-burst.svg" alt=""><span>Maintain</span></button>
+          </div>
+          <div role="tabpanel" :aria-label="`${v.catTitle} services`" style="display: flex; flex-direction: column; gap: 18px">
+            <p style="margin: 0; font-size: 18px">{{ v.catBlurb }}</p>
+            <div class="smgroup">
+              <h3>Services</h3>
+              <div class="pills"><template v-for="(sp, idx_sp) in v.catMain" :key="idx_sp"><button type="button" class="svcpill" @click="sp.pick">{{ sp.label }}</button></template></div>
+            </div>
+            <div class="smgroup">
+              <h3>Specialty services</h3>
+              <div class="pills"><template v-for="(sp, idx_sp) in v.catSpec" :key="idx_sp"><button type="button" class="svcpill" @click="sp.pick">{{ sp.label }}</button></template></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div style="max-width: 1160px; margin: 0 auto; padding: 48px 24px 24px; display: flex; flex-direction: column; gap: 22px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <h2 style="margin: 0; font-size: 38px; font-weight: 900">Or choose a type of job</h2>
+          <p style="margin: 0; font-size: 19px; color: #5E5D60">From the foundation to the roof, Get Dwell has you covered.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+            <button type="button" class="pillar" @click="v.pick_repair">
+              <img src="https://getdwell.com/wp-content/uploads/2023/01/home-repair-with-burst.svg" alt="">
+              <span style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px">
+                <span class="ptitle" style="color: #003D97">Repair</span>
+                <span style="font-size: 18px; line-height: 1.5">Have a repair needed in your home? Our handyman experts make sure it’s done right.</span>
+                <span style="font: 800 18px 'Nunito Sans', sans-serif; color: #004EC2; margin-top: 4px">See repair services →</span>
+              </span>
+            </button>
+            <button type="button" class="pillar" @click="v.pick_improve">
+              <img src="https://getdwell.com/wp-content/uploads/2023/01/home-improvement-with-burst.svg" alt="">
+              <span style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px">
+                <span class="ptitle" style="color: #003D97">Improve</span>
+                <span style="font-size: 18px; line-height: 1.5">You want to update and improve your home. Our remodeling team can make your vision a reality.</span>
+                <span style="font: 800 18px 'Nunito Sans', sans-serif; color: #004EC2; margin-top: 4px">See improve services →</span>
+              </span>
+            </button>
+            <button type="button" class="pillar" @click="v.pick_maintain">
+              <img src="https://getdwell.com/wp-content/uploads/2023/01/home-maintenance-with-burst.svg" alt="">
+              <span style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px">
+                <span class="ptitle" style="color: #003D97">Maintain</span>
+                <span style="font-size: 18px; line-height: 1.5">Our Whole Home Assessment and regular maintenance catch issues before they turn into major repairs.</span>
+                <span style="font: 800 18px 'Nunito Sans', sans-serif; color: #004EC2; margin-top: 4px">See maintain services →</span>
+              </span>
+            </button>
+        </div>
+      </div>
+    </section><section style="background: #F4F6FA; border-bottom: 1px solid #E3E7EE">
+      <div style="max-width: 1160px; margin: 0 auto; padding: 28px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+        <div class="trust"><img src="best-of.png" alt="Better magazine Best of award" style="width: 84px; height: auto; border-radius: 6px; flex: 0 0 84px; display: block"><span><strong>Best Handyman, Chicago &amp; North Shore</strong><br>“Best of” winner 10 years and counting</span></div>
+        <div class="trust"><span class="ticon" style="background: #E4F5EA"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A6B37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"></path><path d="M5 10v10h14V10"></path><path d="M9 20v-6h6v6"></path></svg></span><span><strong>Local supplies</strong><br>from family-owned hardware stores</span></div>
+        <a class="trust" href="https://www.google.com/search?q=Get+Dwell+Winnetka+reviews" target="_blank" rel="noopener" aria-label="Rated 4.8 out of 5 on Google from 58 reviews. Read our reviews on Google (opens in a new tab)" style="text-decoration: none; color: #3D3B3F"><span class="ticon" style="background: #FFF6D6"><svg width="26" height="26" viewBox="0 0 24 24" fill="#F9A429" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg></span><span><strong>4.8 ★ on Google</strong><br>58 reviews · 5.0 on Facebook<br><span style="color: #004EC2; font-weight: 700; text-decoration: underline">Read our reviews →</span></span></a>
+        <div class="trust"><span class="ticon" style="background: #E6EFFE"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003D97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span><span><strong>Insured &amp; EPA-certified</strong><br>serving homeowners since 2005</span></div>
+        <div class="trust"><span class="ticon" style="background: #E6EFFE"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003D97" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span><span><strong>Pay after</strong><br>the work is done</span></div>
+      </div>
+    </section>
+
+    
+
+    <section>
+      <div style="max-width: 1160px; margin: 0 auto; padding: 24px 24px 64px">
+        <div style="background: #FEF4E7; border: 2px solid #F9D29A; border-radius: 22px; padding: 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+          <div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px">
+            <h2 style="margin: 0; font-size: 32px; font-weight: 900">Tell us about your project</h2>
+            <p style="margin: 0; font-size: 19px">Fill out our request form. A Get Dwell Project Manager will get back to you.</p>
+          </div>
+          <div style="flex: 1 1 100%; background: #FFFFFF; border-radius: 18px; padding: 24px; box-sizing: border-box">
+            <template v-if="v.rqOpen">
+              <div style="display: flex; flex-direction: column; gap: 18px">
+                <h3 style="margin: 0; font-size: 22px; font-weight: 900">Contact details</h3>
+                <div class="rqgrid"><div class="field" style=""><label for="rqf">First name</label><input id="rqf" type="text" autocomplete="given-name" :value="v.rq.first" @input="v.rqOn.first"></div><div class="field" style=""><label for="rql">Last name</label><input id="rql" type="text" autocomplete="family-name" :value="v.rq.last" @input="v.rqOn.last"></div></div>
+                <div class="rqgrid"><div class="field" style=""><label for="rqe">Email</label><input id="rqe" type="email" autocomplete="email" :value="v.rq.email" @input="v.rqOn.email"></div><div class="field" style=""><label for="rqp">Phone</label><input id="rqp" type="tel" autocomplete="tel" :value="v.rq.phone" @input="v.rqOn.phone"></div></div>
+                <label class="rqcheck"><input type="checkbox" :checked="v.rq.mail" @change="v.rqOn.mail"> Email me Get Dwell news and offers</label>
+                <h3 style="margin: 6px 0 0; font-size: 22px; font-weight: 900">Address</h3>
+                <div class="field" style=""><label for="rqs">Street address</label><input id="rqs" type="text" autocomplete="address-line1" :value="v.rq.street" @input="v.rqOn.street"></div>
+                <div class="field" style=""><label for="rqu">Unit, apartment, suite (optional)</label><input id="rqu" type="text" autocomplete="address-line2" :value="v.rq.unit" @input="v.rqOn.unit"></div>
+                <div class="rqgrid3"><div class="field" style=""><label for="rqc">City</label><input id="rqc" type="text" autocomplete="address-level2" :value="v.rq.city" @input="v.rqOn.city"></div><div class="field" style=""><label for="rqst">State</label><input id="rqst" type="text" autocomplete="address-level1" :value="v.rq.state" @input="v.rqOn.state"></div><div class="field" style=""><label for="rqz">ZIP code</label><input id="rqz" type="text" autocomplete="postal-code" :value="v.rq.zip" @input="v.rqOn.zip"></div></div>
+                <h3 style="margin: 6px 0 0; font-size: 22px; font-weight: 900">Your project</h3>
+                <div class="field"><label for="rqd">What do you need done?</label><span style="font-size: 17px; color: #5E5D60">Please give as much detail as you can.</span><textarea id="rqd" rows="4" :value="v.rq.desc" @input="v.rqOn.desc"></textarea></div>
+                <div class="field"><label for="rqr">How did you hear about us?</label>
+                  <select id="rqr" :value="v.rq.ref" @change="v.rqOn.ref" style="font: 500 19px 'Open Sans', sans-serif; color: #1F2430; border: 2px solid #A9B0BC; border-radius: 12px; padding: 14px 16px; background: #fff; min-height: 56px">
+                    <option value="">Choose one</option>
+                    <option value="store">My hardware store</option>
+                    <option value="google">Google</option>
+                    <option value="friend">A friend or neighbor</option>
+                    <option value="repeat">I’ve used Get Dwell before</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <template v-if="v.rqErr"><div class="err" role="alert">Please add your name, a phone number or email, your street address and what you need done.</div></template>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+                  <button type="button" class="btn btn-sun" @click="v.rqSubmit">Send my request</button>
+                  <span style="font-size: 16px; color: #5E5D60">Preview of our request form. On the live site this goes straight to Get Dwell.</span>
+                </div>
+              </div>
+            </template>
+            <template v-if="v.rqSent">
+              <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px" role="status">
+                <h3 style="margin: 0; font-size: 26px; font-weight: 900">Thanks, {{ v.rq.first }}! We got your request.</h3>
+                <p style="margin: 0; font-size: 19px">A Get Dwell Project Manager will get back to you soon.</p>
+                <p style="margin: 0; font-size: 16px; color: #5E5D60">This is a preview, so nothing was sent. The live form on getdwell.com sends your request to Get Dwell.</p>
+                <button type="button" class="btn-out" @click="v.rqReset">Start a new request</button>
+              </div>
+            </template>
+          </div>
+          <p style="margin: 0; flex: 1 1 100%; font-size: 17px; color: #5E5D60">Rather talk? Call us at <strong>[PHONE NUMBER]</strong>.</p>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ===== CALLBACK DONE ===== -->
+  <template v-if="v.isCallback">
+    <main class="pmain" style="max-width: 720px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
+      <div style="width: 104px; height: 104px; border-radius: 50%; background: #E4F5EA; display: flex; align-items: center; justify-content: center"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#1A6B37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></div>
+      <h1 style="margin: 0; font-size: 46px; font-weight: 900">Thanks, {{ v.name }}!</h1>
+      <p style="margin: 0; font-size: 22px">A Get Dwell Project Manager will call you at <strong>{{ v.phone }}</strong>, usually within one business day.</p>
+      <button type="button" class="btn-out" @click="v.restart">Back to the start</button>
+    </main>
+  </template>
+
+  <!-- ===== STEPS ===== -->
+  <template v-if="v.inFlow">
+    <main class="pmain" style="max-width: 1160px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 28px 24px 72px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+        <button type="button" class="btn-out" @click="v.back">← Go back</button>
+        <span style="font: 800 18px 'Nunito Sans', sans-serif; color: #004EC2">Step {{ v.stepN }} of 4</span>
+      </div>
+      <ol class="steps" aria-label="Booking steps">
+        <template v-for="(st, idx_st) in v.steps" :key="idx_st"><li :class="st.cls"><span class="bar"></span>{{ st.label }}</li></template>
+      </ol>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+        <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+
+          <template v-if="v.isSub">
+            <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+              <template v-if="v.is_repair"><img src="https://getdwell.com/wp-content/uploads/2023/01/home-repair-with-burst.svg" alt="" style="width: 150px; height: auto; border-radius: 14px"></template><template v-if="v.is_improve"><img src="https://getdwell.com/wp-content/uploads/2023/01/home-improvement-with-burst.svg" alt="" style="width: 150px; height: auto; border-radius: 14px"></template><template v-if="v.is_maintain"><img src="https://getdwell.com/wp-content/uploads/2023/01/home-maintenance-with-burst.svg" alt="" style="width: 150px; height: auto; border-radius: 14px"></template>
+              <div style="display: flex; flex-direction: column; gap: 4px">
+                <span class="ptitle" style="color: #003D97; font-size: 20px">{{ v.pillarTitle }}</span>
+                <h1 style="margin: 0; font-size: 38px; line-height: 1.15; font-weight: 900">Which one is closest?</h1>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <template v-for="(g, idx_g) in v.subs" :key="idx_g">
+                <button type="button" class="grp" @click="g.pick"><span><span class="gtitle">{{ g.title }}</span><span class="gsub">{{ g.sub }}</span></span><span class="arrow" aria-hidden="true">→</span></button>
+              </template>
+            </div>
+            <p style="margin: 0; font-size: 19px">Not sure? Call us at <strong>[PHONE NUMBER]</strong>.</p>
+          </template>
+
+          <template v-if="v.isList">
+            <span class="ptitle" style="color: #003D97; font-size: 20px">{{ v.pillarTitle }}</span>
+            <h1 style="margin: 0; font-size: 38px; line-height: 1.15; font-weight: 900">{{ v.listTitle }}</h1>
+            <p style="margin: 0; font-size: 19px; color: #5E5D60">Tap the one that fits best.</p>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <template v-for="(r, idx_r) in v.groupList" :key="idx_r"><button type="button" class="svc" @click="r.pick">
+              <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+                <template v-if="r.best"><span class="best">Best match</span></template>
+                <span class="svcname">{{ r.name }}</span>
+                <span class="svcsub">{{ r.sub }}</span>
+              </span>
+              <span style="display: flex; align-items: center; gap: 12px"><span :class="r.tbCls">{{ r.tbLabel }}</span><span class="arrow" aria-hidden="true">→</span></span>
+            </button></template>
+            </div>
+          </template>
+
+          <template v-if="v.isWhen">
+            <h1 style="margin: 0; font-size: 38px; line-height: 1.15; font-weight: 900">{{ v.whenTitle }}</h1>
+            <section class="card" style="display: flex; flex-direction: column; gap: 10px">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+                <div :class="v.lv.avCls" aria-hidden="true">
+              <template v-if="v.lv.isH"><svg width="68" height="68" viewBox="0 0 48 48" fill="currentColor"><path d="M7 47c0-9.5 7.6-15.5 17-15.5S41 37.5 41 47z"></path><circle cx="24" cy="19" r="9" opacity="0.45"></circle><path d="M14.5 17c0-6 4.3-9.8 9.5-9.8s9.5 3.8 9.5 9.8z"></path><path d="M31 15.2h8.5v2.6H31z"></path></svg></template>
+              <template v-if="v.lv.isC"><svg width="68" height="68" viewBox="0 0 48 48" fill="currentColor"><path d="M7 47c0-9.5 7.6-15.5 17-15.5S41 37.5 41 47z"></path><circle cx="24" cy="19" r="9" opacity="0.45"></circle><path d="M15 18.5c0-6.2 4-10.5 9-10.5s9 4.3 9 10.5c-2-3-5-4.5-9-4.5s-7 1.5-9 4.5z"></path></svg></template>
+              <template v-if="v.lv.isM"><svg width="68" height="68" viewBox="0 0 48 48" fill="currentColor"><path d="M7 47c0-9.5 7.6-15.5 17-15.5S41 37.5 41 47z"></path><circle cx="24" cy="19" r="9" opacity="0.45"></circle><path d="M15 18.5c0-6.2 4-10.5 9-10.5s9 4.3 9 10.5c-2-3-5-4.5-9-4.5s-7 1.5-9 4.5z"></path><path d="M15.2 19.5c0 7 3.9 11.6 8.8 11.6s8.8-4.6 8.8-11.6c-1.8 2.8-4.8 3.9-8.8 3.9s-7-1.1-8.8-3.9z"></path></svg></template>
+            </div>
+                <div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 280px">
+                  <span class="pill" style="background: #FEF4E7; color: #8A4B00">We recommend for {{ v.svcName }}</span>
+                  <span class="display" style="font-size: 30px; font-weight: 900">{{ v.lv.name }}</span>
+                  <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 17px" role="img" aria-label="Rated 4.8 out of 5 on Google from 58 reviews"><svg width="20" height="20" viewBox="0 0 24 24" fill="#F9A429" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg><strong>4.8 out of 5</strong> on Google · 58 reviews</span>
+                  <span style="font-size: 18px">{{ v.typeLine }}</span>
+                </div>
+              </div>
+              <template v-if="v.canSwitch">
+                <template v-if="v.hideLevels"><button type="button" class="linkbtn" @click="v.openLevels">Want a different kind of pro?</button></template>
+                <template v-if="v.showLevels">
+                  <div style="display: flex; flex-direction: column; gap: 8px">
+                    <template v-for="(o, idx_o) in v.others" :key="idx_o"><button type="button" class="lvl" @click="o.pick"><span>{{ o.name }}</span><span style="font-weight: 600; color: #5E5D60">from {{ o.low }} per hour →</span></button></template>
+                  </div>
+                </template>
+              </template>
+            </section>
+            <template v-if="v.isListStyle">
+            <div style="display: flex; flex-direction: column; gap: 14px" role="radiogroup" aria-label="When">
+              <button type="button" :class="v.flexCls" @click="v.pickFlex" role="radio" :aria-checked="v.isFlex">
+                <span :class="v.flexRadio" aria-hidden="true"></span>
+                <span class="cbody">
+                  <span class="pill" style="background: #E4F5EA; color: #1A6B37">{{ v.flexBadge }}</span>
+                  <span class="ctitle">{{ v.flexTitle }}</span>
+                  <template v-if="v.isHourly"><span class="display" style="font-size: 30px; font-weight: 900; color: #1F2430">${{ v.lowRate }} <span style="font: 600 18px 'Open Sans', sans-serif; color: #5E5D60">per hour · 2-hour minimum</span></span></template>
+                  <span>We’ll pick a day in the next month and call you to set it up.</span>
+                </span>
+              </button>
+
+              <div :class="v.dayBoxCls">
+                <button type="button" class="choice" @click="v.pickDay" role="radio" :aria-checked="v.isDay" :aria-expanded="v.isDay" aria-controls="daylist">
+                  <span :class="v.dayRadio" aria-hidden="true"></span>
+                  <span class="cbody">
+                    <span class="ctitle">I need a certain day.</span>
+                    <span style="font-size: 19px">{{ v.dayLine }}</span>
+                    <template v-if="v.dayClosedHint"><span style="font-size: 17px; font-weight: 700; color: #004EC2">Tap to see the days and prices</span></template>
+                  </span>
+                  <span :class="v.chevCls" aria-hidden="true">▾</span>
+                </button>
+                <template v-if="v.isDay">
+                  <div class="daylist" id="daylist">
+                    <h2 style="margin: 0; font-size: 24px; font-weight: 900">Tap the day you want</h2>
+                    <div style="display: flex; flex-direction: column; gap: 8px">
+                      <template v-for="(d, idx_d) in v.rows" :key="idx_d">
+                        <button type="button" :class="d.cls" @click="d.pick" :aria-pressed="d.on"><span>{{ d.label }}</span><span style="display: inline-flex; align-items: center; gap: 10px"><template v-if="d.isLow"><span class="low">Lowest price</span></template><span>{{ d.price }}</span></span></button>
+                      </template>
+                    </div>
+                    <template v-if="v.canMore"><button type="button" class="btn-out" style="align-self: flex-start" @click="v.moreDays">Show more days</button></template>
+                    <template v-if="v.hasDate">
+                      <h2 style="margin: 14px 0 0; font-size: 24px; font-weight: 900">What time of day on {{ v.pickedShort }}?</h2>
+                      <div class="wgrid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+                        <template v-for="(w, idx_w) in v.windows" :key="idx_w"><button type="button" :class="w.cls" @click="w.pick" :aria-pressed="w.on">{{ w.label }}<span>{{ w.hours }}</span></button></template>
+                      </div>
+                    </template>
+                  </div>
+                </template>
+              </div>
+            </div>
+            </template>
+
+            <template v-if="v.isTileStyle">
+              <section class="card" style="display: flex; flex-direction: column; gap: 16px">
+                <h2 style="margin: 0; font-size: 26px; font-weight: 900">Tap a day</h2>
+                <div class="dgrid">
+                  <template v-for="(t, idx_t) in v.tiles" :key="idx_t">
+                    <button type="button" :class="t.cls" @click="t.pick" :aria-pressed="t.on" :aria-label="t.aria">
+                      <span class="tg">{{ t.tag }}</span>
+                      <span class="dn">{{ t.dn }}</span>
+                      <span class="dd">{{ t.dd }}</span>
+                      <span class="dp">{{ t.price }}</span>
+                      <span class="ph">{{ t.per }}</span>
+                    </button>
+                  </template>
+                  <button type="button" class="dmore" @click="v.toggleCal" :aria-expanded="v.calOpen">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg>
+                    <span>{{ v.moreLabel }}</span>
+                  </button>
+                </div>
+                <template v-if="v.isHourly"><p style="margin: 0; font-size: 17px; color: #5E5D60">Prices are per hour, with a 2-hour minimum. Green days cost the least.</p></template>
+
+                <template v-if="v.calOpen">
+                  <div style="border-top: 2px solid #EEF1F5; padding-top: 16px; display: flex; flex-direction: column; gap: 10px">
+                    <h3 style="margin: 0; font-size: 24px; font-weight: 900">{{ v.monthTitle }}</h3>
+                    <div class="mgrid">
+                      <span class="mhead">Sun</span><span class="mhead">Mon</span><span class="mhead">Tue</span><span class="mhead">Wed</span><span class="mhead">Thu</span><span class="mhead">Fri</span><span class="mhead">Sat</span>
+                      <template v-for="(m, idx_m) in v.calCells" :key="idx_m">
+                        <button type="button" :class="m.cls" :disabled="m.disabled" @click="m.pick" :aria-label="m.aria" :aria-pressed="m.on">
+                          <span class="mn">{{ m.num }}</span>
+                          <span class="mp">{{ m.sub }}</span>
+                          <span class="mt">{{ m.tag }}</span>
+                        </button>
+                      </template>
+                    </div>
+                  </div>
+                </template>
+
+                <template v-if="v.hasDate">
+                  <div style="border-top: 2px solid #EEF1F5; padding-top: 16px; display: flex; flex-direction: column; gap: 10px">
+                    <h3 style="margin: 0; font-size: 24px; font-weight: 900">What time of day on {{ v.pickedShort }}?</h3>
+                    <div class="wgrid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+                      <template v-for="(w, idx_w) in v.windows" :key="idx_w"><button type="button" :class="w.cls" @click="w.pick" :aria-pressed="w.on">{{ w.label }}<span>{{ w.hours }}</span></button></template>
+                    </div>
+                  </div>
+                </template>
+              </section>
+              <button type="button" :class="v.flexAltCls" style="align-self: flex-start" @click="v.pickFlex" :aria-pressed="v.isFlex">{{ v.flexAltLabel }}</button>
+            </template>
+            <template v-if="v.showChoice">
+              <div style="display: flex; align-items: center; gap: 10px; font-size: 19px; color: #1A6B37; font-weight: 700"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg><span>{{ v.whenShort }} · {{ v.priceShort }}</span></div>
+            </template>
+            <template v-if="v.whenReady"><button type="button" class="btn" style="align-self: flex-start" @click="v.toDetails">Next: your details →</button></template>
+          </template>
+
+          <template v-if="v.isDetails">
+            <h1 style="margin: 0; font-size: 38px; line-height: 1.15; font-weight: 900">How do we reach you?</h1>
+            <section class="card" style="display: flex; flex-direction: column; gap: 20px">
+              <div class="field"><label for="nm">Your name</label><input id="nm" type="text" autocomplete="name" :value="v.name" @input="v.setName"></div>
+              <div class="field"><label for="ph">Phone number</label><span style="font-size: 17px; color: #5E5D60">{{ v.phoneHelp }}</span><input id="ph" type="tel" autocomplete="tel" :value="v.phone" @input="v.setPhone"></div>
+              <div class="field"><label for="ad">Address where the work is</label><input id="ad" type="text" autocomplete="street-address" :value="v.addr" @input="v.setAddr"></div>
+              <div class="field"><label for="nt">Tell us a little about the job <span style="font: 500 17px 'Open Sans', sans-serif; color: #5E5D60">(optional)</span></label><textarea id="nt" rows="3" placeholder="For example: the kitchen faucet drips. Park in the driveway." :value="v.notes" @input="v.setNotes"></textarea></div>
+            </section>
+            <template v-if="v.detErr"><div class="err" role="alert">Please fill in your name, phone number and address.</div></template>
+            <button type="button" class="btn" style="align-self: flex-start" @click="v.toReview">Next: check your booking →</button>
+          </template>
+
+          <template v-if="v.isReview">
+            <h1 style="margin: 0; font-size: 38px; line-height: 1.15; font-weight: 900">Check your booking</h1>
+            <p style="margin: 0; font-size: 19px; color: #5E5D60">Make sure everything is right. Tap “Change” to fix anything.</p>
+            <section class="card" style="padding-top: 6px; padding-bottom: 12px">
+              <div class="sumrow"><span><strong>Service:</strong> {{ v.svcName }}</span><button type="button" class="linkbtn" @click="v.goStart">Change</button></div>
+              <div class="sumrow"><span><strong>Who:</strong> {{ v.lv.name }}</span><button type="button" class="linkbtn" @click="v.goWhen">Change</button></div>
+              <div class="sumrow"><span><strong>When:</strong> {{ v.whenText }}</span><button type="button" class="linkbtn" @click="v.goWhen">Change</button></div>
+              <div class="sumrow"><span><strong>Price:</strong> {{ v.priceText }}</span><span></span></div>
+              <div class="sumrow"><span><strong>Contact:</strong> {{ v.name }}, {{ v.phone }}</span><button type="button" class="linkbtn" @click="v.goDetails">Change</button></div>
+              <div class="sumrow" style="border-bottom: 0"><span><strong>Address:</strong> {{ v.addr }}</span><button type="button" class="linkbtn" @click="v.goDetails">Change</button></div>
+            </section>
+            <p style="margin: 0; font-size: 19px">{{ v.payLine }}</p>
+            <button type="button" class="btn btn-sun" style="align-self: flex-start; font-size: 22px; min-height: 68px; padding: 18px 34px" @click="v.book">{{ v.bookLabel }}</button>
+          </template>
+        </div>
+
+        <template v-if="v.showSummary">
+          <aside aria-label="Your booking so far" style="flex: 1 1 300px; max-width: 420px">
+            <div class="sumcard">
+              <span class="display" style="font-size: 22px; font-weight: 900">Your booking</span>
+              <div class="sumline"><span>Service</span><span>{{ v.svcName }}</span></div>
+              <div class="sumline"><span>Who</span><span>{{ v.lv.name }}</span></div>
+              <div class="sumline"><span>When</span><span>{{ v.whenShort }}</span></div>
+              <div class="sumline" style="border-bottom: 0; padding-bottom: 0"><span>Price</span><span>{{ v.priceShort }}</span></div>
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 16px; color: #3D3B3F; padding-top: 6px"><svg width="20" height="20" viewBox="0 0 24 24" fill="#F9A429" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg><span><strong>4.8 ★</strong> on Google (58 reviews) · Best Handyman 10 years running</span></div>
+            </div>
+          </aside>
+        </template>
+      </div>
+    </main>
+  </template>
+
+  <!-- ===== DONE ===== -->
+  <template v-if="v.isDone">
+    <main class="pmain" style="max-width: 760px; margin: 0 auto; padding: 56px 24px 72px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
+      <div style="width: 112px; height: 112px; border-radius: 50%; background: #E4F5EA; display: flex; align-items: center; justify-content: center"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1A6B37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></div>
+      <h1 style="margin: 0; font-size: 50px; font-weight: 900">You’re all set, {{ v.firstName }}!</h1>
+      <p style="margin: 0; font-size: 22px">{{ v.doneText }}</p>
+      <div class="sumcard" style="width: 100%; box-sizing: border-box; text-align: left">
+        <div class="sumline"><span>Service</span><span>{{ v.svcName }}</span></div>
+        <div class="sumline"><span>Who</span><span>{{ v.lv.name }}</span></div>
+        <div class="sumline"><span>When</span><span>{{ v.whenText }}</span></div>
+        <div class="sumline" style="border-bottom: 0; padding-bottom: 0"><span>Price</span><span>{{ v.priceText }}</span></div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+        <button type="button" class="btn">Add to my calendar</button>
+        <button type="button" class="btn-out" @click="v.restart">Book something else</button>
+      </div>
+      <p style="margin: 0; font-size: 19px; color: #5E5D60">Need to change something? Call us at <strong>[PHONE NUMBER]</strong>.</p>
+    </main>
+  </template>
+</div>
+</script>
+<script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>
+<script>
+class DCLogic {
+  constructor(props) { this.props = props || {}; }
+  setState(u) { Object.assign(this.state, u); }
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { screen: 'start', q: '', submitted: false, typing: false, pillar: null, sub: null, svc: null, level: null, mode: null, picked: null, win: null, page: 0, nDays: 0, levelsOpen: false, err: false, name: '', phone: '', addr: '', notes: '', cameFrom: 'start', cameFromList: 'start' };
+  }
+  componentWillUnmount() { if (this._typingTimer) clearTimeout(this._typingTimer); }
+  renderVals() {
+    var s = this.state, self = this;
+    var set = function (u) { self.setState(Object.assign({ err: false }, u)); };
+    var SV = [["Handyman Services", "hourly", "handy", "tv hang mount shelves pictures mirror furniture assembly small repair odd jobs handyman handy man odd jobs honey do list tv television mount hang hanging shelf shelves picture pictures frame mirror curtain rod blinds furniture assemble assembly ikea bed desk dresser bookcase towel bar toilet paper holder doorbell smoke detector battery beep loose handle knob cabinet hinge small repair caulk caulking recaulk re-caulk silicone sealant regrout", ["can someone hang my tv on the wall?", "i need shelves put up in my living room", "who can hang pictures and a big mirror for me?", "i have a list of small things to fix around the house", "my cabinet door is loose and won't close right", "can you replace the batteries in my smoke detectors?", "i need a towel bar and toilet paper holder installed", "looking for a handyman near me", "i need a handyman for a couple of hours", "can someone re-caulk my shower and tub?", "the caulk around my bathroom sink is moldy", "put together furniture i ordered from wayfair", "install a towel bar and a few other small things", "i have some miscellaneous repairs around the house"], "", "", "Repair", 599], ["Carpentry Services", "hourly", "carp", "wood trim baseboard stairs carpenter carpentry wood woodwork trim baseboard molding moulding stairs step stair tread banister closet shelving", ["my baseboard is coming off the wall", "can someone fix a loose stair step?", "i need new trim put in around a doorway", "the wood on my stair railing is wobbly", "can you build simple shelves in my closet?", "a piece of wood molding is cracked and needs replacing", "my door frame is damaged \u2014 can a carpenter fix it?", "i need a carpenter for a small wood repair", "can you widen a doorway?", "build a custom surround for my new refrigerator", "i need a carpenter for a few hours", "can you fix rotted wood trim on my house?"], "", "", "Repair", 174], ["Electrical Services", "hourly", "elec", "outlet switch light fixture ceiling fan wiring electrician electric electrical outlet plug switch light lights lighting fixture lamp ceiling fan flicker flickering breaker tripping power out no power sparks wiring dimmer gfci chandelier", ["my outlet stopped working", "a light switch isn't turning the light on", "my lights keep flickering", "can someone install a new ceiling fan?", "the breaker keeps tripping", "i want a new light fixture put in my kitchen", "half of my room has no power", "i need a licensed electrician", "i need a licensed electrician for a few hours", "can you add a new outlet?", "install an exhaust fan in my bathroom"], "", "", "Repair", 92], ["Plumbing Repair", "hourly", "plumb", "leak faucet toilet sink drain pipe water heater plumber plumbing leak leaky leaking drip dripping faucet tap toilet running clogged clog drain slow sink shower tub bathtub pipe pipes burst water heater garbage disposal low pressure", ["my kitchen faucet is dripping", "my toilet keeps running", "the bathroom sink is clogged", "there's water leaking under my sink", "my shower drains really slowly", "can someone replace my old faucet?", "i think a pipe is leaking in the basement", "i need a plumber", "there's a leak under my kitchen cabinet", "my hose spigot outside is leaking", "can you replace my garbage disposal?"], "", "", "Repair", 98], ["Painting", "estimate", "paint", "paint walls rooms touch up paint painter painting walls room rooms ceiling touch up trim color colour", ["i want a room painted", "can you paint my kitchen cabinets?", "my walls need a fresh coat of paint", "i need the outside of my house painted", "can someone touch up the paint on my trim?", "i want my ceiling painted", "how much to paint a bedroom?", "looking for a painter for my living room"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Repair", 61], ["Drywall Repair: Wall & Ceiling", "hourly", "handy", "hole crack patch ceiling wall drywall sheetrock plaster hole holes crack cracks patch dent ceiling stain water stain wall damage", ["there's a hole in my wall from the doorknob", "can you patch cracks in my ceiling?", "i have a water stain on my ceiling that needs fixing", "my plaster walls are cracking", "can someone fix nail holes before i paint?", "a piece of my ceiling is sagging", "i need drywall patched and painted", "my wall got damaged when we moved furniture", "fix my ceiling after a water leak"], "", "", "Repair", 51], ["Door & Window Installation", "hourly", "carp", "door window storm screen sticking door doors window windows sticking stuck squeaky squeak creaky drafty draft storm door screen door lock latch", ["my windows are drafty", "i want new windows put in", "my front door is old and i want a new one", "can you install a storm door?", "my door sticks and is hard to close", "i want more energy efficient windows", "can you replace a patio door?", "my window is cracked and needs replacing", "my third floor window won't open", "a window is broken and needs repair", "my door won't latch or lock", "the window sash is stuck"], "", "", "Improve", 102], ["Grab Bar & Railing Installation", "fixed", "handy", "grab bar railing handrail bathroom safety stairs grab bar bars railing railings handrail hand rail bathroom safety fall stairs shower aging in place", ["i need grab bars in my shower", "can you put a handrail on my stairs?", "i want to make my bathroom safer for my mom", "i need a railing by my front steps", "can you install a grab bar next to the toilet?", "i'm worried about falling in the tub", "i need help making my home safer as i get older", "my stair railing is missing"], "$259 for the first grab bar or railing, $129 for each one after", "$259", "Improve", 52], ["Mailbox & Post", "fixed", "handy", "mailbox post replace install mailbox mail box post", ["the snowplow knocked over my mailbox", "my mailbox post is broken", "my mailbox is leaning", "can you replace my mailbox and post?", "my mailbox got hit by a car", "the wooden post for my mailbox is rotten", "i need a new mailbox put in", "mailbox fell over", "i want a new mailbox installed", "can you put in a mailbox post?", "i bought a mailbox \u2014 can you install it?", "i need a new mailbox at the curb", "can you set my mailbox post in concrete?", "i want a nicer mailbox", "new post and mailbox for my house", "mailbox installation"], "$299, labor and materials included", "$299", "Repair", 52], ["Shutter Repair or Replacement", "hourly", "handy", "shutters shutter shutters", ["one of my shutters fell off", "my shutters are cracked and faded", "can you replace my old shutters?", "a shutter is hanging loose", "i want new shutters for my house", "my wooden shutters are rotting", "can you fix vinyl shutters?", "shutter blew off in the wind"], "", "", "Repair", 174], ["Fence & Gate Repair", "hourly", "carp", "fence gate fence gate broken fence leaning fence gate latch", ["my fence is leaning over", "my gate won't latch", "some fence boards fell down in the storm", "the gate drags on the ground", "a fence post is broken", "can you fix a chain link fence?", "my gate hinge is broken", "i need my fence fixed", "fence repair after a storm"], "", "", "Repair", 100], ["Gutter & Downspout Repair", "hourly", "handy", "gutter downspout gutter gutters downspout downspouts overflowing sagging gutter leaking gutter", ["my gutters are overflowing when it rains", "a gutter is sagging and pulling away", "my downspout fell off", "water is pouring over the gutter onto my porch", "my gutters are leaking at the seams", "can you replace my old gutters?", "the downspout is dumping water by my foundation", "i need gutter repair", "my gutters need to be cleaned out", "gutter cleaning"], "", "", "Repair", 129], ["Gutter Guard Installation", "hourly", "handy", "gutter guard leaves gutter guard guards leaves clog leaf", ["i'm tired of cleaning my gutters", "my gutters keep filling with leaves", "can you put covers on my gutters?", "i want gutter guards installed", "how do i stop my gutters from clogging?", "i don't want to climb a ladder to clean gutters anymore", "leaf guards for gutters", "do gutter guards work?"], "", "", "Improve", 129], ["Deck Repair & Refresh", "hourly", "carp", "deck boards stain porch deck decks porch boards stain staining railing rotten", ["some boards on my deck are rotten", "my deck railing is loose", "can you stain and seal my deck?", "the steps on my deck are wobbly", "my deck looks old and gray \u2014 can it be refreshed?", "i need my deck cleaned and refinished", "a board on my porch is cracked", "is my deck safe to use?", "can you fix my porch steps?"], "", "", "Repair", 100], ["Backsplash Installation", "hourly", "handy", "backsplash tile kitchen backsplash tile tiles kitchen wall", ["i want a new tile backsplash in my kitchen", "can you put tile behind my bathroom sink?", "i'd like to update my kitchen backsplash", "can you install a backsplash for my wet bar?", "my backsplash tiles are cracked", "i picked out tile \u2014 can you install it?", "how much to tile behind my stove?", "i want subway tile in my kitchen"], "", "", "Improve", 55], ["Wallpaper Installation", "hourly", "handy", "wallpaper wallpaper wall paper", ["i want wallpaper put up", "can you remove my old wallpaper?", "i bought designer wallpaper \u2014 can you hang it?", "can you wallpaper one accent wall?", "my wallpaper is peeling off", "i want wallpaper in my powder room", "who hangs wallpaper near me?", "can you take down wallpaper and paint instead?"], "", "", "Improve", 61], ["Window Well Cover Installation", "hourly", "handy", "window well cover basement window well cover basement window", ["my window wells fill with water", "i need covers for my basement window wells", "leaves and trash keep getting in my window wells", "water comes in through my basement window", "can you clean out my window wells?", "i want a cover so no one falls into the window well", "animals keep getting into my window wells", "clear window well covers"], "", "", "Improve", 66], ["Chore Taskers (Handyman Lite)", "hourly", "chore", "chores help around the house moving heavy lifting light bulbs chores chore help around house heavy lifting move furniture rearrange light bulbs bulb high ceiling hang holiday lights christmas lights decorations errands", ["can someone put together furniture i bought?", "i need help moving heavy boxes to the basement", "who can change the light bulbs i can't reach?", "can you help me hang holiday lights and decorations?", "i need an extra pair of hands to organize my garage", "can someone help me pack and unpack after a move?", "help taking down christmas decorations", "is there someone who can do small chores around the house?"], "", "", "Repair", 599], ["Junk Pickup", "estimate", "chore", "junk trash haul away remove old furniture junk trash garbage haul hauling away remove removal old furniture couch mattress appliance clutter declutter dump", ["i need junk hauled away", "can you take away an old couch?", "i have an old mattress to get rid of", "can someone clean out my garage and haul it away?", "i need an old refrigerator removed", "how do i get rid of old furniture?", "same-day junk removal", "take away boxes and trash from my basement"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Maintain", 37], ["Move Out Cleanup", "estimate", "chore", "move out clean empty house move out moving cleanup clean empty house apartment", ["i need my house cleaned after we move out", "can you clean my house before the new owners move in?", "clean my empty apartment", "i'm selling my house and need it cleaned", "deep clean after moving", "my tenant moved out and left a mess", "move-out cleaning service", "clean the whole house top to bottom"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Maintain", 37], ["Window Washing", "estimate", "chore", "window washing clean windows window washing clean windows cleaning glass", ["i want my windows washed", "can you clean my windows inside and out?", "my second floor windows are too high to clean", "can you clean my skylights?", "i want my window screens and tracks cleaned", "do you have a yearly window washing plan?", "clean my windows before a party", "window cleaning service"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Maintain", 37], ["Pressure Washing", "estimate", "chore", "pressure power wash driveway siding patio pressure power wash washing driveway sidewalk siding patio deck clean", ["can you power wash my driveway?", "my siding is dirty and green", "i want my patio pressure washed", "can you clean my deck with a pressure washer?", "my sidewalk is stained and dirty", "power wash the outside of my house", "clean my brick pavers", "pressure washing service near me"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Maintain", 37], ["Attic: Vacuum & Cleanup", "fixed", "chore", "attic clean attic clean cleanup vacuum droppings mice critters", ["my attic is dirty and dusty", "there are mouse droppings in my attic", "can someone clean out my attic?", "i want my attic vacuumed and wiped down", "my attic is full of dust and debris", "clean the attic after animals were removed", "attic cleaning service", "i need my attic cleaned before i store things"], "$495 for two cleaners, 2-hour minimum", "$495", "Maintain", 37], ["Basement & Crawlspace: Vacuum & Cleanup", "fixed", "chore", "basement crawlspace clean basement crawlspace crawl space clean cleanup vacuum", ["my basement is dirty and dusty", "can someone clean out my crawlspace?", "i need my basement cleaned after a flood", "there are cobwebs and dust everywhere in my basement", "clean my basement before i finish it", "my crawlspace smells musty", "basement cleaning service", "i want my basement vacuumed and mopped"], "$495 for two cleaners, 2-hour minimum", "$495", "Maintain", 66], ["Air Duct Cleaning", "estimate", "duct", "air duct vents dust air duct ducts vents vent dust dusty furnace hvac allergies", ["i want my air ducts cleaned", "my house is really dusty", "my vents blow dust when the heat comes on", "we have pets and allergies \u2014 should i clean my ducts?", "i just finished a remodel and the house is dusty", "my allergies are worse inside", "can you clean my furnace vents?", "how often should air ducts be cleaned?"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Maintain", 37], ["Remodeling", "estimate", "spec", "remodel kitchen renovation remodel remodeling renovate renovation kitchen addition makeover redo", ["i want to remodel my kitchen", "can you redo my basement?", "i'm thinking about adding a mudroom", "i want to open up a wall between two rooms", "can you turn a spare room into an office?", "i'd like to update my whole first floor", "how do i get started on a remodel?", "do you do home additions?", "i want to talk to a home improvement expert about a project"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Improve", 55], ["Bathroom Remodeling & Renovation", "estimate", "spec", "bathroom shower tub remodel bathroom bath remodel renovate shower tub walk in shower vanity tile", ["i want to update my bathroom", "can you replace my tub with a walk-in shower?", "my bathroom is old and needs a makeover", "i want new tile and a new vanity in my bathroom", "can you make my bathroom safer and easier to use?", "i'd like to redo my powder room", "how much does a bathroom remodel cost?", "i want a bigger shower", "i want new tile floors in my bathroom", "regrout and retile my shower"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Improve", 55], ["Carpentry: Custom Cabinets & Built-ins", "estimate", "master", "cabinets built-ins bookshelves custom cabinets cabinet built in builtin built ins bookshelves custom shelving wainscoting", ["i want built-in bookshelves", "can you build custom kitchen cabinets?", "i need a mudroom bench with storage", "i'd like a built-in desk for my office", "can you make a window seat?", "i want custom closet shelving", "can you build a library wall in my living room?", "i want cabinets made to fit an odd space"], "Free estimate from your photos. If we need to visit, it\u2019s $99, and that comes off your project.", "Free estimate", "Improve", 174], ["Roof Repair", "estimate", "spec", "roof leak shingles roof roofing leak leaking shingles missing shingle ceiling stain ice dam flashing", ["my roof is leaking", "i see a water stain on my ceiling after it rains", "some shingles blew off my roof", "i have ice dams on my roof", "water is coming in near my skylight", "can my roof be fixed instead of replaced?", "i found shingles in my yard after the storm", "i need a roofer to look at a leak"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Repair", 129], ["Roof Replacement", "estimate", "spec", "new roof roof new roof replace roofing reroof", ["i need a new roof", "my roof is old and needs replacing", "how much does a new roof cost?", "my shingles are curling and worn out", "i want a roof that stops ice dams", "can you replace a cedar roof?", "my roof is over 20 years old", "who replaces roofs near me?"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Improve", 129], ["Masonry Repair", "estimate", "spec", "brick stone tuckpointing concrete steps masonry brick bricks stone tuckpointing tuck pointing mortar concrete steps stoop crack", ["the bricks on my house are crumbling", "my front steps are cracked", "the mortar between my bricks is falling out", "do you do tuckpointing?", "my stone wall is coming apart", "there's a crack in my brick wall", "the concrete stoop by my door is broken", "i need someone to fix brickwork", "my brick patio is cracked and uneven"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Repair", 48], ["Chimney Repair", "estimate", "spec", "chimney chimney fireplace flue cap", ["bricks are falling off my chimney", "my chimney cap is broken", "water is leaking around my chimney", "the top of my chimney is cracked", "can someone check and fix my chimney?", "my chimney is leaning or looks damaged", "i need my chimney crown repaired", "do you repair chimneys and flues?", "i need my chimney cleaned", "chimney sweep and inspection"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Repair", 129], ["Home Exterior Repair & Siding Repair", "estimate", "spec", "siding exterior siding exterior outside wall soffit fascia trim rot", ["a piece of siding blew off my house", "my siding is cracked and damaged", "the stucco on my house is cracking", "there's rotten wood on the outside of my house", "can you fix the trim under my roof?", "my siding is loose and flapping", "water is getting behind my siding", "the outside of my house needs repairs"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Repair", 48], ["Basement Waterproofing", "estimate", "spec", "basement water wet leak waterproof basement water wet damp leak leaking flooding flood seepage waterproof waterproofing foundation crack", ["water comes into my basement when it rains", "my basement is damp and wet", "there's a crack in my foundation and it leaks", "how do i stop my basement from flooding?", "my basement walls get wet in the spring", "water is seeping in at the floor of my basement", "my basement flooded \u2014 what do i do?", "i want my basement waterproofed", "water leaks in through my basement window", "my basement leaks every time it rains hard"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Repair", 66], ["Basement: Sump Pump & Backup System", "estimate", "spec", "sump pump flooding backup sump pump pit backup battery flooding flood", ["my sump pump stopped working", "i want a backup sump pump", "what if my sump pump fails when the power goes out?", "my sump pump is old and noisy", "i need a battery backup for my sump pump", "my basement flooded because the sump pump failed", "can you install the sump pump i bought?", "my sump pump runs all the time"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Maintain", 66], ["Attic: Insulation Installation", "estimate", "spec", "insulation attic cold drafty insulation insulate attic cold drafty heating bills energy", ["my house is cold and drafty", "my heating bills are too high", "i need more insulation in my attic", "my upstairs rooms are freezing in winter", "can you add blown-in insulation?", "i want spray foam insulation", "ice is building up on my roof", "how do i make my house warmer?"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Maintain", 34], ["Mold Cleanup & Remediation", "estimate", "spec", "mold mildew mold mould mildew musty smell black spots", ["i found mold in my basement", "there are black spots on my bathroom ceiling", "my house smells musty", "can you get rid of mold?", "i think there's mold behind my wall", "mold came back after i cleaned it", "mold after a water leak", "is this mold dangerous?"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Maintain", 66], ["Skylight Installation", "estimate", "spec", "skylight skylight sky light", ["i want a skylight in my kitchen", "can you add a skylight to bring in more light?", "my skylight is old and needs replacing", "my skylight leaks", "i'd like a skylight that opens for fresh air", "can you put a skylight in my bathroom?", "how much is a new skylight?", "my house is too dark \u2014 can you add skylights?"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Improve", 129], ["Home Backup Generator Installation", "estimate", "spec", "generator power outage generator backup power outage outages standby generac", ["i want a backup generator for power outages", "my power goes out in storms", "i need my sump pump to work when the power is out", "can you install a whole house generator?", "how much is a home generator?", "i want a generator that turns on by itself", "keep my heat and fridge running in a power outage", "do you install generac generators?"], "Free estimate from your photos. If we need to visit, it\u2019s $99\u2013$149, and that comes off your project.", "Free estimate", "Improve", 92], ["Car Charging Station Installation", "estimate", "spec", "ev car charger electric vehicle tesla ev car charger charging station electric vehicle tesla plug in", ["i need a charger for my electric car", "can you install a tesla charger in my garage?", "i bought a hybrid \u2014 can you put in a car charger?", "do i need an electrical upgrade for an ev charger?", "i want a faster charger at home", "can you install a 240 volt outlet in my garage?", "electric vehicle charging station for my house", "who installs home car chargers?", "estimate for a car charging station"], "Free estimate from your photos. If we need to visit, it\u2019s $99\u2013$149, and that comes off your project.", "Free estimate", "Improve", 92], ["Fences, Enclosures & Dog Run Installation", "estimate", "spec", "new fence dog run enclosure new fence fencing enclosure dog run dog pet yard privacy fence", ["i want a new fence in my backyard", "i need a dog run for my dog", "can you put in a privacy fence?", "i want a fence to keep my dog in the yard", "can you build an enclosure for my trash cans?", "i'd like a new gate and fence", "how much does a new fence cost?", "aluminum or wood fence for my yard"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Improve", 100], ["Get Dwell Whole Home Assessment", "fixed", "insp", "whole home inspection checkup whole home assessment inspection checkup check up look over what needs fixing maintenance plan", ["can someone look over my whole house?", "i want a checkup for my home", "what needs fixing in my house?", "i just bought a house and want it looked over", "help me make a list of repairs to plan for", "i want to catch problems before they get expensive", "home maintenance inspection", "my house is getting older \u2014 what should i take care of?", "i want an estimate for several repairs at once"], "$199, or $99 for existing Get Dwell customers", "$199", "Maintain", 34], ["Attic Assessment", "estimate", "insp", "attic inspection attic assessment inspection check", ["can someone check my attic?", "i think there's something living in my attic", "my attic might have mold", "is my attic insulated enough?", "my upstairs is always too hot or too cold", "i hear noises in my attic", "i want my attic inspected", "is my attic properly vented?"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Maintain", 34], ["Electrical Safety Assessment", "estimate", "elec", "electrical safety inspection electrical safety assessment inspection check wiring old house", ["is the wiring in my old house safe?", "can an electrician check my house for safety?", "my outlets get warm", "i smell something burning near an outlet", "my electrical panel is very old", "i want my electrical system checked", "do i have the old dangerous kind of wiring?", "electrical inspection for my home"], "Free estimate. If we need to visit to price the job, any visit fee comes off your project.", "Free estimate", "Maintain", 34], ["Roof: Drone Video & Assessment", "fixed", "insp", "roof drone inspection roof drone video assessment inspection check", ["can someone check my roof without climbing on it?", "i want my roof looked at after a storm", "how long will my roof last?", "can you take a video of my roof?", "do i need a new roof or just repairs?", "roof inspection", "i'm selling my house and want the roof checked", "drone roof inspection"], "$99, includes the drone video, and it comes off any roof work you do with us", "$99", "Maintain", 34], ["Bi-fold Door Repair", "hourly", "handy", "bifold bi fold folding closet door doors track pivot hinge pin off track stuck", ["my closet door keeps falling off the track", "the bi-fold door won't close all the way", "can you fix a folding closet door?", "the little pin on top of my closet door broke", "my closet doors are stuck and hard to open", "one panel of my closet door is crooked", "bifold door came off the track again", "who repairs sliding or folding closet doors?", "my closet door is hard to open and close"], "", "", "Repair", 102], ["Dog Walking", "fixed", "walker", "dog dogs walk walker walking pet puppy park", ["i need someone to walk my dog", "can you walk my dog while i'm at work?", "daily dog walker", "can someone take my dog to the park?", "i need a dog walker for next week", "long walk for an energetic dog", "dog walking with photo updates", "who can walk my dog near me?"], "$35 for 30 minutes, $50 for 60 minutes, $70 for 90 minutes", "from $35", "Dog walking", 0]];
+    var PILLARS = [["repair", "Repair", "Have a repair needed in your home? Our handyman experts make sure it\u2019s done right.", "https://getdwell.com/wp-content/uploads/2023/01/home-repair-with-burst.svg", [["Small fixes and odd jobs", "Hang a TV, fix a closet door, patch a wall", ["Handyman Services", "Bi-fold Door Repair", "Chore Taskers (Handyman Lite)", "Drywall Repair: Wall & Ceiling", "Painting"]], ["Wood, doors and decks", "Carpentry, decks, fences, shutters, mailbox", ["Carpentry Services", "Deck Repair & Refresh", "Fence & Gate Repair", "Shutter Repair or Replacement", "Mailbox & Post"]], ["Lights, outlets and switches", "A licensed electrician", ["Electrical Services"]], ["Leaks, toilets and faucets", "A plumber", ["Plumbing Repair"]], ["Roof, gutters and outside walls", "Roof, gutters, siding, brick, chimney", ["Roof Repair", "Gutter & Downspout Repair", "Home Exterior Repair & Siding Repair", "Masonry Repair", "Chimney Repair"]], ["Wet basement", "Water coming in, damp walls", ["Basement Waterproofing"]]]], ["improve", "Improve", "You want to update and improve your home. Our remodeling team can make your vision a reality.", "https://getdwell.com/wp-content/uploads/2023/01/home-improvement-with-burst.svg", [["Kitchen, bathroom and remodels", "Remodels, cabinets, backsplash", ["Remodeling", "Bathroom Remodeling & Renovation", "Carpentry: Custom Cabinets & Built-ins", "Backsplash Installation"]], ["Walls, paint and wallpaper", "Fresh paint or new wallpaper", ["Painting", "Wallpaper Installation"]], ["Doors, windows and skylights", "New doors, windows, skylights", ["Door & Window Installation", "Skylight Installation", "Window Well Cover Installation"]], ["Safety and comfort", "Grab bars, backup power, car charger", ["Grab Bar & Railing Installation", "Home Backup Generator Installation", "Car Charging Station Installation"]], ["Outside the house", "New roof, gutter guards, fences, mailbox", ["Roof Replacement", "Gutter Guard Installation", "Fences, Enclosures & Dog Run Installation", "Mailbox & Post"]], ["Smaller jobs", "A handyman or chore help", ["Handyman Services", "Chore Taskers (Handyman Lite)"]]]], ["maintain", "Maintain", "Our Whole Home Assessment and regular maintenance catch issues before they turn into major repairs.", "https://getdwell.com/wp-content/uploads/2023/01/home-maintenance-with-burst.svg", [["Check my home", "Whole home, attic, electrical, roof", ["Get Dwell Whole Home Assessment", "Attic Assessment", "Electrical Safety Assessment", "Roof: Drone Video & Assessment"]], ["Clean and haul away", "Junk, air ducts, windows, pressure washing", ["Junk Pickup", "Air Duct Cleaning", "Pressure Washing", "Window Washing", "Move Out Cleanup"]], ["Attic and basement", "Cleanups, insulation, sump pump, mold", ["Attic: Vacuum & Cleanup", "Attic: Insulation Installation", "Basement: Sump Pump & Backup System", "Basement & Crawlspace: Vacuum & Cleanup", "Mold Cleanup & Remediation"]], ["Everyday help", "Chores and small fixes", ["Chore Taskers (Handyman Lite)", "Handyman Services"]]]]];
+    var LV = {
+      chore: { name: 'Chore Tasker', rate: 40, avCls: 'av av1', isH: true, isC: false, isM: false, fam: true },
+      handy: { name: 'Handyman', rate: 55, avCls: 'av av1', isH: true, isC: false, isM: false, fam: true },
+      carp: { name: 'Carpenter', rate: 75, avCls: 'av av2', isH: false, isC: true, isM: false, fam: true },
+      master: { name: 'Master Carpenter', rate: 110, avCls: 'av av3', isH: false, isC: false, isM: true, fam: false },
+      elec: { name: 'Electrician', rate: 95, avCls: 'av av4', isH: false, isC: true, isM: false, fam: false },
+      plumb: { name: 'Plumber', rate: 249, avCls: 'av av5', isH: true, isC: false, isM: false, fam: false },
+      spec: { name: 'Project Manager', rate: 0, avCls: 'av av3', isH: false, isC: true, isM: false, fam: false },
+      insp: { name: 'Home assessment pro', rate: 0, avCls: 'av av3', isH: false, isC: false, isM: true, fam: false },
+      paint: { name: 'Painter', rate: 0, avCls: 'av av2', isH: false, isC: true, isM: false, fam: false },
+      walker: { name: 'Dog walker', rate: 0, avCls: 'av av1', isH: true, isC: false, isM: false, fam: false },
+      duct: { name: 'Air duct crew', rate: 0, avCls: 'av av5', isH: true, isC: false, isM: false, fam: false }
+    };
+    var TB = { estimate: 'Free estimate', fixed: 'Set price' };
+    var DN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], DL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], ML = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var days = [];
+    var today0 = new Date(); today0 = new Date(today0.getFullYear(), today0.getMonth(), today0.getDate());
+    for (var i = 0; i < 30; i++) { var dt = new Date(today0.getFullYear(), today0.getMonth(), today0.getDate() + 1 + i); days.push({ key: dt.getMonth() + '-' + dt.getDate(), y: dt.getFullYear(), m: dt.getMonth(), d: dt.getDate(), w: dt.getDay() }); }
+    var mult = function (x) {
+      if (x.w === 0) return null;
+      if (x.m === 11 && x.d === 25) return null;
+      if (x.m === 0 && x.d === 1) return null;
+      if (x.m === 11 && (x.d === 24 || x.d === 26)) return 1.2;
+      if (x.w === 6) return 1.15;
+      if (x.w === 2 || x.w === 3) return 0.9;
+      if (x.w === 5) return 1.05;
+      return 1;
+    };
+    var find = function (n) { return SV.filter(function (v) { return v[0] === n; })[0]; };
+    var pillarOf = function (n) { for (var a = 0; a < PILLARS.length; a++) { for (var b = 0; b < PILLARS[a][4].length; b++) { if (PILLARS[a][4][b][2].indexOf(n) >= 0) return PILLARS[a]; } } return PILLARS[0]; };
+    var price = function (l, x) { var m = mult(x); return m === null ? null : Math.round(l.rate * m); };
+    var openDays = days.filter(function (x) { return mult(x) !== null; });
+    var low = function (l) { return Math.min.apply(null, openDays.map(function (x) { return price(l, x); })); };
+    var high = function (l) { return Math.max.apply(null, openDays.map(function (x) { return price(l, x); })); };
+    var sh = function (x) { return DN[x.w] + ', ' + MN[x.m] + ' ' + x.d; };
+    var lg = function (x) { return DL[x.w] + ', ' + ML[x.m] + ' ' + x.d; };
+
+    // ---------- search ----------
+    var STOP = ['a','an','the','my','i','im','to','and','of','in','on','at','is','it','its','for','with','need','needs','want','help','please','some','get','got','have','has','fix','fixed','fixing','our','me','can','you','someone','do','done','house','home','install','installed','installing','installation','put','repair','repairs','replace','replaced','who','looking','near'];
+    var lev = function (a, b) {
+      if (Math.abs(a.length - b.length) > 2) return 9;
+      var p = [], c, j, k;
+      for (j = 0; j <= b.length; j++) p[j] = j;
+      for (k = 1; k <= a.length; k++) { c = [k]; for (j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[k - 1] === b[j - 1] ? 0 : 1)); } p = c; }
+      return p[b.length];
+    };
+    var q = s.q.trim().toLowerCase();
+    var words = q.split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 2 && STOP.indexOf(w) < 0; });
+    var scored; scored = words.length === 0 ? [] : SV.map(function (v) {
+      var nameT = v[0].toLowerCase().split(/[^a-z0-9]+/), keyT = v[3].split(/[^a-z0-9]+/);
+      var score = 0, hit = 0;
+      words.forEach(function (w) {
+        var best = 0;
+        if (nameT.some(function (t) { return t && t.indexOf(w) === 0; })) best = 3;
+        else if (keyT.some(function (t) { return t && t.indexOf(w) === 0; })) best = 2;
+        else if (w.length >= 4) {
+          var lim = w.length >= 7 ? 2 : 1;
+          if (nameT.concat(keyT).some(function (t) { return t.length >= 3 && lev(w, t) <= lim; })) best = 1;
+        }
+        if (best) hit++;
+        score += best;
+      });
+      if (hit === words.length && words.length > 1) score += 2;
+      var qb = 0;
+      v[4].forEach(function (ph) {
+        var pt = ph.split(/[^a-z0-9]+/).filter(function (t) { return t.length >= 2 && STOP.indexOf(t) < 0; });
+        if (!pt.length) return;
+        var m = 0;
+        words.forEach(function (w) { if (pt.some(function (t) { return t.indexOf(w) === 0 || (w.length >= 4 && lev(w, t) <= 1); })) m++; });
+        var f = m / Math.max(words.length, pt.length);
+        if (f > qb) qb = f;
+      });
+      score += Math.round(qb * 8);
+      return { v: v, score: score };
+    }).filter(function (o) { return o.score > 0; }).sort(function (a, b) { return b.score - a.score || (b.v[8] - a.v[8]) || (a.v[1] === 'hourly' ? -1 : 1); });
+    if (scored.length) { var topScore = scored[0].score; scored = scored.filter(function (o) { return o.score >= Math.max(1, topScore * 0.5); }); }
+
+    var CATS = {"repair": [["Chore Taskers (Handyman Lite)", "Handyman Services", "Carpentry Services", "Electrical Services", "Masonry Repair", "Painting", "Plumbing Repair"], ["Basement Waterproofing", "Chimney Repair", "Deck Repair & Refresh", "Home Exterior Repair & Siding Repair", "Fence & Gate Repair", "Gutter & Downspout Repair", "Mailbox & Post Replacement", "Roof Repair", "Shutter Repair or Replacement", "Drywall Repair: Wall & Ceiling"]], "improve": [["Remodeling", "Painting"], ["Carpentry: Custom Cabinets & Built-ins", "Backsplash Installation", "Bathroom Remodeling & Renovation", "Car Charging Station Installation", "Chore Taskers (Handyman Lite)", "Door & Window Installation", "Gutter Guard Installation", "Grab Bar & Railing Installation", "Handyman Services", "Home Backup Generator Installation", "Fences, Enclosures & Dog Run Installation", "Mailbox & Post Installation", "Roof Replacement", "Skylight Installation", "Wallpaper Installation", "Window Well Cover Installation"]], "maintain": [["Get Dwell Whole Home Assessment", "Attic Assessment", "Electrical Safety Assessment", "Roof: Drone Video & Assessment"], ["Air Duct Cleaning", "Attic: Vacuum & Cleanup", "Attic: Insulation Installation", "Basement: Sump Pump & Backup System", "Basement & Crawlspace: Vacuum & Cleanup", "Chore Taskers (Handyman Lite)", "Handyman Services", "Junk Pickup", "Move Out Cleanup", "Mold Cleanup & Remediation", "Pressure Washing", "Window Washing"]]};
+    var CALIAS = {"Mailbox & Post Replacement": "Mailbox & Post", "Mailbox & Post Installation": "Mailbox & Post"};
+    var curCat = s.cat || 'repair';
+    var catPill = function (label) {
+      var name = CALIAS[label] || label;
+      return { label: label, pick: function () { set({ svc: name, level: null, mode: null, picked: null, win: null, page: 0, nDays: 0, levelsOpen: false, cameFrom: 'start', screen: 'when' }); } };
+    };
+    var catPil = PILLARS.filter(function (p) { return p[0] === curCat; })[0];
+    var row = function (v, idx) {
+      var l = LV[v[2]];
+      return { name: v[0], best: idx === 0 && s.screen === 'start',
+        sub: v[7] + ' · ' + l.name, tbCls: 'tb ' + v[1],
+        tbLabel: v[1] === 'hourly' ? 'Book now · from $' + low(l) + '/hr' : (v[1] === 'fixed' ? 'Set price · ' + v[6] : 'Free estimate'),
+        pick: function () { set({ svc: v[0], level: null, mode: null, picked: null, win: null, page: 0, nDays: 0, levelsOpen: false, cameFrom: s.screen, screen: 'when' }); } };
+    };
+    var results = scored.slice(0, 4).map(function (o, i) { return row(o.v, i); });
+    var showSearch = q.length >= 2;
+
+    // ---------- browse ----------
+    var pil = PILLARS.filter(function (p) { return p[0] === s.pillar; })[0] || PILLARS[0];
+    var sub = s.sub !== null ? pil[4][s.sub] : null;
+
+    // ---------- when ----------
+    var svc = s.svc ? find(s.svc) : null;
+    var type = svc ? svc[1] : 'hourly';
+    var hourly = type === 'hourly';
+    var lvKey = s.level || (svc ? svc[2] : 'handy');
+    var lv = LV[lvKey];
+    var pd = days.filter(function (x) { return x.key === s.picked; })[0] || null;
+    var WINS = [['morning','Morning','8 am to 12 pm'],['afternoon','Afternoon','12 pm to 4 pm'],['evening','Evening','4 pm to 7 pm']];
+    var wsel = WINS.filter(function (w) { return w[0] === s.win; })[0] || null;
+    var tileStyle = (this.props.whenStyle ?? 'tiles') === 'tiles';
+    var pickDayKey = function (x) { set({ mode: 'day', picked: x.key }); };
+    var lowP = hourly ? low(lv) : null;
+    var first2 = openDays.slice(0, 2);
+    var third = hourly ? (openDays.filter(function (x) { return first2.indexOf(x) < 0 && price(lv, x) === lowP; })[0] || openDays[2]) : openDays[2];
+    var tiles3 = first2.concat(third ? [third] : []).map(function (x, i) {
+      var pr = hourly ? price(lv, x) : null, on = s.mode === 'day' && s.picked === x.key;
+      var isLow = hourly && pr === lowP;
+      var tag = i === 2 && hourly ? 'Lowest price' : (i === 0 ? 'Soonest' : 'Next available');
+      return { tag: tag, dn: DN[x.w], dd: MN[x.m] + ' ' + x.d, price: hourly ? '$' + pr : 'Open', per: hourly ? 'per hour' : 'Available',
+        on: on, cls: 'dtile' + (on ? ' on' : (isLow ? ' low' : '')), aria: tag + ': ' + lg(x) + (hourly ? ', ' + pr + ' dollars per hour' : ''),
+        pick: function () { pickDayKey(x); } };
+    });
+    var byKey = {}; days.forEach(function (x) { byKey[x.key] = x; });
+    var calCells = [];
+    var calFrom = new Date(days[0].y, days[0].m, 1);
+    var calLast = days[days.length - 1];
+    var calTo = new Date(calLast.y, calLast.m + 1, 0);
+    var lead = calFrom.getDay();
+    for (var bI = 0; bI < lead; bI++) calCells.push({ num: '', sub: '', tag: '', cls: 'mcell blank', disabled: true, on: false, aria: '', pick: null });
+    for (var cd = new Date(calFrom); cd <= calTo; cd = new Date(cd.getFullYear(), cd.getMonth(), cd.getDate() + 1)) {
+      (function (cd) {
+        var dN = cd.getDate();
+        var num = (dN === 1 && cd.getMonth() !== calFrom.getMonth()) ? MN[cd.getMonth()] + ' 1' : dN;
+        var x = byKey[cd.getMonth() + '-' + dN];
+        var isToday = cd.getTime() === today0.getTime();
+        if (!x) { calCells.push({ num: num, sub: isToday ? 'Today' : '', tag: '', cls: 'mcell off', disabled: true, on: false, aria: ML[cd.getMonth()] + ' ' + dN + ', not available', pick: null }); return; }
+        var m = mult(x);
+        if (m === null) { calCells.push({ num: num, sub: 'Closed', tag: '', cls: 'mcell off', disabled: true, on: false, aria: lg(x) + ', closed', pick: null }); return; }
+        var pr = hourly ? price(lv, x) : null, on = s.mode === 'day' && s.picked === x.key, isLow = hourly && pr === lowP;
+        calCells.push({ num: num, sub: hourly ? '$' + pr : 'Open', tag: isLow ? 'Lowest' : '', cls: 'mcell' + (on ? ' on' : (isLow ? ' low' : '')), disabled: false, on: on,
+          aria: lg(x) + (hourly ? ', ' + pr + ' dollars per hour' : ', available') + (isLow ? ', lowest price' : ''), pick: function () { pickDayKey(x); } });
+      })(cd);
+    }
+    var nShow = s.nDays || 10;
+    var pageDays = openDays.slice(0, nShow);
+    var rows = pageDays.map(function (x) {
+      var p = price(lv, x), on = s.picked === x.key;
+      return { label: sh(x), price: hourly ? '$' + p + ' per hour' : 'Available', isLow: hourly && p === low(lv), on: on, cls: on ? 'row on' : 'row', pick: function () { set({ picked: x.key }); } };
+    });
+    var whenReady = s.mode === 'flex' || (s.mode === 'day' && pd && wsel);
+    var rate = s.mode === 'flex' ? low(lv) : (pd ? price(lv, pd) : low(lv));
+    var lastDay = days[days.length - 1];
+    var whenText = s.mode === 'flex'
+      ? (hourly ? 'A lowest-price day before ' + sh(lastDay) + '. We’ll call you to pick it.' : 'The first opening before ' + sh(lastDay) + '. We’ll call you to pick it.')
+      : (pd ? lg(pd) + (wsel ? ', ' + wsel[1].toLowerCase() + ' (' + wsel[2] + ')' : '') : '');
+    var whenShort = s.mode === 'flex' ? (hourly ? 'Flexible · lowest price' : 'Flexible · first opening') : (pd ? sh(pd) + (wsel ? ' · ' + wsel[1] : '') : 'Not picked yet');
+    var priceText = hourly ? '$' + rate + ' per hour, 2-hour minimum' : (svc ? svc[5] : '');
+    var priceShort = hourly ? (s.mode ? '$' + rate + ' per hour' : 'From $' + low(lv) + ' per hour') : (svc ? svc[6] : '');
+    var order = ['when', 'details', 'review'];
+    var stepN = s.screen === 'sub' || s.screen === 'list' ? 1 : (order.indexOf(s.screen) + 2);
+    var labels = ['Your job', 'When', 'Your details', 'Check & book'];
+    var prev = { sub: 'start', list: (s.cameFromList || 'start'), when: s.cameFrom || 'start', details: 'when', review: 'details' };
+    var what = type === 'estimate' ? 'Your free estimate visit' : 'Your appointment';
+    var CHIPS = [['Handyman to-do list','i have a list of small things to fix around the house'],['Carpentry or trim','my baseboard is coming off the wall'],['Roof or gutters','my roof is leaking'],['Door or window','my door sticks and is hard to close'],['Deck or fence','some boards on my deck are rotten'],['Leaky faucet','my kitchen faucet is dripping'],['Light or outlet','my outlet stopped working'],['Whole home checkup','can someone look over my whole house']];
+    var INIT = { screen: 'start', q: '', submitted: false, typing: false, pillar: null, sub: null, svc: null, level: null, mode: null, picked: null, win: null, page: 0, nDays: 0, levelsOpen: false, err: false, name: '', phone: '', addr: '', notes: '', cameFrom: 'start', cameFromList: 'start' };
+    return {
+      isStart: s.screen === 'start', isCallback: s.screen === 'callback', isDone: s.screen === 'done',
+      inFlow: ['sub','list','when','details','review'].indexOf(s.screen) >= 0,
+      isSub: s.screen === 'sub', isList: s.screen === 'list', isWhen: s.screen === 'when', isDetails: s.screen === 'details', isReview: s.screen === 'review',
+      q: s.q, setQ: function (e) {
+        var val = e.target.value;
+        if (self._typingTimer) clearTimeout(self._typingTimer);
+        self.setState({ q: val, submitted: false, typing: true });
+        self._typingTimer = setTimeout(function () { self._typingTimer = null; self.setState({ typing: false }); }, 900);
+      },
+      isTyping: s.typing && q.length > 0,
+      submit: function () { if (self._typingTimer) { clearTimeout(self._typingTimer); self._typingTimer = null; } self.setState({ submitted: true, typing: false }); },
+      hasResults: !s.typing && showSearch && results.length > 0, results: results,
+      noResults: !s.typing && (showSearch || s.submitted) && results.length === 0 && q.length > 0,
+      chips: CHIPS.map(function (c) { return { label: c[0], pick: function () { if (self._typingTimer) { clearTimeout(self._typingTimer); self._typingTimer = null; } self.setState({ q: c[1], submitted: true, typing: false }); } }; }),
+      pillarTitle: pil[1], is_repair: pil[0] === 'repair', is_improve: pil[0] === 'improve', is_maintain: pil[0] === 'maintain',
+      pick_repair: function () { set({ pillar: 'repair', sub: null, screen: 'sub' }); }, pick_improve: function () { set({ pillar: 'improve', sub: null, screen: 'sub' }); }, pick_maintain: function () { set({ pillar: 'maintain', sub: null, screen: 'sub' }); },
+      subs: pil[4].map(function (sg, idx) { return { title: sg[0], sub: sg[1], pick: function () {
+        if (sg[2].length === 1) { set({ sub: idx, svc: sg[2][0], level: null, mode: null, picked: null, win: null, page: 0, nDays: 0, levelsOpen: false, cameFrom: 'sub', screen: 'when' }); }
+        else set({ sub: idx, cameFromList: 'sub', screen: 'list' });
+      } }; }),
+      listTitle: sub ? sub[0] : '', groupList: (sub ? sub[2] : []).map(function (n, i) { return row(find(n), i); }),
+      steps: labels.map(function (l, i) { var n = i + 1; return { label: l, cls: n < stepN ? 'st done' : (n === stepN ? 'st now' : 'st') }; }),
+      stepN: stepN, back: function () { set({ screen: prev[s.screen] || 'start' }); },
+      showSummary: !!svc && ['when','details','review'].indexOf(s.screen) >= 0,
+      svcName: svc ? svc[0] : '', lv: lv, isHourly: hourly,
+      whenTitle: type === 'estimate' ? 'When can we come take a look?' : 'When do you need this done?',
+      typeLine: hourly ? 'Paid by the hour with a 2-hour minimum, after the work is done.' : (type === 'estimate' ? svc[5] + ' You get a written price before any work starts.' : 'Set price: ' + svc[5] + '.'),
+      canSwitch: hourly && !!svc && LV[svc[2]].fam, showLevels: s.levelsOpen, hideLevels: !s.levelsOpen,
+      openLevels: function () { set({ levelsOpen: true }); },
+      others: ['chore', 'handy', 'carp'].filter(function (k) { return k !== lvKey; }).map(function (k) { return { name: LV[k].name, low: '$' + low(LV[k]), pick: function () { set({ level: k, levelsOpen: false }); } }; }),
+      lowRate: hourly ? low(lv) : 0,
+      flexBadge: hourly ? 'Lowest price' : 'Soonest',
+      flexTitle: hourly ? 'I’m flexible. Give me the lowest price.' : 'I’m flexible. Come at the first opening.',
+      dayLine: hourly ? '$' + low(lv) + ' to $' + high(lv) + ' per hour, depending on the day. 2-hour minimum.' : 'Pick the day that works for you.',
+      isFlex: s.mode === 'flex', isDay: s.mode === 'day',
+      flexCls: s.mode === 'flex' ? 'choice on' : 'choice', dayCls: s.mode === 'day' ? 'choice on' : 'choice',
+      pickFlex: function () { set({ mode: 'flex' }); }, pickDay: function () { set({ mode: s.mode === 'day' ? null : 'day' }); },
+      rows: rows, canMore: nShow < openDays.length, moreDays: function () { set({ nDays: openDays.length }); },
+      rq: s.rq || {}, rqOpen: !s.rqSent, rqSent: !!s.rqSent, rqErr: !!s.rqErr,
+      rqOn: ['first','last','email','phone','mail','street','unit','city','state','zip','desc','ref'].reduce(function (o, k) {
+        o[k] = function (e) { var r = Object.assign({}, s.rq || {}); r[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; self.setState({ rq: r, rqErr: false }); };
+        return o;
+      }, {}),
+      rqSubmit: function () {
+        var r = s.rq || {};
+        var ok = (r.first || '').trim() && ((r.phone || '').trim() || (r.email || '').trim()) && (r.street || '').trim() && (r.desc || '').trim();
+        if (!ok) { self.setState({ rqErr: true }); return; }
+        self.setState({ rqSent: true, rqErr: false });
+      },
+      rqReset: function () { self.setState({ rq: {}, rqSent: false, rqErr: false }); },
+      catTab: { repair: curCat === 'repair' ? 'smtab on' : 'smtab', improve: curCat === 'improve' ? 'smtab on' : 'smtab', maintain: curCat === 'maintain' ? 'smtab on' : 'smtab' },
+      catSel: { repair: curCat === 'repair', improve: curCat === 'improve', maintain: curCat === 'maintain' },
+      catShow: { repair: function () { self.setState({ cat: 'repair' }); }, improve: function () { self.setState({ cat: 'improve' }); }, maintain: function () { self.setState({ cat: 'maintain' }); } },
+      catTitle: catPil ? catPil[1] : '', catBlurb: catPil ? catPil[2] : '',
+      catMain: CATS[curCat][0].map(catPill), catSpec: CATS[curCat][1].map(catPill),
+      isListStyle: !tileStyle, isTileStyle: tileStyle,
+      tiles: tiles3, calOpen: !!s.cal, moreLabel: s.cal ? 'Hide calendar' : 'More dates',
+      toggleCal: function () { set({ cal: !s.cal }); },
+      monthTitle: ML[calFrom.getMonth()] + ' ' + calFrom.getFullYear() + (calTo.getMonth() !== calFrom.getMonth() ? ' – ' + ML[calTo.getMonth()] + ' ' + calTo.getFullYear() : ''), calCells: calCells,
+      flexAltCls: s.mode === 'flex' ? 'btn-out on' : 'btn-out',
+      flexAltLabel: s.mode === 'flex' ? '✓ I’m flexible. Call me with the ' + (hourly ? 'lowest-price day' : 'first opening') : 'I’m flexible. Call me with the ' + (hourly ? 'lowest-price day' : 'first opening'),
+      flexRadio: s.mode === 'flex' ? 'radio on' : 'radio', dayRadio: s.mode === 'day' ? 'radio on' : 'radio',
+      dayBoxCls: s.mode === 'day' ? 'daybox on' : 'daybox', chevCls: s.mode === 'day' ? 'chev open' : 'chev',
+      dayClosedHint: s.mode !== 'day', showChoice: !!whenReady,
+      weekLabel: pageDays.length ? sh(pageDays[0]) + ' to ' + sh(pageDays[pageDays.length - 1]) : '',
+      hasDate: !!pd, pickedShort: pd ? sh(pd) : '',
+      windows: WINS.map(function (w) { var on = s.win === w[0]; return { label: w[1], hours: w[2], on: on, cls: on ? 'win on' : 'win', pick: function () { set({ win: w[0] }); } }; }),
+      whenReady: !!whenReady, toDetails: function () { set({ screen: 'details' }); },
+      name: s.name, phone: s.phone, addr: s.addr, notes: s.notes, firstName: s.name.trim().split(' ')[0],
+      setName: function (e) { self.setState({ name: e.target.value }); },
+      setPhone: function (e) { self.setState({ phone: e.target.value }); },
+      setAddr: function (e) { self.setState({ addr: e.target.value }); },
+      setNotes: function (e) { self.setState({ notes: e.target.value }); },
+      phoneHelp: s.mode === 'flex' ? 'We’ll call this number to set up your day.' : 'We’ll call this number the day before to confirm.',
+      detErr: s.err && s.screen === 'details', cbErr: s.err && s.screen === 'start',
+      callback: function () { if (!s.name.trim() || !s.phone.trim()) { self.setState({ err: true }); return; } set({ screen: 'callback' }); },
+      toReview: function () { if (!s.name.trim() || !s.phone.trim() || !s.addr.trim()) { self.setState({ err: true }); return; } set({ screen: 'review' }); },
+      whenText: whenText, whenShort: whenShort, priceText: priceText, priceShort: priceShort,
+      payLine: hourly ? 'You don’t pay anything today. You pay after the work is done.' : (type === 'estimate' ? 'You don’t have to go ahead with the work. If you do, any visit fee comes off your project.' : 'You don’t pay anything today. You pay after the visit.'),
+      bookLabel: type === 'estimate' ? 'Book my free estimate' : 'Book my appointment',
+      goStart: function () { set({ screen: 'start' }); }, goWhen: function () { set({ screen: 'when' }); }, goDetails: function () { set({ screen: 'details' }); },
+      book: function () { set({ screen: 'done' }); },
+      doneText: what + ' is booked. ' + (s.mode === 'flex' ? 'We’ll call you at ' + s.phone + ' to pick the day.' : 'We’ll call you at ' + s.phone + ' the day before.'),
+      restart: function () { self.setState(INIT); }
+    };
+  }
+}
+(function () {
+  var q = new URLSearchParams(location.search);
+  var whenStyle = q.get('when') === 'tiles' ? 'tiles' : (q.get('when') === 'list' ? 'list' : 'tiles');
+  Vue.createApp({
+    template: '#tpl',
+    setup: function () {
+      var comp = new Component({ whenStyle: whenStyle });
+      comp.state = Vue.reactive(comp.state);
+      var v = Vue.computed(function () { return comp.renderVals(); });
+      return { v: v };
+    }
+  }).mount('#app');
+})();
+</script>
+</body>
+</html>
