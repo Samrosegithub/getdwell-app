@@ -767,7 +767,7 @@ class Component extends DCLogic {
     var labels = ['Your job', 'When', 'Your details', 'Check & book'];
     var prev = { sub: 'start', list: (s.cameFromList || 'start'), when: s.cameFrom || 'start', details: 'when', review: 'details' };
     var what = type === 'estimate' ? 'Your free estimate visit' : 'Your appointment';
-    var CHIPS = [['Handyman to-do list','i have a list of small things to fix around the house'],['Carpentry or trim','my baseboard is coming off the wall'],['Roof or gutters','my roof is leaking'],['Door or window','my door sticks and is hard to close'],['Deck or fence','some boards on my deck are rotten'],['Leaky faucet','my kitchen faucet is dripping'],['Light or outlet','my outlet stopped working'],['Whole home checkup','can someone look over my whole house']];
+    var CHIPS = [['Remodeling','i want to remodel my kitchen'],['Handyman to-do list','i have a list of small things to fix around the house'],['Carpentry or trim','my baseboard is coming off the wall'],['Roof or gutters','my roof is leaking'],['Door or window','my door sticks and is hard to close'],['Deck or fence','some boards on my deck are rotten'],['Leaky faucet','my kitchen faucet is dripping'],['Light or outlet','my outlet stopped working'],['Whole home checkup','can someone look over my whole house']];
     var INIT = { screen: 'start', q: '', submitted: false, typing: false, pillar: null, sub: null, svc: null, level: null, mode: null, picked: null, win: null, page: 0, nDays: 0, levelsOpen: false, err: false, name: '', phone: '', addr: '', notes: '', cameFrom: 'start', cameFromList: 'start' };
     return {
       isStart: s.screen === 'start', isCallback: s.screen === 'callback', isDone: s.screen === 'done',
