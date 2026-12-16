@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a consultation | Get Dwell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #004EC2; --navy: #003D97; --sun: #F9A429; --ink: #1F2430; --text: #3D3B3F; --muted: #5E5D60;
+    --line: #E3E7EE; --tint: #E8F0FE; --bg: #F4F6FA; --green: #1B7A43; --red: #B42318;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font: 400 18px/1.5 'Open Sans', system-ui, sans-serif; color: var(--text); background: var(--bg); -webkit-text-size-adjust: 100%; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: var(--blue); }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .top { background: #fff; border-bottom: 1px solid var(--line); }
+  .top-in { max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .top .logo svg { width: 168px; height: auto; display: block; }
+  .call { display: inline-flex; align-items: center; gap: 10px; border: 2px solid var(--blue); color: var(--blue); border-radius: 999px; padding: 10px 20px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .call:hover { background: var(--tint); }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 24px 56px; }
+  .demo { margin: 0 0 16px; background: #FFF4E0; border: 1px solid #F5C77A; color: #6B4500; border-radius: 12px; padding: 12px 16px; font-size: 16px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 28px rgba(20, 35, 70, .08); display: grid; grid-template-columns: 340px 1fr; min-height: 660px; overflow: hidden; }
+
+  .side { border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+  .side .brand { padding: 30px 28px; border-bottom: 1px solid var(--line); display: flex; justify-content: center; }
+  .side .brand svg { width: 220px; height: auto; }
+  .side .info { padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 14px; }
+  .who { font: 700 18px 'Open Sans', sans-serif; color: var(--muted); margin: 0; }
+  .side h1 { margin: 0; font: 900 30px/1.15 'Nunito Sans', sans-serif; color: var(--ink); }
+  .meta { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; color: var(--muted); }
+  .meta svg { flex: 0 0 auto; margin-top: 2px; }
+  .meta.picked { color: var(--green); }
+  .intro { margin: 4px 0 0; }
+  .trust { margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; font-size: 16px; color: var(--muted); }
+  .trust b { color: var(--ink); }
+  .stars { color: #E8A317; letter-spacing: 1px; }
+
+  .main { padding: 30px 34px 34px; position: relative; }
+  .main h2 { margin: 0 0 22px; font: 900 26px/1.2 'Nunito Sans', sans-serif; color: var(--ink); }
+  .back { position: absolute; left: 30px; top: 26px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--blue); display: flex; align-items: center; justify-content: center; }
+  .back:hover { background: var(--tint); }
+  .has-back h2 { margin-left: 64px; min-height: 48px; display: flex; align-items: center; }
+
+  .picker { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .picker.has-date { grid-template-columns: minmax(0, 1fr) 260px; }
+  .cal { max-width: 500px; width: 100%; }
+  .picker:not(.has-date) .cal { margin: 0 auto; }
+  .month { display: flex; align-items: center; justify-content: center; gap: 22px; margin-bottom: 18px; }
+  .month strong { font: 800 20px 'Nunito Sans', sans-serif; color: var(--ink); min-width: 190px; text-align: center; }
+  .nav { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--tint); color: var(--blue); display: flex; align-items: center; justify-content: center; }
+  .nav:disabled { background: transparent; color: #B8BEC9; cursor: default; }
+  .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 8px; text-align: center; }
+  .dow { font-size: 14px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding-bottom: 6px; }
+  .day { justify-self: center; width: 54px; height: 54px; border-radius: 50%; border: 0; background: transparent; color: #9AA0AB; font-weight: 600; font-size: 18px; position: relative; }
+  .day:disabled { cursor: default; }
+  .day.open { background: var(--tint); color: var(--blue); font-weight: 800; }
+  .day.open:hover { background: #D3E2FC; }
+  .day.sel, .day.sel:hover { background: var(--blue); color: #fff; }
+  .day.today::after { content: ""; position: absolute; left: 50%; bottom: 7px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: currentColor; }
+  .calmsg { text-align: center; margin: 18px 0 0; color: var(--muted); }
+  .linkbtn { border: 0; background: none; color: var(--blue); font-weight: 700; text-decoration: underline; padding: 6px; }
+  .tz { margin-top: 26px; }
+  .tz label { display: block; font: 800 17px 'Nunito Sans', sans-serif; color: var(--ink); margin-bottom: 6px; }
+  .tzsel { display: inline-flex; align-items: center; gap: 8px; }
+  .tzsel select { border: 0; background: transparent; font-weight: 600; color: var(--text); padding: 6px 4px; max-width: 100%; }
+
+  .times h3 { margin: 4px 0 16px; font: 700 19px 'Open Sans', sans-serif; color: var(--ink); }
+  .tlist { display: flex; flex-direction: column; gap: 10px; max-height: 520px; overflow-y: auto; padding: 2px 4px 2px 2px; }
+  .time { height: 56px; border-radius: 10px; border: 2px solid var(--blue); background: #fff; color: var(--blue); font-weight: 700; font-size: 18px; width: 100%; }
+  .time:hover { background: var(--tint); }
+  .tpick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tpick .chosen { height: 56px; border-radius: 10px; border: 0; background: #5E5D60; color: #fff; font-weight: 700; }
+  .tpick .next { height: 56px; border-radius: 10px; border: 0; background: var(--blue); color: #fff; font-weight: 800; }
+  .tpick .next:hover { background: var(--navy); }
+  .tempty { color: var(--muted); }
+  .loading { color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  .spin { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--tint); border-top-color: var(--blue); animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .alert { background: #FDECEA; color: var(--red); border-radius: 10px; padding: 12px 14px; margin: 0 0 18px; font-weight: 600; }
+
+  form { display: flex; flex-direction: column; gap: 26px; max-width: 640px; }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  legend { font: 800 20px 'Nunito Sans', sans-serif; color: var(--ink); padding: 0; margin-bottom: 12px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .row3 { display: grid; grid-template-columns: 2fr 1fr 1.2fr; gap: 14px; }
+  .f { display: flex; flex-direction: column; gap: 6px; }
+  .f label { font-weight: 700; color: var(--ink); }
+  .f .hint { font-size: 16px; color: var(--muted); margin-top: -4px; }
+  .opt { font-weight: 400; color: var(--muted); }
+  .f input, .f select, .f textarea { border: 2px solid #A9B0BC; border-radius: 12px; padding: 13px 14px; background: #fff; font-size: 18px; width: 100%; }
+  .f textarea { min-height: 120px; resize: vertical; }
+  .f input:focus, .f select:focus, .f textarea:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 3px rgba(0, 78, 194, .18); }
+  .f.bad input, .f.bad select, .f.bad textarea { border-color: var(--red); }
+  .err { color: var(--red); font-size: 16px; font-weight: 600; }
+  .check { display: flex; gap: 12px; align-items: center; font-weight: 600; }
+  .check input { width: 24px; height: 24px; accent-color: var(--blue); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .submit { align-self: flex-start; border: 0; border-radius: 12px; background: var(--sun); color: var(--ink); font: 800 20px 'Nunito Sans', sans-serif; padding: 16px 30px; box-shadow: 0 3px 0 #D9860B; }
+  .submit:hover { filter: brightness(1.04); }
+  .submit:disabled { opacity: .7; cursor: wait; }
+  .small { font-size: 16px; color: var(--muted); margin: -10px 0 0; }
+
+  .done { max-width: 560px; margin: 10px auto 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .done .ok { width: 76px; height: 76px; border-radius: 50%; background: #E3F5EA; color: var(--green); display: flex; align-items: center; justify-content: center; }
+  .done h2 { margin: 0; }
+  .sum { width: 100%; text-align: left; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .sum .meta { color: var(--text); }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .btn2 { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--blue); color: var(--blue); background: #fff; border-radius: 999px; padding: 11px 20px; font-weight: 700; text-decoration: none; }
+  .btn2:hover { background: var(--tint); }
+
+  @media (max-width: 900px) {
+    .picker.has-date { grid-template-columns: minmax(0, 1fr); }
+    .tlist { max-height: none; }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 17px; }
+    .top-in { padding: 10px 16px; }
+    .top .logo svg { width: 130px; }
+    .call { padding: 8px 14px; font-size: 16px; }
+    .wrap { padding: 16px 12px 40px; }
+    .card { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .side .brand { display: none; }
+    .side .info { padding: 20px 20px 22px; gap: 10px; }
+    .side h1 { font-size: 26px; }
+    .side .intro, .side .trust { display: none; }
+    .main { padding: 22px 16px 26px; }
+    .main h2 { font-size: 23px; text-align: center; }
+    .back { left: 14px; top: 18px; }
+    .has-back h2 { text-align: left; }
+    .day { width: 44px; height: 44px; font-size: 17px; }
+    .month { gap: 10px; }
+    .month strong { min-width: 0; }
+    .row2, .row3 { grid-template-columns: minmax(0, 1fr); }
+    .submit { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="https://getdwell.com/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 257 79" role="img" aria-label="Get Dwell"><g><g fill="#5e5d60"><path d="m100.57,40.66c0,4.9,1.07,11.16,7.22,11.16,2.54,0,4.4-1.070,5.97-2.99l2.59,2.03c-2.42,2.99-4.9,4.12-8.68,4.12-7.16,0-10.880-6.76-10.880-13.24,0-3.27.34-6.93,2.42-10.26,2.2-3.44,5.24-4.620,8.29-4.62,8.34,0,9.36,7.27,9.64,13.81h-16.57Zm12.74-2.7c0-1.01.06-3.44-1.13-5.41-1.13-1.86-3.16-2.59-4.85-2.59-3.21,0-6.15,2.2-6.65,8.01h12.62Z"></path><path d="m119.07,28.82h4.96v-6.82l3.72-4.57v11.39h5.97v2.87h-5.97v16.18c0,1.92,0,4.17,2.53,4.17,1.75,0,4.17-1.12,5.52-2.08v3.49c-1.63,1.02-4.34,1.8-6.26,1.8-4.12,0-5.52-2.99-5.52-6.71v-16.85h-4.96v-2.87Z"></path><path d="m81.05,55.02c-5.22,0-8.86-2.08-11.11-6.37-2.48-4.62-2.61-10.75-2.61-11.94,0-9.050,2.6-13.7,4.78-16.01,3.54-3.81,7.32-3.81,8.93-3.81.03,0,3.43.05,5.95,1.8,3.14,2.19,4.34,5.66,4.79,6.96l.03.09-3.42,1.31-.07-.21c-.91-2.68-2.29-6.740-7.6-6.740-7.83,0-9.47,9.21-9.47,16.93,0,1.51.27,14.77,9.58,14.77,3.010,0,4.86-1.22,5.88-2.24,2.76-2.82,2.89-7.03,2.94-9.35h-9.62v-3.32h12.94v17.81h-1.29l-.03-.05-2.04-4.04c-1.11,1.31-3.87,4.41-8.57,4.41Z"></path></g><g fill="#f9a429"><path d="m191.53,27.7l2.99,11.25c.2.66.96,3.7,1.11,4.31h.2c.4-1.92.56-2.53,1.01-4.46l2.63-11.1h6.34l-7.14,26.86h-5.37l-3.19-12.11c-.45-1.72-.66-2.53-1.01-4.1h-.25c-.35,1.37-.66,2.43-1.06,4.05l-3.04,12.16h-5.47l-7.35-26.86h6.29l2.64,10.89c.66,2.79.76,3.09,1.16,4.66h.3c.3-1.32.51-2.38.76-3.34.15-.46.35-1.22.46-1.67l2.63-10.54h5.37Z"></path><path d="m214.83,42.59c-.05,2.74-.05,7.35,4.92,7.35,2.18,0,3.95-.41,7.14-1.98l.76,5.37c-2.74.96-4.97,1.77-8.51,1.77-3.29,0-8.72-.71-10.34-6.89-.51-1.98-.66-5.17-.66-5.37,0-4.71,0-9.12,1.83-12.11,2.08-3.45,6.03-3.8,8.21-3.8,4.36,0,6.44,1.83,7.75,3.8,1.62,2.38,1.62,4.91,1.62,11.86h-12.72Zm6.84-4c0-4.05-.05-7.14-3.6-7.14-3.34,0-3.29,3.75-3.24,7.14h6.84Z"></path><path d="m233.61,17.36h7.14v37.19h-7.14V17.36Z"></path><path d="m247.84,17.36h7.15v37.19h-7.15V17.36Z"></path><path d="m143.19,17.32v37.31c6.11,0,11.31,0,12.35-.1,3.14-.27,5.39-.54,8.01-1.88,3.32-1.68,5-5.26,5-10.63l.05-6.52c0-8.72-.68-11.19-2.21-13.44-2.07-3-5.09-4.74-14.41-4.74h-8.8Zm10.47,31.44h-2.88v-25.62h.48c4.51,0,6.56,0,8.32,2.55,1.390,2,1.49,5.23,1.49,9.920,0,.66-.03,1.51-.05,2.36-.03.84-.05,1.68-.05,2.33,0,7.43-3.51,8.46-7.31,8.46Z"></path></g><polygon fill="#f9a429" points="37.87 2.13 39.87 20.71 45.81 2.99 43.77 21.56 53.39 5.54 47.4 23.24 60.23 9.66 50.58 25.66 66.03 15.15 53.16 28.7 70.51 21.76 55.03 32.23 73.47 29.18 56.1 36.08 74.76 37.07 56.32 40.07 74.33 45.04 55.67 44.01 72.19 52.74 54.19 47.72 68.45 59.8 51.95 51.02 63.28 65.88 49.05 53.77 56.92 70.72 45.63 55.83 49.67 74.07 41.85 57.11 41.87 75.79 37.87 57.54 33.88 75.79 33.9 57.11 26.08 74.07 30.12 55.830 18.83 70.72 26.7 53.77 12.47 65.88 23.8 51.02 7.3 59.8 21.56 47.72 3.56 52.74 20.08 44.01 1.42 45.04 19.43 40.07 .99 37.07 19.65 36.08 2.28 29.18 20.72 32.23 5.24 21.76 22.59 28.7 9.72 15.15 25.17 25.66 15.52 9.66 28.35 23.24 22.36 5.54 31.98 21.56 29.93 2.99 35.88 20.71 37.87 2.13"></polygon><polygon fill="#fff" points="59 33.81 37.86 15.73 16.73 33.81 22.86 33.81 22.86 57.03 52.87 57.03 52.87 33.81 59 33.81"></polygon><rect fill="#f9a429" x="33.91" y="43.75" width="7.93" height="13.33"></rect><path fill="#fff" d="m41.07,51.01c0,.47-.38.85-.85.85s-.85-.38-.85-.85.38-.86.85-.86.85.38.85.86Z"></path></g></svg></a>
+    <a class="call" id="callTop" href="tel:+18479223418"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Call <span id="phoneTop">(847) 922-3418</span></span></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="demo" id="demo" hidden><b>Preview mode.</b> These are sample times. Nothing is booked or sent to Jobber until this page runs on the Get Dwell booking server.</p>
+  <div class="card">
+    <aside class="side">
+      <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 257 79" role="img" aria-label="Get Dwell"><g><g fill="#5e5d60"><path d="m100.57,40.66c0,4.9,1.07,11.16,7.22,11.16,2.54,0,4.4-1.070,5.97-2.99l2.59,2.03c-2.42,2.99-4.9,4.12-8.68,4.12-7.16,0-10.880-6.76-10.880-13.24,0-3.27.34-6.93,2.42-10.26,2.2-3.44,5.24-4.620,8.29-4.62,8.34,0,9.36,7.27,9.64,13.81h-16.57Zm12.74-2.7c0-1.01.06-3.44-1.13-5.41-1.13-1.86-3.16-2.59-4.85-2.59-3.21,0-6.15,2.2-6.65,8.01h12.62Z"></path><path d="m119.07,28.82h4.96v-6.82l3.72-4.57v11.39h5.97v2.87h-5.97v16.18c0,1.92,0,4.17,2.53,4.17,1.75,0,4.17-1.12,5.52-2.08v3.49c-1.63,1.02-4.34,1.8-6.26,1.8-4.12,0-5.52-2.99-5.52-6.71v-16.85h-4.96v-2.87Z"></path><path d="m81.05,55.02c-5.22,0-8.86-2.08-11.11-6.37-2.48-4.62-2.61-10.75-2.61-11.94,0-9.050,2.6-13.7,4.78-16.01,3.54-3.81,7.32-3.81,8.93-3.81.03,0,3.43.05,5.95,1.8,3.14,2.19,4.34,5.66,4.79,6.96l.03.09-3.42,1.31-.07-.21c-.91-2.68-2.29-6.740-7.6-6.740-7.83,0-9.47,9.21-9.47,16.93,0,1.51.27,14.77,9.58,14.77,3.010,0,4.86-1.22,5.88-2.24,2.76-2.82,2.89-7.03,2.94-9.35h-9.62v-3.32h12.94v17.81h-1.29l-.03-.05-2.04-4.04c-1.11,1.31-3.87,4.41-8.57,4.41Z"></path></g><g fill="#f9a429"><path d="m191.53,27.7l2.99,11.25c.2.66.96,3.7,1.11,4.31h.2c.4-1.92.56-2.53,1.01-4.46l2.63-11.1h6.34l-7.14,26.86h-5.37l-3.19-12.11c-.45-1.72-.66-2.53-1.01-4.1h-.25c-.35,1.37-.66,2.43-1.06,4.05l-3.04,12.16h-5.47l-7.35-26.86h6.29l2.64,10.89c.66,2.79.76,3.09,1.16,4.66h.3c.3-1.32.51-2.38.76-3.34.15-.46.35-1.22.46-1.67l2.63-10.54h5.37Z"></path><path d="m214.83,42.59c-.05,2.74-.05,7.35,4.92,7.35,2.18,0,3.95-.41,7.14-1.98l.76,5.37c-2.74.96-4.97,1.77-8.51,1.77-3.29,0-8.72-.71-10.34-6.89-.51-1.98-.66-5.17-.66-5.37,0-4.71,0-9.12,1.83-12.11,2.08-3.45,6.03-3.8,8.21-3.8,4.36,0,6.44,1.83,7.75,3.8,1.62,2.38,1.62,4.91,1.62,11.86h-12.72Zm6.84-4c0-4.05-.05-7.14-3.6-7.14-3.34,0-3.29,3.75-3.24,7.14h6.84Z"></path><path d="m233.61,17.36h7.14v37.19h-7.14V17.36Z"></path><path d="m247.84,17.36h7.15v37.19h-7.15V17.36Z"></path><path d="m143.19,17.32v37.31c6.11,0,11.31,0,12.35-.1,3.14-.27,5.39-.54,8.01-1.88,3.32-1.68,5-5.26,5-10.63l.05-6.52c0-8.72-.68-11.19-2.21-13.44-2.07-3-5.09-4.74-14.41-4.74h-8.8Zm10.47,31.44h-2.88v-25.62h.48c4.51,0,6.56,0,8.32,2.55,1.390,2,1.49,5.23,1.49,9.920,0,.66-.03,1.51-.05,2.36-.03.84-.05,1.68-.05,2.33,0,7.43-3.51,8.46-7.31,8.46Z"></path></g><polygon fill="#f9a429" points="37.87 2.13 39.87 20.71 45.81 2.99 43.77 21.56 53.39 5.54 47.4 23.24 60.23 9.66 50.58 25.66 66.03 15.15 53.16 28.7 70.51 21.76 55.03 32.23 73.47 29.18 56.1 36.08 74.76 37.07 56.32 40.07 74.33 45.04 55.67 44.01 72.19 52.74 54.19 47.72 68.45 59.8 51.95 51.02 63.28 65.88 49.05 53.77 56.92 70.72 45.63 55.83 49.67 74.07 41.85 57.11 41.87 75.79 37.87 57.54 33.88 75.79 33.9 57.11 26.08 74.07 30.12 55.830 18.83 70.72 26.7 53.77 12.47 65.88 23.8 51.02 7.3 59.8 21.56 47.72 3.56 52.74 20.08 44.01 1.42 45.04 19.43 40.07 .99 37.07 19.65 36.08 2.28 29.18 20.72 32.23 5.24 21.76 22.59 28.7 9.72 15.15 25.17 25.66 15.52 9.66 28.35 23.24 22.36 5.54 31.98 21.56 29.93 2.99 35.88 20.71 37.87 2.13"></polygon><polygon fill="#fff" points="59 33.81 37.86 15.73 16.73 33.81 22.86 33.81 22.86 57.03 52.87 57.03 52.87 33.81 59 33.81"></polygon><rect fill="#f9a429" x="33.91" y="43.75" width="7.93" height="13.33"></rect><path fill="#fff" d="m41.07,51.01c0,.47-.38.85-.85.85s-.85-.38-.85-.85.38-.86.85-.86.85.38.85.86Z"></path></g></svg></div>
+      <div class="info">
+        <p class="who">Get Dwell</p>
+        <h1 id="evTitle">Home Project Consultation</h1>
+        <div class="meta"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.5 2"/></svg><span id="evDur">30 min</span></div>
+        <div class="meta"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/></svg><span id="evWhere">Chicago &amp; the North Shore</span></div>
+        <div class="meta picked" id="pickedWhen" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span id="pickedText"></span></div>
+        <div class="meta" id="pickedTz" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 4 6 4 9.5s-1.4 6.7-4 9.5c-2.6-2.8-4-6-4-9.5s1.4-6.7 4-9.5z"/></svg><span id="pickedTzText"></span></div>
+        <p class="intro" id="evIntro">Pick a time that works for you, then tell us about your project. A Get Dwell project manager will talk it through with you and lay out the next steps.</p>
+        <div class="trust">
+          <span><span class="stars" aria-hidden="true">★★★★★</span> <b>4.8 on Google</b></span>
+          <span>Best Handyman, Chicago &amp; North Shore. “Best of” winner 10 years and counting.</span>
+        </div>
+      </div>
+    </aside>
+    <section class="main" id="main" aria-live="polite"></section>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // ---------- settings (the server can override title, length and description) ----------
+  var SETTINGS = {
+    apiBase: window.GD_BOOKING_API || '',
+    businessTz: 'America/Chicago',
+    phone: '(847) 922-3418',
+    title: 'Home Project Consultation',
+    minutes: 30,
+    where: 'Chicago & the North Shore'
+  };
+  var ZONES = [
+    ['America/Chicago', 'Central Time - US & Canada'], ['America/New_York', 'Eastern Time - US & Canada'],
+    ['America/Denver', 'Mountain Time - US & Canada'], ['America/Phoenix', 'Arizona Time'],
+    ['America/Los_Angeles', 'Pacific Time - US & Canada'], ['America/Anchorage', 'Alaska Time'], ['Pacific/Honolulu', 'Hawaii Time']
+  ];
+  var SERVICES = [
+    ['Remodeling', ['Home Remodeling', 'Bathroom Remodeling & Renovation', 'Custom Cabinets & Built-ins', 'Backsplash Installation', 'Skylight Installation']],
+    ['Craftsman', ['Carpentry Services', 'Door & Window Installation', 'Deck Repair & Refresh', 'Fence & Gate Repair', 'Fences, Enclosures & Dog Run Installation', 'Shutter Repair or Replacement']],
+    ['Home Repairs', ['Handyman Services', 'Chore Taskers (Handyman Lite)', 'Drywall Repair: Wall & Ceiling', 'Grab Bar & Railing Installation', 'Mailbox & Post Replacement', 'Window Well Cover Installation', 'Bi-fold Door Repair']],
+    ['Plumbing', ['Plumbing Repair', 'Basement: Sump Pump & Backup System', 'Basement Waterproofing']],
+    ['Electrical', ['Electrical Services', 'Electrical Safety Assessment', 'Car Charging Station Installation', 'Home Backup Generator Installation']],
+    ['Painting', ['Painting', 'Wallpaper Installation']],
+    ['Roof & Exterior', ['Roof Repair', 'Roof Replacement', 'Gutter & Downspout Repair', 'Gutter Guard Installation', 'Home Exterior Repair & Siding Repair', 'Masonry Repair', 'Chimney Repair']],
+    ['Maintenance', ['Get Dwell Whole Home Assessment', 'Roof: Drone Video & Assessment', 'Attic Assessment', 'Attic: Insulation Installation', 'Air Duct Cleaning', 'Mold Cleanup & Remediation']],
+    ['Cleanup & Hauling', ['Junk Pickup', 'Move Out Cleanup', 'Attic: Vacuum & Cleanup', 'Basement & Crawlspace: Vacuum & Cleanup', 'Pressure Washing', 'Window Washing']]
+  ];
+  var REFERRALS = ['My hardware store', 'Google', 'A friend or neighbor', 'I’ve used Get Dwell before', 'Other'];
+  var STATES = ['IL', 'IN', 'WI', 'MI', 'IA', 'Other'];
+
+  // ---------- small helpers ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  var partsCache = {};
+  function fmt(tz, opts) { var k = tz + JSON.stringify(opts); return partsCache[k] || (partsCache[k] = new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: tz }, opts))); }
+  function wall(ms, tz) {
+    var o = {}; fmt(tz, { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date(ms)).forEach(function (p) { o[p.type] = p.value; });
+    return { y: +o.year, m: +o.month, d: +o.day, h: +o.hour % 24, mi: +o.minute };
+  }
+  function dayKey(ms, tz) { var w = wall(ms, tz); return w.y + '-' + pad(w.m) + '-' + pad(w.d); }
+  function offsetMin(ms, tz) { var w = wall(ms, tz); return (Date.UTC(w.y, w.m - 1, w.d, w.h, w.mi) - Math.floor(ms / 60000) * 60000) / 60000; }
+  function instant(y, m, d, h, mi, tz) { var g = Date.UTC(y, m - 1, d, h, mi); var t = g - offsetMin(g, tz) * 60000; return g - offsetMin(t, tz) * 60000; }
+  function timeLabel(ms, tz) { return fmt(tz, { hour: 'numeric', minute: '2-digit' }).format(new Date(ms)).replace(/\s*(AM|PM)$/, function (m, a) { return ' ' + a.toLowerCase(); }); }
+  function longDate(key) { var p = key.split('-'); return fmt('UTC', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]))); }
+  function longDateYear(key) { var p = key.split('-'); return fmt('UTC', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]))); }
+  function zoneName(tz) { for (var i = 0; i < ZONES.length; i++) if (ZONES[i][0] === tz) return ZONES[i][1]; return tz; }
+  function monthKey(y, m) { return y + '-' + pad(m); }
+  function addMonth(mk, n) { var p = mk.split('-'); var d = new Date(Date.UTC(+p[0], +p[1] - 1 + n, 1)); return monthKey(d.getUTCFullYear(), d.getUTCMonth() + 1); }
+
+  // ---------- sample availability for preview mode ----------
+  var Demo = {
+    slots: function (fromMs, toMs) {
+      var out = [], biz = SETTINGS.businessTz, start = wall(fromMs, biz), cur = Date.UTC(start.y, start.m - 1, start.d);
+      var closed = { '12-24': 1, '12-25': 1, '1-1': 1, '7-4': 1 };
+      var hours = [[9, 0], [9, 30], [10, 30], [11, 0], [13, 0], [13, 30], [14, 30], [15, 30]];
+      for (; cur <= toMs + 864e5; cur += 864e5) {
+        var dt = new Date(cur), y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate(), wd = dt.getUTCDay();
+        if (wd === 0 || wd === 6 || closed[m + '-' + d]) continue;
+        var seed = (y * 372 + m * 31 + d) % 97;
+        if (seed % 9 === 0) continue;
+        hours.forEach(function (hm, i) {
+          if ((seed + i * 7) % 5 === 0) return;
+          var t = instant(y, m, d, hm[0], hm[1], biz);
+          if (t > Date.now() + 18 * 36e5 && t >= fromMs && t <= toMs) out.push(t);
+        });
+      }
+      return out;
+    },
+    range: function (mk) { var p = mk.split('-'); return [Date.UTC(+p[0], +p[1] - 1, 1) - 2 * 864e5, Date.UTC(+p[0], +p[1], 1) + 2 * 864e5]; },
+    dates: function (mk, tz) {
+      var r = this.range(mk), seen = {}, out = [];
+      var limit = Date.now() + 75 * 864e5;
+      this.slots(r[0], Math.min(r[1], limit)).forEach(function (t) { var k = dayKey(t, tz); if (k.slice(0, 7) === mk && !seen[k]) { seen[k] = 1; out.push(k); } });
+      return out;
+    },
+    times: function (key, tz) {
+      var r = this.range(key.slice(0, 7));
+      return this.slots(r[0], r[1]).filter(function (t) { return dayKey(t, tz) === key; }).map(function (t) { return new Date(t).toISOString(); });
+    }
+  };
+
+  // ---------- talking to the booking server ----------
+  var Api = {
+    mode: 'demo', cfg: null,
+    init: function () {
+      var self = this;
+      return fetch(SETTINGS.apiBase + '/api/config', { headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j || j.service !== 'getdwell-booking') return;
+          self.cfg = j; self.mode = j.acuity ? 'live' : 'server';
+        })
+        .catch(function () {});
+    },
+    get: function (path) {
+      return fetch(SETTINGS.apiBase + path, { headers: { Accept: 'application/json' } }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw Object.assign(new Error(j.message || 'Something went wrong.'), { status: r.status }); return j; });
+      });
+    },
+    dates: function (mk, tz) {
+      if (this.mode !== 'live') return sleep(250).then(function () { return Demo.dates(mk, tz); });
+      return this.get('/api/dates?month=' + mk + '&timezone=' + encodeURIComponent(tz)).then(function (j) { return j.dates || []; });
+    },
+    times: function (key, tz) {
+      if (this.mode !== 'live') return sleep(200).then(function () { return Demo.times(key, tz); });
+      return this.get('/api/times?date=' + key + '&timezone=' + encodeURIComponent(tz)).then(function (j) { return j.times || []; });
+    },
+    book: function (payload) {
+      if (this.mode === 'demo') return sleep(900).then(function () { return { ok: true, demo: true }; });
+      return fetch(SETTINGS.apiBase + '/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw Object.assign(new Error(j.message || 'We could not book that time.'), { status: r.status, code: j.code }); return j; }); });
+    }
+  };
+
+  // ---------- state ----------
+  var guessTz = (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ''; } })();
+  var S = {
+    step: 'pick', tz: ZONES.some(function (z) { return z[0] === guessTz; }) ? guessTz : SETTINGS.businessTz,
+    month: null, dates: [], loadingDates: true, date: null, times: [], loadingTimes: false, time: null,
+    form: { first: '', last: '', email: '', phone: '', news: true, street: '', unit: '', city: '', state: 'IL', zip: '', service: '', details: '', ref: '', website: '' },
+    errors: {}, sending: false, alert: '', result: null, firstLoad: true
+  };
+  var params = new URLSearchParams(location.search);
+  if (params.get('service')) S.form.service = params.get('service');
+  var nowMk = (function () { var w = wall(Date.now(), S.tz); return monthKey(w.y, w.m); })();
+  S.month = nowMk;
+  var req = 0;
+
+  function loadMonth(mk, autoPick) {
+    var my = ++req; S.month = mk; S.loadingDates = true; S.dates = []; render();
+    Api.dates(mk, S.tz).then(function (ds) {
+      if (my !== req) return;
+      S.dates = ds; S.loadingDates = false;
+      if (autoPick && !ds.length && mk < addMonth(nowMk, 2)) return loadMonth(addMonth(mk, 1), true);
+      if (S.date && ds.indexOf(S.date) < 0) { S.date = null; S.times = []; S.time = null; }
+      if (autoPick && ds.length && !S.date) return pickDate(ds[0]);
+      render();
+    }).catch(function (e) { if (my !== req) return; S.loadingDates = false; S.alert = e.message || 'We could not load open times.'; render(); });
+  }
+  function pickDate(key) {
+    var my = ++req; S.date = key; S.time = null; S.loadingTimes = true; S.times = []; render();
+    Api.times(key, S.tz).then(function (ts) { if (my !== req) return; S.times = ts; S.loadingTimes = false; render(); if (!S.firstLoad && window.matchMedia('(max-width: 900px)').matches) { var el = $('times'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } S.firstLoad = false; })
+      .catch(function (e) { if (my !== req) return; S.loadingTimes = false; S.alert = e.message; render(); });
+  }
+
+  // ---------- views ----------
+  var ICON_L = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  var ICON_R = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+  var ICON_GLOBE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 4 6 4 9.5s-1.4 6.7-4 9.5c-2.6-2.8-4-6-4-9.5s1.4-6.7 4-9.5z"/></svg>';
+
+  function viewPick() {
+    var p = S.month.split('-'), y = +p[0], m = +p[1];
+    var first = new Date(Date.UTC(y, m - 1, 1)), startWd = first.getUTCDay(), days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    var today = dayKey(Date.now(), S.tz), open = {};
+    S.dates.forEach(function (k) { open[k] = 1; });
+    var label = fmt('UTC', { month: 'long', year: 'numeric' }).format(first);
+    var h = '<h2>Select a Date &amp; Time</h2>';
+    if (S.alert) h += '<p class="alert" role="alert">' + esc(S.alert) + '</p>';
+    h += '<div class="picker' + (S.date ? ' has-date' : '') + '"><div class="cal">';
+    h += '<div class="month"><button type="button" class="nav" data-act="prev" aria-label="Previous month"' + (S.month <= nowMk ? ' disabled' : '') + '>' + ICON_L + '</button><strong>' + label + '</strong><button type="button" class="nav" data-act="next" aria-label="Next month"' + (S.month >= addMonth(nowMk, 3) ? ' disabled' : '') + '>' + ICON_R + '</button></div>';
+    h += '<div class="grid" role="grid" aria-label="' + label + '">';
+    ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(function (d) { h += '<div class="dow" aria-hidden="true">' + d + '</div>'; });
+    for (var i = 0; i < startWd; i++) h += '<span></span>';
+    for (var d = 1; d <= days; d++) {
+      var k = monthKey(y, m) + '-' + pad(d), isOpen = !!open[k], cls = 'day' + (isOpen ? ' open' : '') + (S.date === k ? ' sel' : '') + (k === today ? ' today' : '');
+      h += '<button type="button" class="' + cls + '" data-act="date" data-k="' + k + '"' + (isOpen ? '' : ' disabled') + ' aria-pressed="' + (S.date === k) + '" aria-label="' + longDate(k) + (isOpen ? ', times available' : ', no times') + '">' + d + '</button>';
+    }
+    h += '</div>';
+    if (S.loadingDates) h += '<p class="calmsg loading" style="justify-content:center"><span class="spin"></span>Finding open times…</p>';
+    else if (!S.dates.length) h += '<p class="calmsg">No open times this month. <button type="button" class="linkbtn" data-act="next">See next month</button></p>';
+    h += '<div class="tz"><label for="tz">Time zone</label><span class="tzsel">' + ICON_GLOBE + '<select id="tz" data-act="tz">';
+    ZONES.forEach(function (z) { h += '<option value="' + z[0] + '"' + (z[0] === S.tz ? ' selected' : '') + '>' + z[1] + ' (' + timeLabel(Date.now(), z[0]) + ')</option>'; });
+    h += '</select></span></div></div>';
+    if (S.date) {
+      h += '<div class="times" id="times"><h3>' + longDate(S.date) + '</h3>';
+      if (S.loadingTimes) h += '<p class="loading"><span class="spin"></span>Loading times…</p>';
+      else if (!S.times.length) h += '<p class="tempty">No times left on this day. Please pick another day.</p>';
+      else {
+        h += '<div class="tlist" role="list">';
+        S.times.forEach(function (t) {
+          var lab = timeLabel(Date.parse(t), S.tz);
+          if (S.time === t) h += '<div class="tpick" role="listitem"><button type="button" class="chosen" data-act="time" data-t="' + esc(t) + '" aria-pressed="true">' + lab + '</button><button type="button" class="next" data-act="go">Next</button></div>';
+          else h += '<div role="listitem"><button type="button" class="time" data-act="time" data-t="' + esc(t) + '">' + lab + '</button></div>';
+        });
+        h += '</div>';
+      }
+      h += '</div>';
+    }
+    return h + '</div>';
+  }
+
+  function field(id, label, opts) {
+    opts = opts || {};
+    var v = S.form[id], bad = S.errors[id], aria = ' aria-invalid="' + !!bad + '"' + (bad ? ' aria-describedby="e_' + id + '"' : '');
+    var h = '<div class="f' + (bad ? ' bad' : '') + '"><label for="f_' + id + '">' + label + (opts.optional ? ' <span class="opt">(optional)</span>' : '') + '</label>';
+    if (opts.hint) h += '<span class="hint">' + opts.hint + '</span>';
+    if (opts.textarea) h += '<textarea id="f_' + id + '" data-f="' + id + '" rows="5"' + aria + '>' + esc(v) + '</textarea>';
+    else if (opts.select) {
+      h += '<select id="f_' + id + '" data-f="' + id + '"' + aria + '>' + opts.select + '</select>';
+    } else h += '<input id="f_' + id + '" data-f="' + id + '" type="' + (opts.type || 'text') + '" value="' + esc(v) + '"' + (opts.ac ? ' autocomplete="' + opts.ac + '"' : '') + (opts.mode ? ' inputmode="' + opts.mode + '"' : '') + aria + '>';
+    if (bad) h += '<span class="err" id="e_' + id + '">' + esc(bad) + '</span>';
+    return h + '</div>';
+  }
+  function opt(v, label, cur) { return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(label) + '</option>'; }
+
+  function viewDetails() {
+    var f = S.form, h = '<button type="button" class="back" data-act="back" aria-label="Back to times">' + ICON_L + '</button><div class="has-back"><h2>Tell us about your project</h2></div>';
+    if (S.alert) h += '<p class="alert" role="alert">' + esc(S.alert) + '</p>';
+    h += '<form id="form" novalidate>';
+    h += '<fieldset><legend>Contact details</legend><div class="row2">' + field('first', 'First name', { ac: 'given-name' }) + field('last', 'Last name', { ac: 'family-name' }) + '</div>';
+    h += '<div class="row2">' + field('email', 'Email', { type: 'email', ac: 'email' }) + field('phone', 'Phone', { type: 'tel', ac: 'tel', mode: 'tel' }) + '</div>';
+    h += '<label class="check"><input type="checkbox" data-f="news"' + (f.news ? ' checked' : '') + '> Email me Get Dwell news and offers</label></fieldset>';
+    h += '<fieldset><legend>Address where the work is</legend>' + field('street', 'Street address', { ac: 'address-line1' }) + field('unit', 'Unit, apartment, suite', { optional: true, ac: 'address-line2' });
+    var st = ''; STATES.forEach(function (s) { st += opt(s, s, f.state); });
+    h += '<div class="row3">' + field('city', 'City', { ac: 'address-level2' }) + field('state', 'State', { select: st }) + field('zip', 'ZIP code', { ac: 'postal-code', mode: 'numeric' }) + '</div></fieldset>';
+    var sv = opt('', 'Not sure yet', f.service), known = false;
+    SERVICES.forEach(function (g) { sv += '<optgroup label="' + esc(g[0]) + '">'; g[1].forEach(function (s) { if (s === f.service) known = true; sv += opt(s, s, f.service); }); sv += '</optgroup>'; });
+    if (f.service && !known) sv += opt(f.service, f.service, f.service);
+    var rf = opt('', 'Choose one', f.ref); REFERRALS.forEach(function (r) { rf += opt(r, r, f.ref); });
+    h += '<fieldset><legend>Your project</legend>' + field('service', 'What kind of work is it?', { select: sv, optional: true });
+    h += field('details', 'What do you need done?', { textarea: true, hint: 'Please give as much detail as you can.' });
+    h += field('ref', 'How did you hear about us?', { select: rf, optional: true }) + '</fieldset>';
+    h += '<div class="hp" aria-hidden="true"><label for="f_website">Website</label><input id="f_website" data-f="website" tabindex="-1" autocomplete="off"></div>';
+    h += '<button type="submit" class="submit"' + (S.sending ? ' disabled' : '') + '>' + (S.sending ? 'Booking…' : 'Book my consultation') + '</button>';
+    h += '<p class="small">You’ll get a confirmation email with your time and how to change it.</p></form>';
+    return h;
+  }
+
+  function endMs() { return Date.parse(S.time) + (SETTINGS.minutes || 30) * 60000; }
+  function whenText(tz) { var s = Date.parse(S.time); return timeLabel(s, tz) + ' – ' + timeLabel(endMs(), tz) + ', ' + longDateYear(dayKey(s, tz)); }
+  function icsStamp(ms) { return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
+  function addr() { var f = S.form; return f.street + (f.unit ? ' ' + f.unit : '') + ', ' + f.city + ', ' + f.state + ' ' + f.zip; }
+
+  function viewDone() {
+    var f = S.form, title = 'Get Dwell: ' + SETTINGS.title, s = Date.parse(S.time);
+    var g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + icsStamp(s) + '/' + icsStamp(endMs()) + '&details=' + encodeURIComponent('Questions? Call Get Dwell at ' + SETTINGS.phone) + '&location=' + encodeURIComponent(addr());
+    var h = '<div class="done"><div class="ok"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>';
+    h += '<h2 tabindex="-1" id="doneTitle">You’re booked, ' + esc(f.first) + '!</h2>';
+    h += '<p style="margin:0">' + (S.result && S.result.demo ? 'This is a preview, so nothing was actually booked.' : 'We sent a confirmation to <b>' + esc(f.email) + '</b>.') + '</p>';
+    h += '<div class="sum"><div class="meta"><b>' + esc(SETTINGS.title) + '</b></div>';
+    h += '<div class="meta">' + esc(whenText(S.tz)) + '</div><div class="meta">' + esc(zoneName(S.tz)) + '</div><div class="meta">' + esc(addr()) + '</div></div>';
+    h += '<div class="btns"><a class="btn2" target="_blank" rel="noopener" href="' + g + '">Add to Google Calendar</a><button type="button" class="btn2" data-act="ics">Add to Apple or Outlook</button>';
+    if (S.result && S.result.manageUrl) h += '<a class="btn2" target="_blank" rel="noopener" href="' + esc(S.result.manageUrl) + '">Change or cancel</a>';
+    h += '</div><p class="small" style="margin:6px 0 0">Need anything before then? Call us at <a href="tel:+18479223418">' + esc(SETTINGS.phone) + '</a>.</p></div>';
+    return h;
+  }
+
+  function renderSide() {
+    var on = S.step !== 'pick' && S.time;
+    $('pickedWhen').hidden = !on; $('pickedTz').hidden = !on;
+    if (on) { $('pickedText').textContent = whenText(S.tz); $('pickedTzText').textContent = zoneName(S.tz); }
+  }
+  function render() {
+    var keep = document.activeElement && document.activeElement.id;
+    $('main').innerHTML = S.step === 'pick' ? viewPick() : S.step === 'details' ? viewDetails() : viewDone();
+    renderSide();
+    if (keep && $(keep) && S.step !== 'done') $(keep).focus();
+  }
+
+  // ---------- form checks ----------
+  function validate() {
+    var f = S.form, e = {};
+    if (!f.first.trim()) e.first = 'Please enter your first name.';
+    if (!f.last.trim()) e.last = 'Please enter your last name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = 'Please enter an email like name@example.com.';
+    var digits = f.phone.replace(/\D/g, '');
+    if (digits.length < 10 || digits.length > 11) e.phone = 'Please enter a 10-digit phone number.';
+    if (!f.street.trim()) e.street = 'Please enter the street address.';
+    if (!f.city.trim()) e.city = 'Please enter the city.';
+    if (!/^\d{5}(-\d{4})?$/.test(f.zip.trim())) e.zip = 'Please enter a 5-digit ZIP code.';
+    if (f.details.trim().length < 5) e.details = 'Please tell us a little about the work.';
+    return e;
+  }
+  function submit() {
+    S.errors = validate(); S.alert = '';
+    if (Object.keys(S.errors).length) { render(); var firstBad = document.querySelector('.f.bad input, .f.bad select, .f.bad textarea'); if (firstBad) firstBad.focus(); return; }
+    var f = S.form;
+    S.sending = true; render();
+    Api.book({
+      datetime: S.time, timezone: S.tz,
+      firstName: f.first.trim(), lastName: f.last.trim(), email: f.email.trim(), phone: f.phone.trim(), emailOptIn: !!f.news,
+      street1: f.street.trim(), street2: f.unit.trim(), city: f.city.trim(), state: f.state, zip: f.zip.trim(),
+      service: f.service, details: f.details.trim(), referral: f.ref, website: f.website
+    }).then(function (res) {
+      S.sending = false; S.result = res; S.step = 'done'; render();
+      window.scrollTo(0, 0); var t = $('doneTitle'); if (t) t.focus({ preventScroll: true });
+    }).catch(function (err) {
+      S.sending = false;
+      if (err.status === 409) { S.step = 'pick'; S.alert = 'Sorry, that time was just taken. Please pick another time.'; var d = S.date; S.time = null; render(); pickDate(d); loadMonth(S.month, false); return; }
+      S.alert = (err.message || 'Something went wrong.') + ' You can also call us at ' + SETTINGS.phone + '.';
+      render();
+    });
+  }
+
+  // ---------- events ----------
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-act]'); if (!b || b.tagName === 'SELECT') return;
+    var a = b.getAttribute('data-act');
+    if (a === 'prev') { S.alert = ''; loadMonth(addMonth(S.month, -1), false); }
+    else if (a === 'next') { S.alert = ''; loadMonth(addMonth(S.month, 1), false); }
+    else if (a === 'date') { S.alert = ''; pickDate(b.getAttribute('data-k')); }
+    else if (a === 'time') { S.time = b.getAttribute('data-t'); render(); var nx = document.querySelector('.tpick .next'); if (nx) nx.focus(); }
+    else if (a === 'go') { S.step = 'details'; S.alert = ''; render(); window.scrollTo(0, 0); var fi = $('f_first'); if (fi) fi.focus({ preventScroll: true }); }
+    else if (a === 'back') { S.step = 'pick'; S.alert = ''; render(); window.scrollTo(0, 0); }
+    else if (a === 'ics') {
+      var s = Date.parse(S.time), body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Get Dwell//Booking//EN', 'BEGIN:VEVENT', 'UID:' + s + '-' + Math.random().toString(36).slice(2) + '@getdwell.com', 'DTSTAMP:' + icsStamp(Date.now()), 'DTSTART:' + icsStamp(s), 'DTEND:' + icsStamp(endMs()), 'SUMMARY:Get Dwell: ' + SETTINGS.title, 'LOCATION:' + addr().replace(/,/g, '\\,'), 'DESCRIPTION:Questions? Call Get Dwell at ' + SETTINGS.phone, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      var url = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })), link = document.createElement('a');
+      link.href = url; link.download = 'get-dwell-consultation.ics'; document.body.appendChild(link); link.click(); link.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    }
+  });
+  document.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (t.id === 'tz') { S.tz = t.value; S.time = null; var d = S.date; loadMonth(S.month, false); if (d) pickDate(d); return; }
+    var k = t.getAttribute('data-f'); if (!k) return;
+    S.form[k] = t.type === 'checkbox' ? t.checked : t.value;
+  });
+  document.addEventListener('input', function (ev) {
+    var k = ev.target.getAttribute('data-f'); if (!k || ev.target.type === 'checkbox') return;
+    S.form[k] = ev.target.value;
+    if (S.errors[k]) { delete S.errors[k]; var wrap = ev.target.closest('.f'); if (wrap) { wrap.classList.remove('bad'); var er = wrap.querySelector('.err'); if (er) er.remove(); ev.target.setAttribute('aria-invalid', 'false'); } }
+  });
+  document.addEventListener('submit', function (ev) { if (ev.target.id === 'form') { ev.preventDefault(); if (!S.sending) submit(); } });
+
+  // ---------- start ----------
+  render();
+  Api.init().then(function () {
+    var c = Api.cfg;
+    if (c && c.type) {
+      if (c.type.name) SETTINGS.title = c.type.name;
+      if (c.type.duration) SETTINGS.minutes = c.type.duration;
+      if (c.type.description) $('evIntro').textContent = c.type.description;
+    }
+    $('evTitle').textContent = SETTINGS.title;
+    $('evDur').textContent = SETTINGS.minutes + ' min';
+    $('demo').hidden = Api.mode === 'live';
+    if (Api.mode === 'server') $('demo').innerHTML = '<b>Acuity is not connected yet.</b> These are sample times. Bookings will still be sent to Jobber if Jobber is connected.';
+    loadMonth(S.month, true);
+  });
+})();
+</script>
+</body>
+</html>

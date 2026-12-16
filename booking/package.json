@@ -1,0 +1,12 @@
+{
+  "name": "getdwell-booking",
+  "version": "1.0.0",
+  "description": "Get Dwell consultation booking: Acuity times + Jobber requests",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18.17" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/run-tests.mjs"
+  }
+}
