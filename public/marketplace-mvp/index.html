@@ -29,7 +29,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .svc:hover{border-color:#004EC2;background:#F5F8FE}
 .svcname{font:800 21px 'Nunito Sans',sans-serif}
 .svcsub{font-size:16px;color:#5E5D60}
-.best{align-self:flex-start;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#004EC2;color:#fff;border-radius:6px;padding:2px 8px}
+.best{align-self:flex-start;font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#004EC2;color:#fff;border-radius:6px;padding:2px 8px}
 .arrow{font-size:24px;color:#004EC2;font-weight:800}
 .tb{font-size:15px;font-weight:700;border-radius:999px;padding:5px 12px;white-space:nowrap}
 .tb.hourly{background:#E4F5EA;color:#1A6B37}.tb.estimate{background:#FEF4E7;color:#8A4B00}.tb.fixed{background:#E6EFFE;color:#003D97}
@@ -62,12 +62,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .dtile{border:2px solid #E3E7EE;background:#fff;border-radius:16px;padding:16px 10px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;color:#1F2430;text-align:center}
 .dtile:hover{border-color:#004EC2}
-.dtile .tg{font:800 13px 'Open Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#5E5D60;margin-bottom:4px}
+.dtile .tg{font:800 14px 'Open Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#5E5D60;margin-bottom:4px}
 .dtile .dn{font:700 18px 'Open Sans',sans-serif;color:#3D3B3F}
 .dtile .dd{font:900 28px 'Nunito Sans',sans-serif}
 .dtile .dp{font:900 26px 'Nunito Sans',sans-serif}
 .dtile .ph{font:600 14px 'Open Sans',sans-serif;color:#5E5D60}
-.dtile.low{background:#E4F5EA;border-color:#3CB464}.dtile.low .tg{color:#1A6B37}
+.dtile.dlow{background:#E4F5EA;border-color:#3CB464}.dtile.dlow .tg{color:#1A6B37}
 .dtile.on{background:#004EC2;border-color:#004EC2;color:#fff}.dtile.on .tg,.dtile.on .dn,.dtile.on .ph{color:#fff}
 .dmore{border:2px dashed #004EC2;background:#F5F8FE;border-radius:16px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:#004EC2;font:800 20px 'Nunito Sans',sans-serif}
 .dmore:hover{background:#E6EFFE}
@@ -78,7 +78,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .mcell .mn{font:900 20px 'Nunito Sans',sans-serif}
 .mcell .mp{font:700 15px 'Open Sans',sans-serif}
 .mcell .mt{font:800 11px 'Open Sans',sans-serif;color:#1A6B37;text-transform:uppercase}
-.mcell.low{background:#E4F5EA;border-color:#3CB464}
+.mcell.mlow{background:#E4F5EA;border-color:#3CB464}
 .mcell.on{background:#004EC2;border-color:#004EC2;color:#fff}.mcell.on .mt{color:#fff}
 .mcell.off{background:#F4F6FA;border-style:dashed;color:#6B6A70;cursor:not-allowed}
 .mcell.blank{border-color:transparent;background:transparent;cursor:default}
@@ -117,6 +117,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   body{font-size:17px}
   .lg-only{display:none}.sm-only{display:inline}
   .logo{height:40px !important}
+  .hdr-in{padding:10px 14px !important;gap:10px !important}
+  .hdr-call{min-height:48px !important;padding:10px 16px !important;font-size:17px !important}
+  .rqsec{padding:16px 12px 40px !important}.rqcard{padding:18px 14px !important;border-radius:18px !important}.rqinner{padding:16px !important}.rqh{font-size:26px !important}
   .hero-in{padding:32px 16px 28px !important}
   .hero-h1{font-size:38px !important}
   .hero p{font-size:19px !important}
@@ -130,7 +133,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .card{padding:18px}
   .choice{padding:18px;gap:14px}
   .ctitle{font-size:22px}
-  .steps{gap:6px}.st{font-size:13px}
+  .steps{gap:6px}.st{font-size:14px}
   .grp{padding:16px;min-height:84px}.gtitle{font-size:20px}
   .svc{padding:14px}.svcname{font-size:19px}
   .ptitle{font-size:22px}
@@ -147,11 +150,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .sumrow{font-size:17px}
   .trust{padding:14px 16px}
 }
-.rqgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.rqgrid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+.rqgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.rqgrid3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:14px}.rqinner{min-width:0}.rqinner input,.rqinner select,.rqinner textarea{min-width:0;max-width:100%}
 .rqcheck{display:flex;align-items:center;gap:10px;font-size:17px;min-height:44px;cursor:pointer}
-.rqcheck input{width:22px;height:22px}
-@media (max-width: 640px){.rqgrid3{grid-template-columns:1fr 1fr}.rqgrid3 .field:first-child{grid-column:1 / -1}}
+.rqcheck input{width:24px;height:24px;flex:0 0 24px;accent-color:#004EC2}
+@media (max-width: 640px){.rqgrid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rqgrid3 .field:first-child{grid-column:1 / -1}}
 .tr{background:#fff}
 .tr-in{max-width:1160px;margin:0 auto;padding:44px 24px 24px}
 .trtabs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border-bottom:1.5px solid #D9DCE1}
@@ -181,6 +184,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .trchecks li{display:flex;gap:10px;align-items:flex-start;font-size:18px;line-height:1.4}
 .trchecks li::before{content:"\2713";color:#1B7A43;font-weight:900}
 .trcard .btn{align-self:flex-start}
+@media (max-width: 900px){
+  .trtabs{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .trtab{flex:0 0 112px}
+  .trpanel{padding:20px}
+  .trart{width:100%;border-radius:16px}
+  .trcard{position:relative;z-index:1;left:auto;bottom:auto;width:auto;margin:-30px 16px 0}
+}
 @media (max-width: 640px){
   .tr-in{padding:28px 0 8px}
   .trtabs{display:flex;overflow-x:auto;padding:0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -202,9 +212,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <script type="text/x-template" id="tpl">
 <div style="min-height: 100%; background: #FFFFFF">
   <header style="background: #FFFFFF; border-bottom: 1px solid #E3E7EE">
-    <div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <div class="hdr-in" style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
       <button type="button" @click="v.restart" aria-label="Get Dwell home" style="background: none; border: 0; padding: 0; cursor: pointer; min-height: 44px"><img class="logo" src="https://getdwell.com/wp-content/uploads/2023/01/get-dwell-logo.svg" alt="Get Dwell" style="height: 52px; width: auto; display: block"></button>
-      <a href="tel:0000000000" class="btn" style="min-height: 54px; padding: 12px 22px; font-size: 18px">
+      <a href="tel:0000000000" class="btn hdr-call" style="min-height: 54px; padding: 12px 22px; font-size: 18px">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>
         <span class="lg-only">Call [PHONE NUMBER]</span><span class="sm-only">Call us</span>
       </a>
@@ -295,13 +305,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     
 
     <section>
-      <div style="max-width: 1160px; margin: 0 auto; padding: 24px 24px 64px">
-        <div style="background: #FEF4E7; border: 2px solid #F9D29A; border-radius: 22px; padding: 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <div class="rqsec" style="max-width: 1160px; margin: 0 auto; padding: 24px 24px 64px">
+        <div class="rqcard" style="background: #FEF4E7; border: 2px solid #F9D29A; border-radius: 22px; padding: 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
           <div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px">
-            <h2 style="margin: 0; font-size: 32px; font-weight: 900">Tell us about your project</h2>
+            <h2 class="rqh" style="margin: 0; font-size: 32px; font-weight: 900">Tell us about your project</h2>
             <p style="margin: 0; font-size: 19px">Fill out our request form. A Get Dwell Project Manager will get back to you.</p>
           </div>
-          <div style="flex: 1 1 100%; background: #FFFFFF; border-radius: 18px; padding: 24px; box-sizing: border-box">
+          <div class="rqinner" style="flex: 1 1 100%; background: #FFFFFF; border-radius: 18px; padding: 24px; box-sizing: border-box">
             <template v-if="v.rqOpen">
               <div style="display: flex; flex-direction: column; gap: 18px">
                 <h3 style="margin: 0; font-size: 22px; font-weight: 900">Contact details</h3>
@@ -414,7 +424,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
                 <div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 280px">
                   <span class="pill" style="background: #FEF4E7; color: #8A4B00">We recommend for {{ v.svcName }}</span>
                   <span class="display" style="font-size: 30px; font-weight: 900">{{ v.lv.name }}</span>
-                  <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 17px" role="img" aria-label="Rated 4.8 out of 5 on Google from 58 reviews"><svg width="20" height="20" viewBox="0 0 24 24" fill="#F9A429" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg><strong>4.8 out of 5</strong> on Google · 58 reviews</span>
+                  <span style="display: block; font-size: 17px; line-height: 1.5" role="img" aria-label="Rated 4.8 out of 5 on Google from 58 reviews"><svg style="vertical-align: -4px; margin-right: 6px" width="20" height="20" viewBox="0 0 24 24" fill="#F9A429" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg><strong>4.8 out of 5</strong> on Google · 58 reviews</span>
                   <span style="font-size: 18px">{{ v.typeLine }}</span>
                 </div>
               </div>
@@ -724,7 +734,7 @@ class Component extends DCLogic {
       var isLow = hourly && pr === lowP;
       var tag = i === 2 && hourly ? 'Lowest price' : (i === 0 ? 'Soonest' : 'Next available');
       return { tag: tag, dn: DN[x.w], dd: MN[x.m] + ' ' + x.d, price: hourly ? '$' + pr : 'Open', per: hourly ? 'per hour' : 'Available',
-        on: on, cls: 'dtile' + (on ? ' on' : (isLow ? ' low' : '')), aria: tag + ': ' + lg(x) + (hourly ? ', ' + pr + ' dollars per hour' : ''),
+        on: on, cls: 'dtile' + (on ? ' on' : (isLow ? ' dlow' : '')), aria: tag + ': ' + lg(x) + (hourly ? ', ' + pr + ' dollars per hour' : ''),
         pick: function () { pickDayKey(x); } };
     });
     var byKey = {}; days.forEach(function (x) { byKey[x.key] = x; });
@@ -744,7 +754,7 @@ class Component extends DCLogic {
         var m = mult(x);
         if (m === null) { calCells.push({ num: num, sub: 'Closed', tag: '', cls: 'mcell off', disabled: true, on: false, aria: lg(x) + ', closed', pick: null }); return; }
         var pr = hourly ? price(lv, x) : null, on = s.mode === 'day' && s.picked === x.key, isLow = hourly && pr === lowP;
-        calCells.push({ num: num, sub: hourly ? '$' + pr : 'Open', tag: isLow ? 'Lowest' : '', cls: 'mcell' + (on ? ' on' : (isLow ? ' low' : '')), disabled: false, on: on,
+        calCells.push({ num: num, sub: hourly ? '$' + pr : 'Open', tag: isLow ? 'Lowest' : '', cls: 'mcell' + (on ? ' on' : (isLow ? ' mlow' : '')), disabled: false, on: on,
           aria: lg(x) + (hourly ? ', ' + pr + ' dollars per hour' : ', available') + (isLow ? ', lowest price' : ''), pick: function () { pickDayKey(x); } });
       })(cd);
     }
