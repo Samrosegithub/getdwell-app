@@ -273,6 +273,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .bkcard3 .field:last-child{grid-column:1 / -1}
   .bkcardbox{padding:12px}
 }
+.jbwrap{min-height:520px}
+.jbwrap iframe{width:100% !important;border:0}
 </style>
 <style>[v-cloak]{display:none}</style>
 </head>
@@ -399,7 +401,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
             <template v-if="v.rqHasSvc"><p class="rqsvc">You’re asking about: <strong>{{ v.rqSvc }}</strong></p></template>
           </div>
           <div class="rqinner" style="flex: 1 1 100%; background: #FFFFFF; border-radius: 18px; padding: 24px; box-sizing: border-box">
-            <template v-if="v.rqOpen">
+            <template v-if="v.rqJobber"><div class="jbwrap"><div id="f6843a27-a5d8-48bd-a2f8-ee6c63d23141"></div></div></template>
+            <template v-if="v.rqOpenP">
               <div style="display: flex; flex-direction: column; gap: 18px">
                 <h3 style="margin: 0; font-size: 22px; font-weight: 900">Contact details</h3>
                 <div class="rqgrid"><div class="field" style=""><label for="rqf">First name</label><input id="rqf" type="text" autocomplete="given-name" :value="v.rq.first" @input="v.rqOn.first"></div><div class="field" style=""><label for="rql">Last name</label><input id="rql" type="text" autocomplete="family-name" :value="v.rq.last" @input="v.rqOn.last"></div></div>
@@ -428,7 +431,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
                 </div>
               </div>
             </template>
-            <template v-if="v.rqSent">
+            <template v-if="v.rqSentP">
               <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px" role="status">
                 <h3 style="margin: 0; font-size: 26px; font-weight: 900">Thanks, {{ v.rq.first }}! We got your request.</h3>
                 <p style="margin: 0; font-size: 19px">A Get Dwell Project Manager will get back to you soon.</p>
@@ -993,6 +996,14 @@ class Component extends DCLogic {
     var needCardNow = cardNeeded(bsel);
     if (API && s.screen === 'confirm' && needCardNow && !LIVE.si) setTimeout(mountCard, 30);
     var lvNoteText = !lvErr ? '' : (lvErr.code === 'out_of_area' ? 'We’re not in your area yet.' : (lvErr.code === 'not_offered' ? (bkK ? KIND[bkK].t + ' can’t be booked online in your area yet.' : '') : (lvErr.code === 'not_online' ? (bkK ? KIND[bkK].t + ' is booked by request for now.' : '') : 'We couldn’t load open times right now.')));
+    var mountJobber = function () {
+      var el = document.getElementById('f6843a27-a5d8-48bd-a2f8-ee6c63d23141'); if (!el || el.getAttribute('data-on')) return; el.setAttribute('data-on', '1');
+      if (!document.getElementById('jbcss')) { var l = document.createElement('link'); l.id = 'jbcss'; l.rel = 'stylesheet'; l.href = 'https://d3ey4dbjkt2f6s.cloudfront.net/assets/external/work_request_embed.css'; document.head.appendChild(l); }
+      var sc = document.createElement('script'); sc.src = 'https://d3ey4dbjkt2f6s.cloudfront.net/assets/static_link/work_request_embed_snippet.js';
+      sc.setAttribute('clienthub_id', 'f6843a27-a5d8-48bd-a2f8-ee6c63d23141'); sc.setAttribute('form_url', 'https://clienthub.getjobber.com/client_hubs/f6843a27-a5d8-48bd-a2f8-ee6c63d23141/public/work_request/embedded_work_request_form');
+      el.parentNode.appendChild(sc);
+    };
+    if (API && (s.screen === 'start' || s.screen === 'request')) setTimeout(mountJobber, 30);
     var catPill = function (p) { return { label: p[0], pick: function () { pickSvc(p[1], p[0], 'start'); } }; };
     var catTabs = CATORDER.map(function (k) { return { label: CATS[k].t, icon: CATS[k].ic, on: k === curCat, cls: 'trtab ' + CATS[k].a + (k === curCat ? ' on' : ''), show: function () { self.setState({ cat: k }); } }; });
     var row = function (v, idx) {
@@ -1194,6 +1205,7 @@ class Component extends DCLogic {
       catModeCls: 'trmode ' + cc.m, catModeText: cc.m === 'req' ? 'Free estimate: send us a short request and a Project Manager will get back to you.' : 'Book online: pick a day and time that works for you.',
       catPills: cc.p.map(catPill), catChecks: cc.ck.map(function (t) { return { t: t }; }),
       catLead: { label: cc.lead[0], pick: function () { pickSvc(cc.lead[1], cc.m === 'req' ? cc.t : cc.lead[1], 'start'); } },
+      rqJobber: !!API, rqOpenP: !API && !s.rqSent, rqSentP: !API && !!s.rqSent,
       isRequest: s.screen === 'request', showRq: s.screen === 'start' || s.screen === 'request',
       rqTitle: s.screen === 'request' ? 'Get a free estimate' : 'Tell us about your project',
       rqSvc: (s.rq && s.rq.service) || '', rqHasSvc: s.screen === 'request' && !!(s.rq && s.rq.service),
