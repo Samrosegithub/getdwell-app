@@ -9,7 +9,7 @@ import path from 'node:path';
 import { readFileSync, existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 
-export function createMarketplace({ HERE, env, acuity, json, send, readBody, clean, tooMany, log, businessTz }) {
+export function createMarketplace({ HERE, env, acuity, json, send, readBody, clean, tooMany, log, businessTz, jobberForBooking, whenText }) {
   const DATA = JSON.parse(readFileSync(path.join(HERE, 'config', 'getdwell-acuity.json'), 'utf8'));
   const ACUITY = Boolean(env.ACUITY_USER_ID && env.ACUITY_API_KEY);
   const STRIPE = {
@@ -239,7 +239,28 @@ export function createMarketplace({ HERE, env, acuity, json, send, readBody, cle
         } catch (e) { log('Stripe follow-up failed (appointment is booked):', e.message); }
       }
 
-      json(res, 200, { ok: true, id: appt.id, datetime: appt.datetime || datetime, card, manageUrl: appt.confirmationPage || null }); return true;
+      // Jobber: client (found by email or new), property, and a request holding the visit and every answer
+      let jobber = { status: 'skipped' };
+      if (jobberForBooking) {
+        const when = whenText(appt.datetime || datetime, TZ); when.acuityId = appt.id;
+        const visitTitle = `${r.label} visit booked online, ${when.short}`;
+        const lines = [
+          'Booked online in the Get Dwell marketplace.',
+          `Visit: ${r.label}, ${when.long} (Acuity #${appt.id}${appt.calendar ? ', ' + appt.calendar : ''})`,
+          `Price: ${r.type.name}${Number(r.type.price) ? ' ($' + r.type.price + ')' : ''}`,
+          card ? `Card on file in Stripe: ${card.brand} ending ${card.last4} (customer ${si.customer}). Charge it after the work is done.` : 'No card needed for this visit.',
+          ans.desc ? `What they need done: ${ans.desc}` : '',
+          ans.goals ? `Hoping the assessment helps with: ${ans.goals}` : '',
+          ans.age ? `Home age: ${ans.age}` : '', ans.years ? `Lived there: ${ans.years}` : '', ans.extra ? `Other notes: ${ans.extra}` : '',
+          ans.notes ? `Customer note: ${ans.notes}` : '',
+          `Address: ${address}`, `Phone: ${who.phone}`, `Email: ${who.email}`,
+          ans.heard ? `Heard about us: ${ans.heard}` : '',
+        ].filter(Boolean);
+        jobber = await jobberForBooking({ firstName: who.firstName, lastName: who.lastName, email: who.email, phone: who.phone, street1: street, city, state: 'IL', zip, service: r.label },
+          when, { title: visitTitle, lines }, 'mkt-' + appt.id);
+      }
+
+      json(res, 200, { ok: true, id: appt.id, datetime: appt.datetime || datetime, card, jobber: jobber.status, manageUrl: appt.confirmationPage || null }); return true;
     }
 
     json(res, 404, { message: 'Not found' }); return true;

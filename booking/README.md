@@ -82,11 +82,14 @@ The same server also runs the marketplace at `https://YOUR-BOOKING-ADDRESS/marke
 
    The answers go into the appointment type's own intake form. The address, project description and "how did you hear" fill the Standard Form, and Whole Home Assessment uses its own questions.
 4. **Staff notes.** A note is added to the appointment, visible to staff only. It says where the card is ("Card on file in Stripe: Visa ending 4242 (customer cus_…). Charge it after the work is done.") and includes the address and any customer note.
-5. **Linking Stripe back to Acuity.** The Stripe customer gets the card as its default, the address, and the Acuity appointment number. Each saved card can book only one appointment.
+5. **Jobber.** If Jobber is connected, the server finds the client by email or creates them, adds the property, and creates a request titled "Handyman visit booked online, Dec 22, 8:00 AM". The request's note holds the visit, the Acuity number, the card, every answer and the contact details. If Jobber fails, the booking still stands and the answers are saved to `DATA_DIR/jobber-failed.jsonl`. These are Jobber requests, not jobs. To create jobs with the visit on Jobber's schedule instead, first run `/jobber/check` and confirm the job fields it lists.
+6. **Linking Stripe back to Acuity.** The Stripe customer gets the card as its default, the address, and the Acuity appointment number. Each saved card can book only one appointment.
 
 **Charging after the job:** in Stripe, open the customer (search by email) and create a payment or invoice. The saved card is the default. Acuity will show the appointment as unpaid, because Acuity's API can't record a payment taken in Stripe.
 
 **Services with no Acuity appointment type yet** (pressure washing, window washing, doors & windows, plumbing, air ducts, fences, roof drone video, attic assessment) show "booked by request for now" with a button to the request form. The same happens for zips whose website link points to a deleted Acuity type (Handyman and Carpentry in the northwest suburbs, Chore Tasker in the Northbrook / Deerfield area). Once you add or fix the types in Acuity, add them with `ACUITY_KIND_TYPES`.
+
+**Get estimate:** the request screen loads your own Jobber work request form (Jobber's embed), so those requests go straight into Jobber.
 
 **Settings it needs:** `ACUITY_USER_ID`, `ACUITY_API_KEY`, `STRIPE_SECRET_KEY` and `STRIPE_PUBLISHABLE_KEY`. Without the Stripe keys, paid services ask customers to call instead of failing.
 

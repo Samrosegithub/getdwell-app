@@ -155,7 +155,7 @@ const Q = {
   newNote: `mutation NewNote($requestId: EncodedId!, $input: RequestCreateNoteInput!) { requestCreateNote(requestId: $requestId, input: $input) { userErrors { message path } } }`,
 };
 
-async function sendToJobber(b, when) {
+async function sendToJobber(b, when, opts = {}) {
   const address = { street1: b.street1, street2: b.street2 || undefined, city: b.city, province: b.state, postalCode: b.zip, country: 'US' };
 
   let clientId = null;
@@ -181,12 +181,12 @@ async function sendToJobber(b, when) {
   checkUserErrors(p.propertyCreate, 'new property');
   const propertyId = p.propertyCreate.properties?.[0]?.id;
 
-  const title = `${b.service || 'Home project'} consultation, ${when.short}`;
+  const title = opts.title || `${b.service || 'Home project'} consultation, ${when.short}`;
   const r = await jobber(Q.newRequest, { input: { clientId, propertyId, title } });
   checkUserErrors(r.requestCreate, 'new request');
   const request = r.requestCreate.request;
 
-  const lines = [
+  const lines = opts.lines || [
     'Booked online with the Get Dwell consultation scheduler.',
     `Consultation: ${when.long}${when.acuityId ? ` (Acuity #${when.acuityId})` : ''}`,
     `Kind of work: ${b.service || 'Not sure yet'}`,
@@ -202,6 +202,22 @@ async function sendToJobber(b, when) {
   } catch (e) { log('Jobber note failed (request was created):', e.message); }
 
   return { requestId: request.id, url: request.jobberWebUri, newClient };
+}
+
+// Send a booking to Jobber when it's connected. Never throws: a Jobber problem must not undo a booking.
+async function jobberForBooking(b, when, opts, ref) {
+  const t = await loadTokens();
+  if (!JOBBER_APP || !t || !t.refresh_token) return { status: 'skipped' };
+  try {
+    const r = await sendToJobber(b, when, opts);
+    log(`[${ref}] Jobber request ${r.requestId} created${r.newClient ? ' with a new client' : ''}`);
+    return { status: 'created', newClient: r.newClient, url: r.url };
+  } catch (e) {
+    log(`[${ref}] Jobber request failed:`, e.message);
+    await mkdir(CFG.dataDir, { recursive: true });
+    await appendFile(path.join(CFG.dataDir, 'jobber-failed.jsonl'), JSON.stringify({ at: new Date().toISOString(), ref, error: e.message, booking: b, acuityId: when.acuityId || null, lines: opts && opts.lines }) + '\n', { mode: 0o600 });
+    return { status: 'failed' };
+  }
 }
 
 // ---------------------------------------------------------------- helpers
@@ -260,7 +276,7 @@ function validateBooking(raw) {
 // ---------------------------------------------------------------- routes
 
 const pendingStates = new Map();
-const handleMarketplace = createMarketplace({ HERE, env, acuity, json, send, readBody, clean, tooMany, log, businessTz: CFG.businessTz });
+const handleMarketplace = createMarketplace({ HERE, env, acuity, json, send, readBody, clean, tooMany, log, businessTz: CFG.businessTz, jobberForBooking, whenText });
 
 async function handle(req, res) {
   const url = new URL(req.url, 'http://local');
@@ -388,7 +404,7 @@ async function handle(req, res) {
   }
   if (p === '/jobber/check') {
     if (!isAdmin(url)) return json(res, 403, { message: 'Admin key needed.' });
-    const want = { ClientCreateInput: ['firstName', 'lastName', 'emails', 'phones', 'billingAddress'], PropertyCreateInput: ['properties'], RequestCreateInput: ['clientId', 'propertyId', 'title'], RequestCreateNoteInput: ['message'] };
+    const want = { ClientCreateInput: ['firstName', 'lastName', 'emails', 'phones', 'billingAddress'], PropertyCreateInput: ['properties'], RequestCreateInput: ['clientId', 'propertyId', 'title'], RequestCreateNoteInput: ['message'], JobCreateAttributes: [] };
     const q = `{ ${Object.keys(want).map((n, i) => `t${i}: __type(name: "${n}") { name inputFields { name } }`).join(' ')} }`;
     try {
       const d = await jobber(q); const report = {};

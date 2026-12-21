@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mkdtemp } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 let pass = 0;
@@ -58,12 +60,36 @@ const stripe = http.createServer(async (req, res) => {
   send(404, { error: { message: 'nope' } });
 });
 
+// ---------- stand-in Jobber ----------
+const jobberCalls = [];
+const jobberSrv = http.createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://x'); let body = '';
+  for await (const c of req) body += c;
+  const send = (s, o) => { res.writeHead(s, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(o)); };
+  if (url.pathname === '/api/oauth/token') return send(200, { access_token: 'jat', refresh_token: 'jrt2', expires_in: 3600 });
+  if (url.pathname === '/api/graphql') {
+    const j = JSON.parse(body); const name = (j.query.match(/(?:query|mutation) (\w+)/) || [])[1];
+    jobberCalls.push({ name, variables: j.variables, auth: req.headers.authorization });
+    const data = {
+      FindClient: { clients: { nodes: [] } },
+      NewClient: { clientCreate: { client: { id: 'C1' }, userErrors: [] } },
+      NewProperty: { propertyCreate: { properties: [{ id: 'P1' }], userErrors: [] } },
+      NewRequest: { requestCreate: { request: { id: 'R1', jobberWebUri: 'https://secure.getjobber.com/requests/1' }, userErrors: [] } },
+      NewNote: { requestCreateNote: { userErrors: [] } },
+    }[name];
+    return send(200, { data });
+  }
+  send(404, {});
+});
+
 function listen(s) { return new Promise((r) => s.listen(0, '127.0.0.1', () => r(s.address().port))); }
-const aPort = await listen(acuity), sPort = await listen(stripe);
+const aPort = await listen(acuity), sPort = await listen(stripe), jPort = await listen(jobberSrv);
+const dataDir = await mkdtemp(path.join(tmpdir(), 'mkt-'));
 const port = 18000 + Math.floor(Math.random() * 1000);
 const child = spawn(process.execPath, [path.join(HERE, '..', 'server.js')], { env: { ...process.env, PORT: String(port),
   ACUITY_BASE_URL: `http://127.0.0.1:${aPort}/api/v1`, ACUITY_USER_ID: '111', ACUITY_API_KEY: 'secret',
   STRIPE_BASE_URL: `http://127.0.0.1:${sPort}`, STRIPE_SECRET_KEY: 'sk_test_123', STRIPE_PUBLISHABLE_KEY: 'pk_test_abc',
+  JOBBER_BASE_URL: `http://127.0.0.1:${jPort}`, JOBBER_CLIENT_ID: 'jid', JOBBER_CLIENT_SECRET: 'jsec', JOBBER_REFRESH_TOKEN: 'jrt1', DATA_DIR: dataDir,
 }, stdio: ['ignore', 'pipe', 'pipe'] });
 let out = ''; child.stdout.on('data', (d) => { out += d; }); child.stderr.on('data', (d) => { out += d; });
 await new Promise((r) => { const t = setInterval(() => { if (out.includes('Booking server on port')) { clearInterval(t); r(); } }, 50); });
@@ -133,6 +159,15 @@ try {
     assert.match(notesCall.body.notes, /visa ending 4242 \(customer cus_new\)/); assert.match(notesCall.body.notes, /Park in the driveway/);
     const cust = stripeCalls.find((c) => c.path === '/v1/customers/cus_new');
     assert.equal(cust.form['invoice_settings[default_payment_method]'], 'pm_1'); assert.equal(intents[si].metadata.acuity_appointment_id, '5551');
+    assert.equal(r.body.jobber, 'created');
+  });
+  await check('the booking also lands in Jobber: client, property, and a request with the visit and every answer', async () => {
+    const names = jobberCalls.map((c) => c.name);
+    assert.deepEqual(names.slice(0, 5), ['FindClient', 'NewClient', 'NewProperty', 'NewRequest', 'NewNote']);
+    const cl = jobberCalls[1].variables.input; assert.equal(cl.emails[0].address, 'Margaret@example.com'); assert.equal(cl.billingAddress.postalCode, '60091');
+    const rq = jobberCalls[3].variables.input; assert.match(rq.title, /^Handyman visit booked online, Dec 22, 8:00/);
+    const note = jobberCalls[4].variables.input.message;
+    assert.match(note, /Acuity #5551/); assert.match(note, /visa ending 4242 \(customer cus_new\)/); assert.match(note, /Hang a TV and fix a door/); assert.match(note, /Heard about us: Google/);
   });
   await check('the same saved card cannot book a second appointment', async () => {
     const r = await post('/api/mkt/book', { kind: 'handy', zip: '60091', ...job, setupIntentId: si });
@@ -177,5 +212,5 @@ try {
 } catch (e) {
   console.error('FAILED:', e.message); console.error(out.slice(-2000)); process.exitCode = 1;
 } finally {
-  child.kill(); acuity.close(); stripe.close();
+  child.kill(); acuity.close(); stripe.close(); jobberSrv.close();
 }
