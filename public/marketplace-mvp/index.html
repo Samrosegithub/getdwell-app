@@ -258,6 +258,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .bktimes{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}
   .bkwhen{font-size:22px}
 }
+.bkmsg{margin:0;font-size:16px;font-weight:700;color:#3D3B3F}
+.bkcardnote{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:18px;color:#1A6B37;font-weight:700;background:#E8F6EC;border-radius:12px;padding:12px 14px}
+.bkcardnote svg{flex:0 0 20px;margin-top:3px}
+.bkcardbox{border:2px solid #CFD5DE;border-radius:14px;padding:16px;background:#FBFCFE;min-height:60px}
+.bkcard3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bkcardbox .field label{font-size:17px}
+.bksecure{display:flex;gap:8px;align-items:center;margin:0;font-size:15px;color:#4A4A4F}
+.bkpreview{margin:0 0 10px;font-size:15px;color:#8A4B00;background:#FFF3E2;border-radius:8px;padding:8px 10px}
+.bkok{margin:0;font-size:18px;font-weight:800;color:#1A6B37}
+.bkfree{margin:0;font-size:18px;font-weight:700;color:#1A6B37}
+@media (max-width: 640px){
+  .bkcard3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bkcard3 .field:last-child{grid-column:1 / -1}
+  .bkcardbox{padding:12px}
+}
 </style>
 <style>[v-cloak]{display:none}</style>
 </head>
@@ -341,17 +356,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
             <div class="bk">
               <template v-if="v.bkHasKinds"><div class="bkrow"><span class="bklbl" id="bkkl">What do you need?</span><div class="bkkinds" role="radiogroup" aria-labelledby="bkkl"><template v-for="(bkk, idx_bkk) in v.bkKinds" :key="idx_bkk"><button type="button" :class="bkk.cls" role="radio" :aria-checked="bkk.on" @click="bkk.pick">{{ bkk.label }}</button></template></div></div></template>
               <p class="bkprice"><strong>Price:</strong> {{ v.bkPrice }}</p>
-              <div class="bkrow bkziprow"><label class="bklbl" for="bkzip">Your zip code</label><input id="bkzip" class="bkzip" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="60091" :value="v.bkZip" @input="v.bkSetZip"><span :class="v.bkZipCls" aria-live="polite">{{ v.bkZipMsg }}</span></div>
+              <template v-if="v.bkZipRow"><div class="bkrow bkziprow"><label class="bklbl" for="bkzip">Your zip code</label><input id="bkzip" class="bkzip" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="60091" :value="v.bkZip" @input="v.bkSetZip"><span :class="v.bkZipCls" aria-live="polite">{{ v.bkZipMsg }}</span></div></template>
               <template v-if="v.bkNoArea"><div class="bknote"><span>{{ v.bkNoAreaText }} Call <strong>847-922-3418</strong> or send us a request.</span><button type="button" class="cbtn req" @click="v.bkToRequest">Send a request</button></div></template>
               <template v-if="v.bkShowTimes">
                 <div class="bkrow"><span class="bklbl">Pick a day</span>
                   <div class="bkdays"><template v-for="(bd, idx_bd) in v.bkDays" :key="idx_bd"><button type="button" :class="bd.cls" :aria-pressed="bd.on" :aria-label="bd.aria" @click="bd.pick"><span class="bkdw">{{ bd.w }}</span><span class="bkdd">{{ bd.d }}</span></button></template></div>
                   <div class="bkpager"><span><template v-if="v.bkHasPrev"><button type="button" class="linkbtn" @click="v.bkPrev">← Earlier dates</button></template></span><template v-if="v.bkHasNext"><button type="button" class="linkbtn" @click="v.bkNext">Later dates →</button></template></div>
                 </div>
-                <div class="bkrow"><span class="bklbl">Pick a time on {{ v.bkDayLong }}</span>
+                <template v-if="v.bkHasDay"><div class="bkrow"><span class="bklbl">Pick a time on {{ v.bkDayLong }}</span>
                   <div class="bktimes"><template v-for="(bt, idx_bt) in v.bkTimes" :key="idx_bt"><button type="button" class="bktime" :aria-label="bt.aria" @click="bt.pick">{{ bt.label }}</button></template></div>
                   <p class="bkhint">Tap a time to book it. You won’t pay anything now.</p>
-                </div>
+                </div></template>
+                <template v-if="v.bkHasMsg"><p class="bkmsg" aria-live="polite">{{ v.bkMsg }}</p></template>
               </template>
             </div>
             </template>
@@ -666,7 +682,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
         <template v-if="v.bkFormStd">
           <h2>About the job</h2>
           <div class="field"><label for="bkd">What do you need done?</label><span class="opt">A few words is fine. For example: hang a TV and fix a sticking door.</span><textarea id="bkd" rows="3" :value="v.bk.desc" @input="v.bkOn.desc"></textarea></div>
-          <div class="field"><label for="bkph">Photos or plans <span class="opt">(optional)</span></label><input id="bkph" type="file" accept="image/*,.pdf" multiple></div>
           <div class="field"><label for="bkh">How did you hear about us?</label>
             <select id="bkh" :value="v.bk.heard" @change="v.bkOn.heard">
               <option value="">Choose one</option>
@@ -688,9 +703,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
           <div class="field"><label for="bkn">Anything we should know? <span class="opt">(optional)</span></label><textarea id="bkn" rows="2" :value="v.bk.notes" @input="v.bkOn.notes"></textarea></div>
         </template>
       </section>
+      <template v-if="v.bkNeedsCard">
+      <section class="card bkform" style="display: flex; flex-direction: column; gap: 16px" aria-labelledby="bkcardh">
+        <h2 id="bkcardh">Card on file</h2>
+        <p class="bkcardnote"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>We save your card and charge it only after the work is done. You won’t pay anything today.</span></p>
+        <template v-if="v.bkCardSaved"><p class="bkok">✓ Your card is saved. You don’t need to enter it again.</p></template>
+        <template v-if="v.bkCardLive"><div id="bkcard" class="bkcardbox"></div><template v-if="v.bkCardLoading"><p class="opt">Loading the secure card form…</p></template></template>
+        <template v-if="v.bkCardMock">
+          <div class="bkcardbox">
+            <p class="bkpreview">Preview only: no card is saved here. Try 4242 4242 4242 4242.</p>
+            <div class="field"><label for="bkcn">Card number</label><input id="bkcn" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" :value="v.bk.cn" @input="v.bkOn.cn"></div>
+            <div class="bkcard3"><div class="field"><label for="bkce">Expires</label><input id="bkce" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" :value="v.bk.ce" @input="v.bkOn.ce"></div><div class="field"><label for="bkcc">Security code</label><input id="bkcc" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="123" :value="v.bk.cc" @input="v.bkOn.cc"></div><div class="field"><label for="bkcz">Billing zip</label><input id="bkcz" type="text" inputmode="numeric" autocomplete="postal-code" :value="v.bk.cz" @input="v.bkOn.cz"></div></div>
+          </div>
+        </template>
+        <p class="bksecure"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Secured by Stripe. Get Dwell never sees your full card number.</span></p>
+      </section>
+      </template>
+      <template v-if="v.bkFreeVisit"><p class="bkfree">This visit is free. No card needed.</p></template>
       <template v-if="v.bkErr"><div class="err" role="alert">{{ v.bkErrText }}</div></template>
-      <button type="button" class="btn btn-sun" style="align-self: flex-start; font-size: 22px; min-height: 68px; padding: 18px 34px" @click="v.bkSubmit">Book my appointment</button>
-      <p style="margin: 0; font-size: 18px; color: #3D3B3F">You won’t pay anything now. We’ll email you a confirmation.</p>
+      <template v-if="v.bkFailShow"><div class="err" role="alert">{{ v.bkFailMsg }}</div></template>
+      <button type="button" class="btn btn-sun" style="align-self: flex-start; font-size: 22px; min-height: 68px; padding: 18px 34px" :aria-busy="v.bkBusyA" @click="v.bkSubmit">{{ v.bkBtn }}</button>
+      <p style="margin: 0; font-size: 18px; color: #3D3B3F">{{ v.bkPayLine }}</p>
     </main>
   </template>
 
@@ -704,6 +737,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
         <div class="sumline"><span>Service</span><span>{{ v.bkKindName }}</span></div>
         <div class="sumline"><span>When</span><span>{{ v.bkWhenLong }}</span></div>
         <div class="sumline"><span>Price</span><span>{{ v.bkSelPrice }}</span></div>
+        <template v-if="v.bkHasCard"><div class="sumline"><span>Card on file</span><span>{{ v.bkCardText }}</span></div></template>
         <div class="sumline" style="border-bottom: 0; padding-bottom: 0"><span>Address</span><span>{{ v.bk.street }}, {{ v.bk.city }} {{ v.bkSelZip }}</span></div>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
@@ -876,6 +910,44 @@ class Component extends DCLogic {
     var K2C = {}; Object.keys(BKC).forEach(function (c) { BKC[c].forEach(function (k) { K2C[k] = c; }); });
     var kPrice = function (k, zip) { var o = KIND[k], z = ZIPS[zip]; if (o.svc) { var v = find(o.svc); if (v && v[1] === 'hourly') return 'From $' + low(LV[v[2]]) + ' an hour'; if (v && v[1] === 'fixed') return v[6]; return 'Free estimate visit'; } return z && z[0] === 'B' && o.pB ? o.pB : o.p; };
     var SLOTS = { 60: ['8:00 am', '9:00 am', '10:00 am', '11:00 am', '1:00 pm', '2:00 pm', '3:00 pm'], 120: ['8:00 am', '10:00 am', '12:00 pm', '2:00 pm'], 180: ['8:00 am', '11:00 am', '1:00 pm'], 390: ['8:00 am'] };
+    var API = (typeof window !== 'undefined' && window.DWELL_API) || '';
+    var PK = (typeof window !== 'undefined' && window.DWELL_STRIPE_PK) || '';
+    var LIVE0 = function () { return { dates: {}, times: {}, busy: {}, sp: null, stripe: null, elements: null, si: null, ready: false, cardErr: '' }; };
+    var LIVE = typeof window !== 'undefined' ? (window.__dwellLive || (window.__dwellLive = LIVE0())) : LIVE0();
+    var lvTickDep = s.lvTick; // read so a finished request re-renders the page
+    var lvKick = function () { self.setState({ lvTick: (self.state.lvTick || 0) + 1 }); };
+    var lvGet = function (store, key, url) {
+      if (LIVE[store][key]) return LIVE[store][key];
+      if (LIVE.busy[store + key]) return null;
+      LIVE.busy[store + key] = 1;
+      setTimeout(function () {
+        fetch(API + url).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (x) { LIVE[store][key] = x.ok ? x.j : { error: x.j.message || 'error', code: x.j.code || 'error' }; })
+          .catch(function () { LIVE[store][key] = { error: 'network', code: 'network' }; })
+          .then(function () { delete LIVE.busy[store + key]; lvKick(); });
+      }, 0);
+      return null;
+    };
+    var ymd = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+    var timeLabel = function (iso) { try { return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' }).format(new Date(String(iso).replace(/([+-]\d{2})(\d{2})$/, '$1:$2'))).replace(/\s+/g, ' ').toLowerCase(); } catch (e) { return String(iso); } };
+    var mountCard = function () {
+      var el = document.getElementById('bkcard'); if (!el || el.getAttribute('data-on')) return;
+      el.setAttribute('data-on', '1'); LIVE.ready = false; LIVE.cardErr = '';
+      if (!LIVE.sp) LIVE.sp = new Promise(function (ok) {
+        if (window.Stripe) return ok(PK ? window.Stripe(PK) : null);
+        var sc = document.createElement('script'); sc.src = 'https://js.stripe.com/v3/';
+        sc.onload = function () { ok(window.Stripe && PK ? window.Stripe(PK) : null); }; sc.onerror = function () { ok(null); };
+        document.head.appendChild(sc);
+      });
+      LIVE.sp.then(function (S) {
+        if (!S) { LIVE.cardErr = 'The card form didn’t load. Please refresh the page, or call us at 847-922-3418.'; lvKick(); return; }
+        LIVE.stripe = S;
+        LIVE.elements = S.elements({ mode: 'setup', currency: 'usd', appearance: { theme: 'stripe', variables: { colorPrimary: '#004EC2', colorText: '#1F2430', colorDanger: '#B3261E', fontFamily: '"Open Sans", system-ui, sans-serif', fontSizeBase: '18px', borderRadius: '12px', spacingUnit: '5px' } }, fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap' }] });
+        var pe = LIVE.elements.create('payment', { layout: 'tabs', fields: { billingDetails: { name: 'never', email: 'never', phone: 'never' } } });
+        pe.on('ready', function () { LIVE.ready = true; lvKick(); });
+        pe.mount(el);
+      });
+    };
     var openList = days.filter(function (x) { return mult(x) !== null; });
     var timesFor = function (k, x, di) {
       var all = SLOTS[KIND[k].mins] || SLOTS[120];
@@ -887,17 +959,40 @@ class Component extends DCLogic {
     var bkK = bkCat ? (BKC[bkCat].indexOf(s.bkind) >= 0 ? s.bkind : BKC[bkCat][0]) : null;
     var bz = s.bz || '', bzOk = /^\d{5}$/.test(bz), bzRec = bzOk ? ZIPS[bz] : null;
     var bkOut = bzOk && !bzRec, bkNot = !!(bzRec && bkK && bzRec.indexOf(KIND[bkK].w, 1) > 0);
+    var lvErr = null, lvLoadingDays = false, lvLoadingTimes = false, lvTimes = null, ntK = !!(bkK && KIND[bkK].svc);
+    if (API && bkK && ntK) lvErr = { code: 'not_online' };
+    else if (API && bkK && bzRec && !bkNot) {
+      {
+        var lvAll = [];
+        for (var mi = 0; mi < 3; mi++) {
+          var md = new Date(today0.getFullYear(), today0.getMonth() + mi, 1), mo = md.getFullYear() + '-' + ('0' + (md.getMonth() + 1)).slice(-2);
+          var dr = lvGet('dates', bkK + '|' + bz + '|' + mo, '/dates?kind=' + bkK + '&zip=' + bz + '&month=' + mo);
+          if (!dr) lvLoadingDays = true; else if (dr.error) lvErr = dr; else lvAll = lvAll.concat(dr.dates || []);
+        }
+        var todayKey = ymd(today0);
+        openList = lvAll.filter(function (v, i, a) { return a.indexOf(v) === i && v >= todayKey; }).sort().map(function (v) { var p = v.split('-'), dt = new Date(+p[0], +p[1] - 1, +p[2]); return { key: v, y: dt.getFullYear(), m: dt.getMonth(), d: dt.getDate(), w: dt.getDay() }; });
+      }
+    }
     var bpg = Math.max(0, Math.min(s.bpg || 0, Math.ceil(openList.length / 7) - 1));
     var bkPageDays = openList.slice(bpg * 7, bpg * 7 + 7);
     var bday = bkPageDays.filter(function (x) { return x.key === s.bday; })[0] || bkPageDays[0];
     var bdi = openList.indexOf(bday);
-    var bsel = s.bsel || null, bselDay = bsel ? openList.filter(function (x) { return x.key === bsel.day; })[0] : null;
+    var bsel = s.bsel || null, bselDay = bsel ? (bsel.dayObj || openList.filter(function (x) { return x.key === bsel.day; })[0]) : null;
     var bkv = s.bk || {};
     var bkReq = function () {
       var miss = ['first', 'last', 'phone', 'email', 'street', 'city'].filter(function (f) { return !(bkv[f] || '').trim(); });
       if (bsel && KIND[bsel.k].form === 'std') ['desc', 'heard'].forEach(function (f) { if (!(bkv[f] || '').trim()) miss.push(f); });
+      if (!API && bsel && !/^Free/.test(kPrice(bsel.k, bsel.zip))) { var cd = String(bkv.cn || '').replace(/\D/g, ''); if (cd.length < 13 || cd.length > 19) miss.push('cn'); if (!/^\s*(0[1-9]|1[0-2])\s*\/?\s*\d{2}\s*$/.test(bkv.ce || '')) miss.push('ce'); if (!/^\d{3,4}$/.test(String(bkv.cc || '').trim())) miss.push('cc'); }
       return miss;
     };
+    if (API && bkK && bday && !lvErr && bzRec && !bkNot) {
+      var tr = lvGet('times', bkK + '|' + bz + '|' + bday.key, '/times?kind=' + bkK + '&zip=' + bz + '&date=' + bday.key);
+      if (!tr) lvLoadingTimes = true; else if (tr.error) lvErr = tr; else lvTimes = tr.times || [];
+    }
+    var cardNeeded = function (b) { return !!b && !/^Free/.test(kPrice(b.k, b.zip)); };
+    var needCardNow = cardNeeded(bsel);
+    if (API && s.screen === 'confirm' && needCardNow && !LIVE.si) setTimeout(mountCard, 30);
+    var lvNoteText = !lvErr ? '' : (lvErr.code === 'out_of_area' ? 'We’re not in your area yet.' : (lvErr.code === 'not_offered' ? (bkK ? KIND[bkK].t + ' can’t be booked online in your area yet.' : '') : (lvErr.code === 'not_online' ? (bkK ? KIND[bkK].t + ' is booked by request for now.' : '') : 'We couldn’t load open times right now.')));
     var catPill = function (p) { return { label: p[0], pick: function () { pickSvc(p[1], p[0], 'start'); } }; };
     var catTabs = CATORDER.map(function (k) { return { label: CATS[k].t, icon: CATS[k].ic, on: k === curCat, cls: 'trtab ' + CATS[k].a + (k === curCat ? ' on' : ''), show: function () { self.setState({ cat: k }); } }; });
     var row = function (v, idx) {
@@ -1040,28 +1135,57 @@ class Component extends DCLogic {
       bkSetZip: function (e) { var v = (e.target.value || '').replace(/\D/g, '').slice(0, 5), t = e.target; self.setState({ bz: v }); if (v.length === 5 && ZIPS[v]) setTimeout(function () { try { t.blur(); var el = document.querySelector('.bktimes'); if (!el) return; var r = el.getBoundingClientRect(); if (r.bottom > window.innerHeight - 8) window.scrollBy({ top: Math.min(r.bottom - window.innerHeight + 60, document.querySelector('.bkdays').getBoundingClientRect().top - 110), behavior: 'smooth' }); } catch (e2) {} }, 80); },
       bkZipCls: 'bkzmsg ' + (bzRec && !bkNot ? 'ok' : 'bad'),
       bkZipMsg: !bzOk ? '' : (bkOut ? 'Sorry, we don’t serve ' + bz + ' yet.' : (bkNot ? 'Not bookable online in ' + bz + ' yet.' : '✓ We serve ' + bz)),
-      bkNoArea: bkOut || bkNot,
-      bkNoAreaText: bkOut ? 'We’re not in your area yet.' : (bkK ? KIND[bkK].t + ' can’t be booked online in your area yet.' : ''),
+      bkNoArea: bkOut || bkNot || !!(API && lvErr),
+      bkNoAreaText: bkOut ? 'We’re not in your area yet.' : (bkNot ? (bkK ? KIND[bkK].t + ' can’t be booked online in your area yet.' : '') : lvNoteText),
       bkToRequest: function () { set({ screen: 'request', rq: Object.assign({}, s.rq || {}, { service: bkK ? KIND[bkK].t : '', zip: bz }), rqSent: false, rqErr: false, cameFrom: 'start' }); toTop(); },
-      bkShowTimes: !!bkK && !!bzRec && !bkNot,
+      bkShowTimes: !!bkK && !!bzRec && !bkNot && !(API && lvErr),
+      bkHasDay: !!bday, bkZipRow: !(API && ntK),
+      bkMsg: lvLoadingDays ? 'Finding open days…' : (API && !openList.length ? 'No open days in the next few weeks. Please call 847-922-3418 or send us a request.' : (lvLoadingTimes ? 'Finding open times…' : (API && lvTimes && !lvTimes.length ? 'No open times on this day. Please pick another day.' : ''))),
+      bkHasMsg: !!(lvLoadingDays || lvLoadingTimes || (API && !openList.length) || (API && lvTimes && !lvTimes.length)),
       bkDays: bkPageDays.map(function (x) { var on = x === bday; return { w: DN[x.w], d: MN[x.m] + ' ' + x.d, on: on ? 'true' : 'false', aria: lg(x), cls: 'bkday' + (on ? ' on' : ''), pick: function () { self.setState({ bday: x.key }); setTimeout(function () { try { var el = document.querySelector('.bktimes'); if (!el) return; var r = el.getBoundingClientRect(); if (r.bottom > window.innerHeight - 8) window.scrollBy({ top: r.bottom - window.innerHeight + 60, behavior: 'smooth' }); } catch (e) {} }, 60); } }; }),
       bkHasPrev: bpg > 0, bkHasNext: (bpg + 1) * 7 < openList.length,
       bkPrev: function () { self.setState({ bpg: bpg - 1, bday: null }); },
       bkNext: function () { self.setState({ bpg: bpg + 1, bday: null }); },
       bkDayLong: bday ? lg(bday) : '',
-      bkTimes: bkK && bday ? timesFor(bkK, bday, bdi).map(function (t) { return { label: t, aria: 'Book ' + KIND[bkK].t + ' on ' + lg(bday) + ' at ' + t, pick: function () { set({ screen: 'confirm', bsel: { k: bkK, cat: bkCat, zip: bz, day: bday.key, time: t }, bkErr: false }); toTop(); } }; }) : [],
+      bkTimes: !bkK || !bday ? [] : (API ? (lvTimes || []).map(function (iso) { return { iso: iso, t: timeLabel(iso) }; }) : timesFor(bkK, bday, bdi).map(function (t) { return { iso: '', t: t }; })).map(function (o) { return { label: o.t, aria: 'Book ' + KIND[bkK].t + ' on ' + lg(bday) + ' at ' + o.t, pick: function () { set({ screen: 'confirm', bsel: { k: bkK, cat: bkCat, zip: bz, day: bday.key, dayObj: bday, time: o.t, iso: o.iso }, bkErr: false, bkFail: '' }); toTop(); } }; }),
       isConfirm: s.screen === 'confirm' && !!bsel, isBooked: s.screen === 'booked' && !!bsel,
-      bk: Object.assign({ first: '', last: '', phone: '', email: '', street: '', city: '', desc: '', heard: '', age: '', years: '', goals: '', extra: '', notes: '' }, bkv),
-      bkOn: ['first', 'last', 'phone', 'email', 'street', 'city', 'desc', 'heard', 'age', 'years', 'goals', 'extra', 'notes'].reduce(function (o, f) { o[f] = function (e) { var r = Object.assign({}, s.bk || {}); r[f] = e.target.value; self.setState({ bk: r, bkErr: false }); }; return o; }, {}),
+      bk: Object.assign({ first: '', last: '', phone: '', email: '', street: '', city: '', desc: '', heard: '', age: '', years: '', goals: '', extra: '', notes: '', cn: '', ce: '', cc: '', cz: bsel ? bsel.zip : '' }, bkv),
+      bkOn: ['first', 'last', 'phone', 'email', 'street', 'city', 'desc', 'heard', 'age', 'years', 'goals', 'extra', 'notes', 'cn', 'ce', 'cc', 'cz'].reduce(function (o, f) { o[f] = function (e) { var r = Object.assign({}, s.bk || {}); r[f] = e.target.value; self.setState({ bk: r, bkErr: false, bkFail: '' }); }; return o; }, {}),
       bkWhenLong: bsel && bselDay ? lg(bselDay) + ' at ' + bsel.time : '',
       bkKindName: bsel ? KIND[bsel.k].t : '', bkDur: bsel ? KIND[bsel.k].dur : '',
       bkSelPrice: bsel ? kPrice(bsel.k, bsel.zip) : '', bkSelZip: bsel ? bsel.zip : '',
       bkFormStd: !!bsel && KIND[bsel.k].form === 'std', bkFormWha: !!bsel && KIND[bsel.k].form === 'wha', bkFormNone: !!bsel && KIND[bsel.k].form === 'none',
       bkErr: !!s.bkErr,
-      bkErrText: 'Please fill in ' + (function (m) { var L = { first: 'your first name', last: 'your last name', phone: 'a phone number', email: 'an email', street: 'the street address', city: 'the city', desc: 'what you need done', heard: 'how you heard about us' }; var a = m.map(function (f) { return L[f]; }); return a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : (a[0] || ''); })(bkReq()) + '.',
+      bkFailShow: !s.bkErr && (!!s.bkFail || !!(needCardNow && API && LIVE.cardErr)),
+      bkFailMsg: s.bkFail || (needCardNow && API && LIVE.cardErr) || '',
+      bkNeedsCard: needCardNow, bkFreeVisit: !!bsel && !needCardNow,
+      bkCardLive: needCardNow && !!API && !LIVE.si, bkCardSaved: needCardNow && !!API && !!LIVE.si, bkCardMock: needCardNow && !API,
+      bkCardLoading: needCardNow && !!API && !LIVE.si && !LIVE.ready && !LIVE.cardErr,
+      bkBtn: s.bkBusy ? 'Booking your appointment…' : 'Book my appointment', bkBusyA: s.bkBusy ? 'true' : 'false',
+      bkPayLine: needCardNow ? 'Your card is charged only after the work is done. We’ll email you a confirmation.' : 'You won’t pay anything now. We’ll email you a confirmation.',
+      bkHasCard: !!s.bkCard, bkCardText: s.bkCard ? ((s.bkCard.brand || 'Card').replace(/^./, function (c) { return c.toUpperCase(); }) + (s.bkCard.last4 ? ' ending ' + s.bkCard.last4 : '') + ', charged after the work is done') : '',
+      bkErrText: 'Please fill in ' + (function (m) { var L = { first: 'your first name', last: 'your last name', phone: 'a phone number', email: 'an email', street: 'the street address', city: 'the city', desc: 'what you need done', heard: 'how you heard about us', cn: 'your card number', ce: 'the card’s expiration date (MM / YY)', cc: 'the card’s security code' }; var a = m.map(function (f) { return L[f]; }); return a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : (a[0] || ''); })(bkReq()) + '.',
       bkBack: function () { set({ screen: 'start', ocat: bsel ? bsel.cat : null, bkind: bsel ? bsel.k : null }); setTimeout(function () { try { var el = document.getElementById('cpanel'); if (el) el.scrollIntoView({ block: 'start' }); } catch (e) {} }, 60); },
-      bkSubmit: function () { if (bkReq().length) { self.setState({ bkErr: true }); return; } set({ screen: 'booked' }); toTop(); },
-      bkRestart: function () { self.setState(Object.assign({}, INIT, { ocat: null, bsel: null, bk: {}, bkErr: false, bday: null, bpg: 0 })); toTop(); },
+      bkSubmit: function () {
+        if (s.bkBusy) return;
+        if (bkReq().length) { self.setState({ bkErr: true, bkFail: '' }); return; }
+        var v = bkv, needCard = cardNeeded(bsel);
+        if (!API) { set({ screen: 'booked', bkCard: needCard ? { brand: 'card', last4: String(v.cn || '').replace(/\D/g, '').slice(-4) } : null }); toTop(); return; }
+        var who = { firstName: String(v.first || '').trim(), lastName: String(v.last || '').trim(), email: String(v.email || '').trim(), phone: String(v.phone || '').trim() };
+        var post = function (p, o) { return fetch(API + p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw Object.assign(new Error(j.message || 'Something went wrong. Please call us at 847-922-3418.'), { code: j.code }); return j; }); }); };
+        self.setState({ bkBusy: true, bkErr: false, bkFail: '' });
+        var step = Promise.resolve(LIVE.si);
+        if (needCard && !LIVE.si) {
+          if (!LIVE.stripe || !LIVE.elements) { self.setState({ bkBusy: false, bkFail: LIVE.cardErr || 'The card form is still loading. Please try again in a moment.' }); return; }
+          step = LIVE.elements.submit().then(function (r) { if (r && r.error) throw new Error(r.error.message); return post('/card-setup', Object.assign({ kind: bsel.k, zip: bsel.zip }, who)); })
+            .then(function (cs) { return LIVE.stripe.confirmSetup({ elements: LIVE.elements, clientSecret: cs.clientSecret, redirect: 'if_required', confirmParams: { return_url: window.location.href, payment_method_data: { billing_details: { name: who.firstName + ' ' + who.lastName, email: who.email, phone: who.phone } } } }); })
+            .then(function (r) { if (r.error) throw new Error(r.error.message); LIVE.si = r.setupIntent.id; return LIVE.si; });
+        }
+        step.then(function (si) { return post('/book', Object.assign({ kind: bsel.k, zip: bsel.zip, datetime: bsel.iso, street: v.street, city: v.city, setupIntentId: si || undefined, answers: { desc: v.desc, heard: v.heard, age: v.age, years: v.years, goals: v.goals, extra: v.extra, notes: v.notes } }, who)); })
+          .then(function (res) { LIVE.si = null; LIVE.times = {}; self.setState({ screen: 'booked', bkBusy: false, bkCard: res.card || null }); toTop(); })
+          .catch(function (e) { if (e.code === 'card_used' || e.code === 'card_mismatch') LIVE.si = null; if (e.code === 'time_taken') LIVE.times = {}; self.setState({ bkBusy: false, bkFail: e.code === 'time_taken' ? 'Sorry, that time was just taken. Tap “Change the time” to pick another.' + (LIVE.si ? ' Your card is saved, so you won’t need to enter it again.' : '') : e.message }); });
+      },
+      bkRestart: function () { LIVE.si = null; self.setState(Object.assign({}, INIT, { ocat: null, bsel: null, bk: {}, bkErr: false, bkFail: '', bkCard: null, bday: null, bpg: 0 })); toTop(); },
       cpCls: oc ? 'cpanel ' + oc.a + ' p6-' + CGO(openI, 6) + ' p4-' + CGO(openI, 4) + ' p2-' + CGO(openI, 2) : 'cpanel shut',
       cpTitle: oc ? oc.t : '', cpMode: oc ? (oc.m === 'req' ? 'Free estimate' : 'Book online') : '',
       cpNote: oc ? (oc.m === 'req' ? 'Choose a service and send a short request. A Project Manager will call you back.' : 'Pick a day and a time, then add your details. That’s it.') : '',

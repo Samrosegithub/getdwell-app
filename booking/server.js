@@ -1,6 +1,7 @@
 // Get Dwell booking server
 // Serves the booking page, reads open times from Acuity, books the Acuity
 // appointment and opens a matching request in Jobber.
+// Also serves the marketplace page at /marketplace with its Book online API (marketplace.js).
 // No npm packages needed: Node 18 or newer.
 
 import http from 'node:http';
@@ -8,6 +9,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { readFile, writeFile, appendFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { createMarketplace } from './marketplace.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const env = process.env;
@@ -258,6 +260,7 @@ function validateBooking(raw) {
 // ---------------------------------------------------------------- routes
 
 const pendingStates = new Map();
+const handleMarketplace = createMarketplace({ HERE, env, acuity, json, send, readBody, clean, tooMany, log, businessTz: CFG.businessTz });
 
 async function handle(req, res) {
   const url = new URL(req.url, 'http://local');
@@ -270,6 +273,7 @@ async function handle(req, res) {
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   }
   if (req.method === 'OPTIONS') return send(res, 204, '');
+  if (await handleMarketplace(req, res, url)) return;
 
   if (req.method === 'GET' && (p === '/' || p === '/book' || p === '/index.html')) {
     const html = await readFile(path.join(HERE, 'public', 'index.html'));
@@ -418,6 +422,6 @@ const server = http.createServer((req, res) => {
 });
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  server.listen(CFG.port, () => log(`Booking server on port ${CFG.port}. Acuity ${ACUITY_ON ? 'on' : 'off (sample times)'}, Jobber app ${JOBBER_APP ? 'set' : 'not set'}.`));
+  server.listen(CFG.port, () => log(`Booking server on port ${CFG.port}. Acuity ${ACUITY_ON ? 'on' : 'off (sample times)'}, Jobber app ${JOBBER_APP ? 'set' : 'not set'}, marketplace at /marketplace.`));
 }
 export { server };

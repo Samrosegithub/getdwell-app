@@ -8,9 +8,12 @@ A Calendly-style booking page for Get Dwell homeowners:
 
 ```
 booking/
-  public/index.html   the page (works on its own in preview mode with sample times)
+  public/index.html   the consultation page (works on its own in preview mode with sample times)
   server.js           the server: Acuity times and booking, Jobber request, Jobber sign-in
+  marketplace.js      marketplace Book online: right Acuity type per service and zip, Stripe card on file
+  config/getdwell-acuity.json  service areas, zip codes, Acuity types and form fields
   test/run-tests.mjs  automatic checks against stand-in Acuity and Jobber servers
+  test/marketplace-tests.mjs  marketplace checks against stand-in Acuity and Stripe servers
   .env.example        every setting the server reads
 ```
 
@@ -41,8 +44,8 @@ No npm packages are needed. It runs on Node 18 or newer.
 ### 3. Run it on Render (or any Node host)
 - Create a **New → Web Service** from `Samrosegithub/getdwell-app`.
   - **Branch:** `marketplace-mvp`
-  - **Root directory:** `booking`
-  - **Start command:** `node server.js`
+  - **Root directory:** leave it empty, so the marketplace page in `public/marketplace-mvp` is available too
+  - **Start command:** `node booking/server.js`
 - Add the settings from `.env.example` on the **Environment** tab.
 - Add a small **persistent disk** mounted at `/var/data` and set `DATA_DIR=/var/data`. The Jobber sign-in renews every hour and must survive restarts.
 
@@ -60,6 +63,42 @@ Point the **Schedule a consultation** button at `https://YOUR-BOOKING-ADDRESS/`,
 ```
 
 You can pre-fill the kind of work with a link like `https://YOUR-BOOKING-ADDRESS/?service=Plumbing%20Repair`.
+
+## Marketplace: Book online
+
+The same server also runs the marketplace at `https://YOUR-BOOKING-ADDRESS/marketplace/`.
+
+**What the customer does:** pick a service, enter a zip code, tap a day and a time, fill in one short form, add a card, and the visit is booked.
+
+**What happens behind the scenes**
+1. **Picking the right appointment type.** Each service uses the Acuity appointment type that getdwell.com uses for that zip code. Handyman, Carpenter and Chore Tasker have one type per service area. The table is in `config/getdwell-acuity.json`, which was read from the website's scheduler and Acuity's public scheduling pages.
+2. **Saving the card.** Stripe's secure card box shows on the page. Stripe saves the card to a Stripe customer through a SetupIntent. **Nothing is charged.** The card number never reaches this server.
+3. **Booking in Acuity.** The appointment is booked as a normal client booking, not in admin mode and without turning emails off. So Acuity:
+   - checks the time is still open
+   - assigns a staff calendar the way it does for website bookings
+   - sends the customer's confirmation
+   - sends your **staff notifications**
+   - syncs to every **connected calendar**, both your team's and the company's
+
+   The answers go into the appointment type's own intake form. The address, project description and "how did you hear" fill the Standard Form, and Whole Home Assessment uses its own questions.
+4. **Staff notes.** A note is added to the appointment, visible to staff only. It says where the card is ("Card on file in Stripe: Visa ending 4242 (customer cus_…). Charge it after the work is done.") and includes the address and any customer note.
+5. **Linking Stripe back to Acuity.** The Stripe customer gets the card as its default, the address, and the Acuity appointment number. Each saved card can book only one appointment.
+
+**Charging after the job:** in Stripe, open the customer (search by email) and create a payment or invoice. The saved card is the default. Acuity will show the appointment as unpaid, because Acuity's API can't record a payment taken in Stripe.
+
+**Services with no Acuity appointment type yet** (pressure washing, window washing, doors & windows, plumbing, air ducts, fences, roof drone video, attic assessment) show "booked by request for now" with a button to the request form. The same happens for zips whose website link points to a deleted Acuity type (Handyman and Carpentry in the northwest suburbs, Chore Tasker in the Northbrook / Deerfield area). Once you add or fix the types in Acuity, add them with `ACUITY_KIND_TYPES`.
+
+**Settings it needs:** `ACUITY_USER_ID`, `ACUITY_API_KEY`, `STRIPE_SECRET_KEY` and `STRIPE_PUBLISHABLE_KEY`. Without the Stripe keys, paid services ask customers to call instead of failing.
+
+**Before going live**
+- In Acuity, open **Notifications** and check that each team member's calendar has their email or phone under **Calendar notifications**. Then turn on **Booking updates**.
+- Check that each team member's Google or Outlook calendar is connected in Acuity (**Sync with other calendars**).
+- Make one real booking on a test service and check that:
+  - the confirmation reaches the customer
+  - the team member gets the notification
+  - the event shows on their calendar and the company calendar
+  - the staff note is on the appointment
+  - the card shows under the Stripe customer
 
 ## Preview mode
 If the page can't reach the server, for example when opened straight from GitHub, it shows sample times and a "Preview mode" note, and nothing is booked or sent. If the server runs without Acuity settings, the page still shows sample times, but bookings create Jobber requests. That way you can test Jobber first.
