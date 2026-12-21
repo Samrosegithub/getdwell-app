@@ -215,6 +215,49 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .p6-11{order:11}.p6-23{order:23}.p6-35{order:35}.p6-43{order:43}
 @media (max-width: 1100px){.p4-7{order:7}.p4-15{order:15}.p4-23{order:23}.p4-31{order:31}.p4-39{order:39}.p4-43{order:43}}
 @media (max-width: 640px){.p2-3{order:3}.p2-7{order:7}.p2-11{order:11}.p2-15{order:15}.p2-19{order:19}.p2-23{order:23}.p2-27{order:27}.p2-31{order:31}.p2-35{order:35}.p2-39{order:39}.p2-43{order:43}}
+.bk{display:flex;flex-direction:column;gap:16px;background:#fff;border-radius:12px;padding:16px 18px 18px}
+.bkrow{display:flex;flex-direction:column;gap:8px}
+.bklbl{font:800 18px/1.3 'Nunito Sans',sans-serif;color:#1F2430}
+.bkkinds{display:flex;flex-wrap:wrap;gap:8px}
+.bkk{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #8E96A4;background:#fff;font:700 16px 'Open Sans',sans-serif;color:#1F2430;cursor:pointer}
+.bkk:hover{background:#F4F6FA}
+.bkk.on{background:#1A6B37;border-color:#1A6B37;color:#fff}
+.bkprice{margin:0;font-size:17px;color:#1F2430}
+.bkziprow{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.bkzip{width:132px;font:700 20px 'Open Sans',sans-serif;color:#1F2430;border:2px solid #A9B0BC;border-radius:10px;padding:8px 12px;min-height:50px;box-sizing:border-box;letter-spacing:.08em;background:#fff}
+.bkzip:focus{outline:3px solid #F9A429;outline-offset:1px}
+.bkzmsg{font-size:16px;font-weight:700}
+.bkzmsg.ok{color:#1A6B37}
+.bkzmsg.bad{color:#9A2A1F}
+.bknote{background:#FFF3E2;border-radius:10px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:16px;color:#3D3B3F}
+.bkdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.bkday{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:6px 2px;border:1.5px solid #C9CED6;border-radius:12px;background:#fff;cursor:pointer;font-family:'Open Sans',sans-serif;color:#1F2430}
+.bkday:hover{border-color:#004EC2}
+.bkdw{font-size:14px;font-weight:700;color:#4A4A4F}
+.bkdd{font-size:17px;font-weight:800}
+.bkday.on{background:#004EC2;border-color:#004EC2;color:#fff}
+.bkday.on .bkdw{color:#DCE7FB}
+.bkpager{display:flex;justify-content:space-between;gap:10px}
+.bkpager .linkbtn{font-size:16px}
+.bktimes{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:8px}
+.bktime{min-height:52px;border:2px solid #004EC2;border-radius:10px;background:#fff;color:#004EC2;font:800 18px 'Nunito Sans',sans-serif;cursor:pointer}
+.bktime:hover{background:#004EC2;color:#fff}
+.bkhint{margin:0;font-size:15px;color:#4A4A4F}
+.bkk:focus-visible,.bkday:focus-visible,.bktime:focus-visible{outline:3px solid #F9A429;outline-offset:2px}
+.bkwhen{font:900 26px/1.2 'Nunito Sans',sans-serif;color:#1F2430}
+.bkmeta{display:flex;flex-direction:column;gap:4px;font-size:18px;color:#3D3B3F}
+.bkform h2{margin:0;font:900 22px 'Nunito Sans',sans-serif;color:#1F2430}
+.bkform select{font:500 19px 'Open Sans',sans-serif;color:#1F2430;border:2px solid #A9B0BC;border-radius:12px;padding:14px 16px;background:#fff;min-height:56px;width:100%;box-sizing:border-box}
+.bkform input[type=file]{border-style:dashed;font-size:16px}
+.opt{font:500 17px 'Open Sans',sans-serif;color:#5E5D60}
+@media (max-width: 640px){
+  .bk{padding:12px 10px 14px;gap:14px}
+  .bkdays{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .bkk{font-size:15px;padding:6px 12px;min-height:40px}
+  .bkday{min-height:56px}
+  .bktimes{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}
+  .bkwhen{font-size:22px}
+}
 </style>
 <style>[v-cloak]{display:none}</style>
 </head>
@@ -289,9 +332,29 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
               <button type="button" class="cpx" @click="v.cpClose">Close</button>
               <p class="cpnote">{{ v.cpNote }}</p>
             </div>
+            <template v-if="v.cpIsReq">
             <div class="clist">
               <template v-for="(cr, idx_cr) in v.cpRows" :key="idx_cr"><div class="crow"><span class="crow-t"><span class="crow-n">{{ cr.label }}</span><span class="crow-p">{{ cr.price }}</span></span><button type="button" :class="cr.cls" :aria-label="cr.aria" @click="cr.pick">{{ cr.btn }}</button></div></template>
             </div>
+            </template>
+            <template v-if="v.cpIsBook">
+            <div class="bk">
+              <template v-if="v.bkHasKinds"><div class="bkrow"><span class="bklbl" id="bkkl">What do you need?</span><div class="bkkinds" role="radiogroup" aria-labelledby="bkkl"><template v-for="(bkk, idx_bkk) in v.bkKinds" :key="idx_bkk"><button type="button" :class="bkk.cls" role="radio" :aria-checked="bkk.on" @click="bkk.pick">{{ bkk.label }}</button></template></div></div></template>
+              <p class="bkprice"><strong>Price:</strong> {{ v.bkPrice }}</p>
+              <div class="bkrow bkziprow"><label class="bklbl" for="bkzip">Your zip code</label><input id="bkzip" class="bkzip" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="60091" :value="v.bkZip" @input="v.bkSetZip"><span :class="v.bkZipCls" aria-live="polite">{{ v.bkZipMsg }}</span></div>
+              <template v-if="v.bkNoArea"><div class="bknote"><span>{{ v.bkNoAreaText }} Call <strong>847-922-3418</strong> or send us a request.</span><button type="button" class="cbtn req" @click="v.bkToRequest">Send a request</button></div></template>
+              <template v-if="v.bkShowTimes">
+                <div class="bkrow"><span class="bklbl">Pick a day</span>
+                  <div class="bkdays"><template v-for="(bd, idx_bd) in v.bkDays" :key="idx_bd"><button type="button" :class="bd.cls" :aria-pressed="bd.on" :aria-label="bd.aria" @click="bd.pick"><span class="bkdw">{{ bd.w }}</span><span class="bkdd">{{ bd.d }}</span></button></template></div>
+                  <div class="bkpager"><span><template v-if="v.bkHasPrev"><button type="button" class="linkbtn" @click="v.bkPrev">← Earlier dates</button></template></span><template v-if="v.bkHasNext"><button type="button" class="linkbtn" @click="v.bkNext">Later dates →</button></template></div>
+                </div>
+                <div class="bkrow"><span class="bklbl">Pick a time on {{ v.bkDayLong }}</span>
+                  <div class="bktimes"><template v-for="(bt, idx_bt) in v.bkTimes" :key="idx_bt"><button type="button" class="bktime" :aria-label="bt.aria" @click="bt.pick">{{ bt.label }}</button></template></div>
+                  <p class="bkhint">Tap a time to book it. You won’t pay anything now.</p>
+                </div>
+              </template>
+            </div>
+            </template>
           </div>
         </div>
       </div>
@@ -585,6 +648,72 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     </main>
   </template>
 
+  <!-- ===== BOOK ONLINE: CONFIRM ===== -->
+  <template v-if="v.isConfirm">
+    <main class="pmain" style="max-width: 820px; margin: 0 auto; padding: 32px 24px 72px; display: flex; flex-direction: column; gap: 22px">
+      <button type="button" class="btn-out" style="align-self: flex-start" @click="v.bkBack">← Change the time</button>
+      <h1 style="margin: 0; font-size: 38px; line-height: 1.15; font-weight: 900">Book your appointment</h1>
+      <div class="sumcard">
+        <span class="bkwhen">{{ v.bkWhenLong }}</span>
+        <div class="bkmeta"><span><strong>{{ v.bkKindName }}</strong> · {{ v.bkDur }}</span><span>{{ v.bkSelPrice }}</span><span>Zip code {{ v.bkSelZip }}</span></div>
+      </div>
+      <section class="card bkform" style="display: flex; flex-direction: column; gap: 18px">
+        <h2>Your contact details</h2>
+        <div class="rqgrid"><div class="field"><label for="bkf">First name</label><input id="bkf" type="text" autocomplete="given-name" :value="v.bk.first" @input="v.bkOn.first"></div><div class="field"><label for="bkl">Last name</label><input id="bkl" type="text" autocomplete="family-name" :value="v.bk.last" @input="v.bkOn.last"></div></div>
+        <div class="rqgrid"><div class="field"><label for="bkp">Phone</label><input id="bkp" type="tel" autocomplete="tel" :value="v.bk.phone" @input="v.bkOn.phone"></div><div class="field"><label for="bke">Email</label><input id="bke" type="email" autocomplete="email" :value="v.bk.email" @input="v.bkOn.email"></div></div>
+        <div class="field"><label for="bks">Street address where the work is</label><input id="bks" type="text" autocomplete="address-line1" :value="v.bk.street" @input="v.bkOn.street"></div>
+        <div class="field"><label for="bkc">City</label><input id="bkc" type="text" autocomplete="address-level2" :value="v.bk.city" @input="v.bkOn.city"></div>
+        <template v-if="v.bkFormStd">
+          <h2>About the job</h2>
+          <div class="field"><label for="bkd">What do you need done?</label><span class="opt">A few words is fine. For example: hang a TV and fix a sticking door.</span><textarea id="bkd" rows="3" :value="v.bk.desc" @input="v.bkOn.desc"></textarea></div>
+          <div class="field"><label for="bkph">Photos or plans <span class="opt">(optional)</span></label><input id="bkph" type="file" accept="image/*,.pdf" multiple></div>
+          <div class="field"><label for="bkh">How did you hear about us?</label>
+            <select id="bkh" :value="v.bk.heard" @change="v.bkOn.heard">
+              <option value="">Choose one</option>
+              <option value="My hardware store">My hardware store</option>
+              <option value="Google">Google</option>
+              <option value="A friend or neighbor">A friend or neighbor</option>
+              <option value="I’ve used Get Dwell before">I’ve used Get Dwell before</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </template>
+        <template v-if="v.bkFormWha">
+          <h2>About your home <span class="opt">(all optional)</span></h2>
+          <div class="rqgrid"><div class="field"><label for="bka">About how old is your home?</label><input id="bka" type="text" :value="v.bk.age" @input="v.bkOn.age"></div><div class="field"><label for="bky">How long have you lived there?</label><input id="bky" type="text" :value="v.bk.years" @input="v.bkOn.years"></div></div>
+          <div class="field"><label for="bkg">What would you like the assessment to help with?</label><textarea id="bkg" rows="3" :value="v.bk.goals" @input="v.bkOn.goals"></textarea></div>
+          <div class="field"><label for="bkx">Anything else that would help us prepare?</label><textarea id="bkx" rows="2" :value="v.bk.extra" @input="v.bkOn.extra"></textarea></div>
+        </template>
+        <template v-if="v.bkFormNone">
+          <div class="field"><label for="bkn">Anything we should know? <span class="opt">(optional)</span></label><textarea id="bkn" rows="2" :value="v.bk.notes" @input="v.bkOn.notes"></textarea></div>
+        </template>
+      </section>
+      <template v-if="v.bkErr"><div class="err" role="alert">{{ v.bkErrText }}</div></template>
+      <button type="button" class="btn btn-sun" style="align-self: flex-start; font-size: 22px; min-height: 68px; padding: 18px 34px" @click="v.bkSubmit">Book my appointment</button>
+      <p style="margin: 0; font-size: 18px; color: #3D3B3F">You won’t pay anything now. We’ll email you a confirmation.</p>
+    </main>
+  </template>
+
+  <!-- ===== BOOK ONLINE: BOOKED ===== -->
+  <template v-if="v.isBooked">
+    <main class="pmain" style="max-width: 760px; margin: 0 auto; padding: 56px 24px 72px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
+      <div style="width: 112px; height: 112px; border-radius: 50%; background: #E4F5EA; display: flex; align-items: center; justify-content: center"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1A6B37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></div>
+      <h1 style="margin: 0; font-size: 46px; font-weight: 900">You’re booked, {{ v.bk.first }}!</h1>
+      <p style="margin: 0; font-size: 21px">We’ll see you {{ v.bkWhenLong }}. A confirmation is on its way to {{ v.bk.email }}.</p>
+      <div class="sumcard" style="width: 100%; box-sizing: border-box; text-align: left">
+        <div class="sumline"><span>Service</span><span>{{ v.bkKindName }}</span></div>
+        <div class="sumline"><span>When</span><span>{{ v.bkWhenLong }}</span></div>
+        <div class="sumline"><span>Price</span><span>{{ v.bkSelPrice }}</span></div>
+        <div class="sumline" style="border-bottom: 0; padding-bottom: 0"><span>Address</span><span>{{ v.bk.street }}, {{ v.bk.city }} {{ v.bkSelZip }}</span></div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+        <button type="button" class="btn">Add to my calendar</button>
+        <button type="button" class="btn-out" @click="v.bkRestart">Book something else</button>
+      </div>
+      <p style="margin: 0; font-size: 19px; color: #5E5D60">Need to change something? Call us at <strong>847-922-3418</strong>.</p>
+    </main>
+  </template>
+
   <!-- ===== DONE ===== -->
   <template v-if="v.isDone">
     <main class="pmain" style="max-width: 760px; margin: 0 auto; padding: 56px 24px 72px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
@@ -709,6 +838,7 @@ class Component extends DCLogic {
     var toTop = function () { try { window.scrollTo(0, 0); } catch (e) {} };
     var pickSvc = function (name, label, from) {
       if (REQ[name]) { set({ screen: 'request', rq: Object.assign({}, s.rq || {}, { service: label || name }), rqSent: false, rqErr: false, cameFrom: from || 'start' }); toTop(); return; }
+      if (SV2K[name]) { var kk = SV2K[name]; set({ screen: 'start', ocat: K2C[kk], bkind: kk, q: '', submitted: false, typing: false }); setTimeout(function () { try { var el = document.getElementById('cpanel'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 80); return; }
       set({ svc: name, level: null, mode: null, picked: null, win: null, page: 0, nDays: 0, levelsOpen: false, cameFrom: from || 'start', screen: 'when' });
     };
     var CGO = function (i, cols) { return 2 * (Math.min((Math.floor(i / cols) + 1) * cols, CATORDER.length) - 1) + 1; };
@@ -717,13 +847,64 @@ class Component extends DCLogic {
     var catGrid = CATORDER.map(function (k, i) { var on = k === openK; return { label: CATS[k].t, icon: CATS[k].ic, on: on ? 'true' : 'false', cls: 'cat ' + CATS[k].a + ' co' + (2 * i) + (on ? ' on' : ''), pick: function () { self.setState({ ocat: on ? null : k }); if (!on) bringPanel(); } }; });
     var rowPrice = function (name) { var v = find(name); if (!v) return ''; if (REQ[name]) return 'Free estimate'; if (v[1] === 'hourly') return 'From $' + low(LV[v[2]]) + ' an hour'; if (v[1] === 'fixed') return 'Set price: ' + v[6]; return 'Free estimate visit'; };
     var cpRows = oc ? oc.p.map(function (p) { var rq = !!REQ[p[1]]; return { label: p[0], price: rowPrice(p[1]), btn: rq ? 'Get estimate' : 'Book', cls: 'cbtn ' + (rq ? 'req' : 'book'), aria: (rq ? 'Get an estimate for ' : 'Book ') + p[0], pick: function () { pickSvc(p[1], rq ? p[0] : p[1], 'start'); } }; }) : [];
+    // ---------- book online: exact times (Acuity appointment types) ----------
+    var ZIPS = {"60002":["E",2,4,8,18,27,42],"60004":["C",2,4,8,18,42],"60005":["C",18,42],"60006":["E",18,42],"60007":["B",18,42],"60008":["E",18,42],"60009":["B",18,42],"60010":["E",18,42],"60011":["E",18,42],"60012":["E",18,42],"60013":["E",18,42],"60014":["E",18,42],"60015":["C",18,42],"60016":["C",18,42],"60017":["B",18,42],"60018":["B",18,42],"60019":["B",18,42],"60020":["E",18,42],"60021":["E",18,42],"60022":["A",42],"60025":["D",18,42],"60026":["D",18,42],"60029":["D",18,42],"60030":["E",18,42],"60031":["C",18,42],"60033":["E",0,1,3,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,28,29,31,32,33,34,35,36,38,39,40,41,42,43,44,45],"60034":["E",0,1,3,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,28,29,31,32,33,34,35,36,38,39,40,41,42,43,44,45],"60035":["A",42],"60037":["A",42],"60038":["E",18,42],"60040":["A",42],"60041":["E",18,42],"60042":["E",18,42],"60043":["A",42],"60044":["C",18,42],"60045":["A",30,42],"60046":["E",18,32,42],"60047":["C",18,42],"60048":["E",18,42],"60050":["E",18,42],"60051":["E",18,42],"60053":["D",18,42],"60055":["D",18,42],"60056":["C",18,42],"60060":["C",18,42],"60061":["C",18,42],"60062":["C",18,42],"60064":["C",18,42],"60065":["C",18,42],"60067":["E",18,42],"60068":["B",18,42],"60069":["C",18,42],"60070":["C",18,42],"60071":["E",0,1,3,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,28,29,31,32,33,34,35,36,38,39,40,41,42,43,44,45],"60072":["E",18,32,42],"60073":["E",18,42],"60074":["C",18,42],"60075":["C",18,42],"60076":["A",42],"60077":["D",18,42],"60078":["E",18,42],"60079":["C",18,42],"60081":["E",18,42],"60082":["C",18,42],"60083":["E",18,42],"60084":["E",18,42],"60085":["C",18,42],"60087":["E",18,42],"60088":["C",18,42],"60089":["C",18,42],"60090":["C",18,42],"60091":["A"],"60092":["D",18,32,42],"60093":["A",42],"60094":["C",18,42],"60095":["C",18,42],"60096":["E",18,42],"60097":["E",18,42],"60098":["E",0,1,3,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,28,29,31,32,33,34,35,36,38,39,40,41,42,43,44,45],"60099":["E",18,42],"60102":["E",18,42],"60104":["F",18,30,32,42],"60130":["B",18,42],"60131":["F",18,30,32,42],"60142":["E",0,1,3,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,28,29,31,32,33,34,35,36,38,39,40,41,42,43,44,45],"60152":["E",0,1,3,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,28,29,31,32,33,34,35,36,38,39,40,41,42,43,44,45],"60153":["F",18,30,32,42],"60156":["B",18,42],"60159":["F",18,30,32,42],"60160":["B",18,42],"60161":["B",18,42],"60163":["B",18,42],"60164":["B",18,42],"60165":["F",18,30,42],"60168":["E",18,42],"60169":["B",18,42],"60171":["F",18,30,42],"60173":["B",18,42],"60176":["F",18,30,42],"60179":["E",18,42],"60180":["E",0,1,3,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,28,29,31,32,33,34,35,36,38,39,40,41,42,43,44,45],"60192":["B",18,42],"60194":["E",0,1,3,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,28,29,31,32,33,34,35,36,38,39,40,41,42,43,44,45],"60195":["E",2,4,8,18,42],"60196":["F",2,4,8,18,27,32,42],"60201":["A",42],"60202":["A",42],"60203":["A",42],"60204":["A",42],"60208":["A",42],"60301":["B",18,42],"60302":["B",18,42],"60303":["B",18,42],"60304":["B",18,42],"60305":["B",18,42],"60601":["B",18,42],"60602":["B",18,42],"60603":["B",18,42],"60604":["B",18,42],"60605":["B",18,42],"60606":["B",18,42],"60607":["B",18,42],"60608":["B",18,42],"60610":["B",18,42],"60611":["B",18,42],"60612":["B",18,42],"60613":["B",18,42],"60614":["B",18,42],"60616":["F",18,30,32,42],"60618":["B",18,42],"60622":["B",18,42],"60624":["B",18,42],"60625":["B",18,42],"60626":["B",18,42],"60630":["B",18,42],"60631":["B",18,42],"60634":["B",18,42],"60639":["B",18,42],"60640":["B",18,42],"60641":["B",18,42],"60642":["B",18,42],"60644":["B",18,42],"60645":["B",18,42],"60646":["B",18,42],"60647":["B",18,42],"60651":["B",18,42],"60654":["B",18,42],"60656":["B",18,42],"60657":["B",18,42],"60659":["B",18,42],"60660":["B",18,42],"60661":["B",18,42],"60706":["B",18,42],"60707":["B",18,42],"60712":["B",18,42],"60714":["B",18,42]};
+    var KIND = {
+      handy: { t: 'Handyman', dur: 'about 2 hours', mins: 120, form: 'std', w: 37, p: '$349 for the first 2 hours, then $149 an hour', pB: '$395 for the first 2 hours, then $149 an hour' },
+      chore: { t: 'Chore help', dur: 'about 1 hour', mins: 60, form: 'std', w: 32, p: '$129 for the first hour, then $65 an hour' },
+      attic: { t: 'Attic cleanup', dur: 'about 3 hours', mins: 180, form: 'std', w: 17, p: '$499 for two cleaners' },
+      base: { t: 'Basement & crawlspace cleanup', dur: 'about 2 hours', mins: 120, form: 'std', w: 18, p: '$499 for two cleaners, up to 3,000 sq ft' },
+      move: { t: 'Move-out cleanup', dur: 'about 6½ hours', mins: 390, form: 'std', w: 23, p: '$895 for two cleaners' },
+      carp: { t: 'Carpenter', dur: 'about 2 hours', mins: 120, form: 'std', w: 30, p: '$349 for the first 2 hours, then $149 an hour', pB: '$395 for the first 2 hours, then $149 an hour' },
+      elec: { t: 'Electrician', dur: 'about 2 hours', mins: 120, form: 'std', w: 34, p: '$349 for the first 2 hours, then $149 an hour' },
+      ev: { t: 'Car charger estimate', dur: 'about 1 hour', mins: 120, form: 'std', w: 1, p: '$99 for the on-site estimate' },
+      gen: { t: 'Generator estimate', dur: 'about 1 hour', mins: 120, form: 'std', w: 7, p: '$149 for the on-site estimate' },
+      mail: { t: 'Mailbox & post', dur: 'about 1 hour', mins: 60, form: 'none', w: 38, p: '$299, labor and materials included' },
+      wha: { t: 'Whole Home Assessment', dur: 'about 2 hours', mins: 120, form: 'wha', w: 27, p: '$199' },
+      wha99: { t: 'Assessment for existing clients', dur: 'about 2 hours', mins: 120, form: 'wha', w: 27, p: '$99 for existing Get Dwell clients' },
+      drone: { t: 'Roof drone video', dur: 'about 1 hour', mins: 60, form: 'std', w: 25, svc: 'Roof: Drone Video & Assessment' },
+      atticA: { t: 'Attic assessment', dur: 'about 1 hour', mins: 60, form: 'std', w: 15, svc: 'Attic Assessment' },
+      press: { t: 'Pressure washing', dur: 'about 1 hour', mins: 60, form: 'std', w: 24, svc: 'Pressure Washing' },
+      winwash: { t: 'Window washing', dur: 'about 1 hour', mins: 60, form: 'std', w: 28, svc: 'Window Washing' },
+      doors: { t: 'Doors & windows', dur: 'about 2 hours', mins: 120, form: 'std', w: 3, svc: 'Door & Window Installation' },
+      plumb: { t: 'Plumber', dur: 'about 2 hours', mins: 120, form: 'std', w: 41, svc: 'Plumbing Repair' },
+      duct: { t: 'Air duct cleaning', dur: 'about 2 hours', mins: 120, form: 'std', w: 14, svc: 'Air Duct Cleaning' },
+      fence: { t: 'Fences & gates', dur: 'about 2 hours', mins: 120, form: 'std', w: 35, svc: 'Fence & Gate Repair' }
+    };
+    var BKC = { carpentry: ['carp'], handyman: ['handy', 'chore', 'attic', 'base', 'move'], pressure: ['press', 'winwash'], assess: ['wha', 'wha99', 'drone', 'atticA'], doors: ['doors'], elec: ['elec', 'ev', 'gen'], plumb: ['plumb'], airduct: ['duct'], fence: ['fence'], mailbox: ['mail'] };
+    var SV2K = { 'Handyman Services': 'handy', 'Drywall Repair: Wall & Ceiling': 'handy', 'Grab Bar & Railing Installation': 'handy', 'Chore Taskers (Handyman Lite)': 'chore', 'Junk Pickup': 'chore', 'Attic: Vacuum & Cleanup': 'attic', 'Basement & Crawlspace: Vacuum & Cleanup': 'base', 'Move Out Cleanup': 'move', 'Carpentry Services': 'carp', 'Carpentry: Custom Cabinets & Built-ins': 'carp', 'Bi-fold Door Repair': 'carp', 'Pressure Washing': 'press', 'Window Washing': 'winwash', 'Get Dwell Whole Home Assessment': 'wha', 'Roof: Drone Video & Assessment': 'drone', 'Attic Assessment': 'atticA', 'Door & Window Installation': 'doors', 'Shutter Repair or Replacement': 'doors', 'Electrical Services': 'elec', 'Electrical Safety Assessment': 'elec', 'Car Charging Station Installation': 'ev', 'Home Backup Generator Installation': 'gen', 'Plumbing Repair': 'plumb', 'Basement: Sump Pump & Backup System': 'plumb', 'Air Duct Cleaning': 'duct', 'Fence & Gate Repair': 'fence', 'Fences, Enclosures & Dog Run Installation': 'fence', 'Mailbox & Post': 'mail' };
+    var K2C = {}; Object.keys(BKC).forEach(function (c) { BKC[c].forEach(function (k) { K2C[k] = c; }); });
+    var kPrice = function (k, zip) { var o = KIND[k], z = ZIPS[zip]; if (o.svc) { var v = find(o.svc); if (v && v[1] === 'hourly') return 'From $' + low(LV[v[2]]) + ' an hour'; if (v && v[1] === 'fixed') return v[6]; return 'Free estimate visit'; } return z && z[0] === 'B' && o.pB ? o.pB : o.p; };
+    var SLOTS = { 60: ['8:00 am', '9:00 am', '10:00 am', '11:00 am', '1:00 pm', '2:00 pm', '3:00 pm'], 120: ['8:00 am', '10:00 am', '12:00 pm', '2:00 pm'], 180: ['8:00 am', '11:00 am', '1:00 pm'], 390: ['8:00 am'] };
+    var openList = days.filter(function (x) { return mult(x) !== null; });
+    var timesFor = function (k, x, di) {
+      var all = SLOTS[KIND[k].mins] || SLOTS[120];
+      if (x.w === 6) all = all.filter(function (t) { return / am$/.test(t); });
+      var out = all.filter(function (t, ti) { return (di * 7 + ti * 5 + k.length * 3 + x.d) % 4 !== 0; });
+      return out.length ? out : all.slice(0, 1);
+    };
+    var bkCat = openK && BKC[openK] ? openK : null;
+    var bkK = bkCat ? (BKC[bkCat].indexOf(s.bkind) >= 0 ? s.bkind : BKC[bkCat][0]) : null;
+    var bz = s.bz || '', bzOk = /^\d{5}$/.test(bz), bzRec = bzOk ? ZIPS[bz] : null;
+    var bkOut = bzOk && !bzRec, bkNot = !!(bzRec && bkK && bzRec.indexOf(KIND[bkK].w, 1) > 0);
+    var bpg = Math.max(0, Math.min(s.bpg || 0, Math.ceil(openList.length / 7) - 1));
+    var bkPageDays = openList.slice(bpg * 7, bpg * 7 + 7);
+    var bday = bkPageDays.filter(function (x) { return x.key === s.bday; })[0] || bkPageDays[0];
+    var bdi = openList.indexOf(bday);
+    var bsel = s.bsel || null, bselDay = bsel ? openList.filter(function (x) { return x.key === bsel.day; })[0] : null;
+    var bkv = s.bk || {};
+    var bkReq = function () {
+      var miss = ['first', 'last', 'phone', 'email', 'street', 'city'].filter(function (f) { return !(bkv[f] || '').trim(); });
+      if (bsel && KIND[bsel.k].form === 'std') ['desc', 'heard'].forEach(function (f) { if (!(bkv[f] || '').trim()) miss.push(f); });
+      return miss;
+    };
     var catPill = function (p) { return { label: p[0], pick: function () { pickSvc(p[1], p[0], 'start'); } }; };
     var catTabs = CATORDER.map(function (k) { return { label: CATS[k].t, icon: CATS[k].ic, on: k === curCat, cls: 'trtab ' + CATS[k].a + (k === curCat ? ' on' : ''), show: function () { self.setState({ cat: k }); } }; });
     var row = function (v, idx) {
       var l = LV[v[2]];
       return { name: v[0], best: idx === 0 && s.screen === 'start',
         sub: REQ[v[0]] ? v[7] : v[7] + ' · ' + l.name, tbCls: 'tb ' + (REQ[v[0]] ? 'estimate' : v[1]),
-        tbLabel: REQ[v[0]] ? 'Free estimate · request form' : (v[1] === 'hourly' ? 'Book now · from $' + low(l) + '/hr' : (v[1] === 'fixed' ? 'Set price · ' + v[6] : 'Book a free estimate visit')),
+        tbLabel: REQ[v[0]] ? 'Free estimate · request form' : (SV2K[v[0]] ? 'Book online · ' + kPrice(SV2K[v[0]], s.bz || '').split(',')[0] : (v[1] === 'hourly' ? 'Book now · from $' + low(l) + '/hr' : (v[1] === 'fixed' ? 'Set price · ' + v[6] : 'Book a free estimate visit'))),
         pick: function () { pickSvc(v[0], v[0], s.screen); } };
     };
     var results = scored.slice(0, 4).map(function (o, i) { return row(o.v, i); });
@@ -851,9 +1032,39 @@ class Component extends DCLogic {
       rqReset: function () { self.setState({ rq: {}, rqSent: false, rqErr: false }); },
       catTabs: catTabs,
       catGrid: catGrid, cpRows: cpRows,
+      cpIsBook: !!bkCat, cpIsReq: !!oc && !bkCat,
+      bkHasKinds: !!bkCat && BKC[bkCat].length > 1,
+      bkKinds: bkCat ? BKC[bkCat].map(function (k) { return { label: KIND[k].t, on: k === bkK ? 'true' : 'false', cls: 'bkk' + (k === bkK ? ' on' : ''), pick: function () { self.setState({ bkind: k }); } }; }) : [],
+      bkPrice: bkK ? kPrice(bkK, bz) : '',
+      bkZip: bz,
+      bkSetZip: function (e) { var v = (e.target.value || '').replace(/\D/g, '').slice(0, 5), t = e.target; self.setState({ bz: v }); if (v.length === 5 && ZIPS[v]) setTimeout(function () { try { t.blur(); var el = document.querySelector('.bktimes'); if (!el) return; var r = el.getBoundingClientRect(); if (r.bottom > window.innerHeight - 8) window.scrollBy({ top: Math.min(r.bottom - window.innerHeight + 60, document.querySelector('.bkdays').getBoundingClientRect().top - 110), behavior: 'smooth' }); } catch (e2) {} }, 80); },
+      bkZipCls: 'bkzmsg ' + (bzRec && !bkNot ? 'ok' : 'bad'),
+      bkZipMsg: !bzOk ? '' : (bkOut ? 'Sorry, we don’t serve ' + bz + ' yet.' : (bkNot ? 'Not bookable online in ' + bz + ' yet.' : '✓ We serve ' + bz)),
+      bkNoArea: bkOut || bkNot,
+      bkNoAreaText: bkOut ? 'We’re not in your area yet.' : (bkK ? KIND[bkK].t + ' can’t be booked online in your area yet.' : ''),
+      bkToRequest: function () { set({ screen: 'request', rq: Object.assign({}, s.rq || {}, { service: bkK ? KIND[bkK].t : '', zip: bz }), rqSent: false, rqErr: false, cameFrom: 'start' }); toTop(); },
+      bkShowTimes: !!bkK && !!bzRec && !bkNot,
+      bkDays: bkPageDays.map(function (x) { var on = x === bday; return { w: DN[x.w], d: MN[x.m] + ' ' + x.d, on: on ? 'true' : 'false', aria: lg(x), cls: 'bkday' + (on ? ' on' : ''), pick: function () { self.setState({ bday: x.key }); setTimeout(function () { try { var el = document.querySelector('.bktimes'); if (!el) return; var r = el.getBoundingClientRect(); if (r.bottom > window.innerHeight - 8) window.scrollBy({ top: r.bottom - window.innerHeight + 60, behavior: 'smooth' }); } catch (e) {} }, 60); } }; }),
+      bkHasPrev: bpg > 0, bkHasNext: (bpg + 1) * 7 < openList.length,
+      bkPrev: function () { self.setState({ bpg: bpg - 1, bday: null }); },
+      bkNext: function () { self.setState({ bpg: bpg + 1, bday: null }); },
+      bkDayLong: bday ? lg(bday) : '',
+      bkTimes: bkK && bday ? timesFor(bkK, bday, bdi).map(function (t) { return { label: t, aria: 'Book ' + KIND[bkK].t + ' on ' + lg(bday) + ' at ' + t, pick: function () { set({ screen: 'confirm', bsel: { k: bkK, cat: bkCat, zip: bz, day: bday.key, time: t }, bkErr: false }); toTop(); } }; }) : [],
+      isConfirm: s.screen === 'confirm' && !!bsel, isBooked: s.screen === 'booked' && !!bsel,
+      bk: Object.assign({ first: '', last: '', phone: '', email: '', street: '', city: '', desc: '', heard: '', age: '', years: '', goals: '', extra: '', notes: '' }, bkv),
+      bkOn: ['first', 'last', 'phone', 'email', 'street', 'city', 'desc', 'heard', 'age', 'years', 'goals', 'extra', 'notes'].reduce(function (o, f) { o[f] = function (e) { var r = Object.assign({}, s.bk || {}); r[f] = e.target.value; self.setState({ bk: r, bkErr: false }); }; return o; }, {}),
+      bkWhenLong: bsel && bselDay ? lg(bselDay) + ' at ' + bsel.time : '',
+      bkKindName: bsel ? KIND[bsel.k].t : '', bkDur: bsel ? KIND[bsel.k].dur : '',
+      bkSelPrice: bsel ? kPrice(bsel.k, bsel.zip) : '', bkSelZip: bsel ? bsel.zip : '',
+      bkFormStd: !!bsel && KIND[bsel.k].form === 'std', bkFormWha: !!bsel && KIND[bsel.k].form === 'wha', bkFormNone: !!bsel && KIND[bsel.k].form === 'none',
+      bkErr: !!s.bkErr,
+      bkErrText: 'Please fill in ' + (function (m) { var L = { first: 'your first name', last: 'your last name', phone: 'a phone number', email: 'an email', street: 'the street address', city: 'the city', desc: 'what you need done', heard: 'how you heard about us' }; var a = m.map(function (f) { return L[f]; }); return a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : (a[0] || ''); })(bkReq()) + '.',
+      bkBack: function () { set({ screen: 'start', ocat: bsel ? bsel.cat : null, bkind: bsel ? bsel.k : null }); setTimeout(function () { try { var el = document.getElementById('cpanel'); if (el) el.scrollIntoView({ block: 'start' }); } catch (e) {} }, 60); },
+      bkSubmit: function () { if (bkReq().length) { self.setState({ bkErr: true }); return; } set({ screen: 'booked' }); toTop(); },
+      bkRestart: function () { self.setState(Object.assign({}, INIT, { ocat: null, bsel: null, bk: {}, bkErr: false, bday: null, bpg: 0 })); toTop(); },
       cpCls: oc ? 'cpanel ' + oc.a + ' p6-' + CGO(openI, 6) + ' p4-' + CGO(openI, 4) + ' p2-' + CGO(openI, 2) : 'cpanel shut',
       cpTitle: oc ? oc.t : '', cpMode: oc ? (oc.m === 'req' ? 'Free estimate' : 'Book online') : '',
-      cpNote: oc ? (oc.m === 'req' ? 'Choose a service and send a short request. A Project Manager will call you back.' : 'Choose a service, then pick a day and time that works for you.') : '',
+      cpNote: oc ? (oc.m === 'req' ? 'Choose a service and send a short request. A Project Manager will call you back.' : 'Pick a day and a time, then add your details. That’s it.') : '',
       cpClose: function () { self.setState({ ocat: null }); },
       catTitle: cc.t, catBlurb: cc.b, catArt: cc.art, catPanel: 'trpanel ' + cc.a.replace('a-', 'p-'),
       catModeCls: 'trmode ' + cc.m, catModeText: cc.m === 'req' ? 'Free estimate: send us a short request and a Project Manager will get back to you.' : 'Book online: pick a day and time that works for you.',
