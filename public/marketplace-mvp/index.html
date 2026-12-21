@@ -19,7 +19,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .btn-sun:hover{background:#FAB654;color:#1F2430}
 .btn-out{background:#fff;color:#004EC2;border:2px solid #004EC2;border-radius:10px;padding:12px 22px;font:800 18px 'Nunito Sans',sans-serif;cursor:pointer;min-height:56px}
 .btn-out:hover{background:#EEF4FD}
-.chip{background:rgba(255,255,255,0.14);color:#fff;border:2px solid rgba(255,255,255,0.55);border-radius:999px;padding:10px 18px;font:700 17px 'Open Sans',sans-serif;cursor:pointer;min-height:48px}
+.chip{background:rgba(255,255,255,0.14);color:#fff;border:1.5px solid rgba(255,255,255,0.6);border-radius:999px;padding:6px 14px;font:700 15px 'Open Sans',sans-serif;cursor:pointer;min-height:40px}
 .chip:hover{background:rgba(255,255,255,0.26)}
 .searchbox{display:flex;flex-wrap:wrap;gap:10px;background:#fff;border-radius:16px;padding:10px;box-shadow:0 18px 40px rgba(0,30,80,0.28)}
 .searchbox input{flex:1 1 320px;min-width:0;border:0;font:600 23px 'Open Sans',sans-serif;color:#1F2430;padding:14px 16px;background:transparent}
@@ -126,7 +126,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .searchbox{padding:8px}
   .searchbox input{flex:1 1 100%;font-size:20px;padding:12px}
   .searchbox .btn{width:100%}
-  .chip{font-size:16px;padding:8px 14px}
+  .chip{font-size:15px;padding:6px 12px}
+  .chiprow .chip:nth-of-type(n+5){display:none}
   .pmain{padding:18px 14px 56px !important}
   h1{font-size:30px !important}
   h2{font-size:24px !important}
@@ -155,59 +156,65 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .rqcheck{display:flex;align-items:center;gap:10px;font-size:17px;min-height:44px;cursor:pointer}
 .rqcheck input{width:24px;height:24px;flex:0 0 24px;accent-color:#004EC2}
 @media (max-width: 640px){.rqgrid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rqgrid3 .field:first-child{grid-column:1 / -1}}
+.rqsvc{margin:4px 0 0;font-size:19px;background:#FFFFFF;border:2px solid #F9D29A;border-radius:12px;padding:10px 14px;width:fit-content;max-width:100%;box-sizing:border-box}
+.rqback{align-self:flex-start;margin-bottom:6px}
 .tr{background:#fff}
-.tr-in{max-width:1160px;margin:0 auto;padding:44px 24px 24px}
-.trtabs{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));row-gap:6px;border-bottom:1.5px solid #D9DCE1}.trico img{width:58px;height:58px;display:block}.trlbl{display:block;max-width:100%}.trmode{display:flex;align-items:center;gap:10px;margin:26px 0 0;font-size:18px;font-weight:700;padding:10px 16px;border-radius:12px;width:fit-content;max-width:100%;box-sizing:border-box}.trmode.book{background:#E3F5EA;color:#1A6B37}.trmode.req{background:#FFF3E2;color:#8A4B00}.rqsvc{margin:4px 0 0;font-size:19px;background:#FFFFFF;border:2px solid #F9D29A;border-radius:12px;padding:10px 14px;width:fit-content;max-width:100%;box-sizing:border-box}.rqback{align-self:flex-start;margin-bottom:6px}.trswipe{display:none}
-.trtab{position:relative;background:none;border:0;padding:4px 2px 16px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;cursor:pointer;color:#4A4A4F;font:600 16px/1.2 'Open Sans',sans-serif;text-align:center;min-height:44px}
-.trtab.a-or{--ac:#A65800;--al:#FFEBCF}
-.trtab.a-gr{--ac:#1B7A43;--al:#DDF3E4}
-.trtab.a-bl{--ac:#004EC2;--al:#E0EBFD}
-.trico{width:78px;height:78px;display:flex;align-items:center;justify-content:center;border-radius:46% 54% 42% 58% / 55% 44% 56% 45%;transition:background .15s}
-.trtab:hover .trico{background:#F2F4F7}
-.trtab.on{color:var(--ac);font-weight:800}
-.trtab.on .trico{background:var(--al)}
-.trtab.on::after{content:"";position:absolute;left:50%;bottom:-2px;width:58px;height:4px;margin-left:-29px;border-radius:3px;background:var(--ac)}
-.trtab:focus-visible{outline:3px solid #F9A429;outline-offset:2px;border-radius:12px}
-.trpills{display:flex;flex-wrap:wrap;gap:16px 18px;padding:32px 0 4px}
-.trpill{background:#fff;border:1.5px solid #4A4A4F;border-radius:999px;padding:13px 26px;font:600 19px 'Open Sans',sans-serif;color:#1F2430;min-height:54px;cursor:pointer}
-.trpill:hover{background:#F4F6FA}
-.trpill:focus-visible{outline:3px solid #F9A429;outline-offset:2px}
-.trpanel{position:relative;margin-top:36px;border-radius:28px;padding:48px}
-.trpanel.p-or{background:#FFF3E2}
-.trpanel.p-gr{background:#E8F6EC}
-.trpanel.p-bl{background:#E8F0FE}
-.trart{display:block;width:68%;height:auto;margin-left:auto;border-radius:20px}
-.trcard{position:absolute;left:48px;bottom:48px;width:44%;background:#fff;border-radius:18px;padding:30px 34px;box-shadow:0 12px 32px rgba(20,35,70,.14);display:flex;flex-direction:column;gap:14px;color:#3D3B3F}
-.trcard h3{margin:0;font:900 34px/1.1 'Nunito Sans',sans-serif;color:#1F2430}
-.trcard p{margin:0;font-size:18px;line-height:1.5}
-.trchecks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.trchecks li{display:flex;gap:10px;align-items:flex-start;font-size:18px;line-height:1.4}
-.trchecks li::before{content:"\2713";color:#1B7A43;font-weight:900}
-.trcard .btn{align-self:flex-start}
+.tr-in{max-width:1160px;margin:0 auto;padding:36px 24px 36px}
+.trh{margin:0;font:900 30px/1.2 'Nunito Sans',sans-serif;color:#1F2430}
+.trsub{margin:6px 0 18px;font-size:18px;color:#4A4A4F}
+.cgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.cat{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 12px 8px 8px;background:#fff;border:1.5px solid #D9DCE1;border-radius:14px;font:700 16px/1.25 'Open Sans',sans-serif;color:#1F2430;text-align:left;cursor:pointer;position:relative;box-sizing:border-box;min-width:0}
+.cat img{width:40px;height:40px;flex:0 0 40px;display:block}
+.cat span{min-width:0}
+.cat.a-or,.cpanel.a-or{--ac:#8A4B00;--al:#FFF3E2;--ab:#F9A429}
+.cat.a-gr,.cpanel.a-gr{--ac:#1A6B37;--al:#E8F6EC;--ab:#3CB464}
+.cat.a-bl,.cpanel.a-bl{--ac:#003D97;--al:#E8F0FE;--ab:#297EF9}
+.cat:hover{border-color:#8E96A4;background:#FAFBFC}
+.cat.on{border-color:var(--ab);background:var(--al);color:var(--ac);box-shadow:inset 0 0 0 1px var(--ab)}
+.cat.on::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:var(--ab)}
+.cat:focus-visible{outline:3px solid #F9A429;outline-offset:2px}
+.cpanel{grid-column:1 / -1;background:var(--al);border:1.5px solid var(--ab);border-radius:16px;padding:16px 18px 18px;scroll-margin:90px}
+.cpanel.shut{display:none}
+.cphead{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:12px}
+.cphead h3{margin:0;font:900 24px/1.2 'Nunito Sans',sans-serif;color:#1F2430}
+.cmode{font-size:15px;font-weight:800;padding:4px 12px;border-radius:999px;background:#fff;color:var(--ac);border:1.5px solid var(--ab)}
+.cpx{margin-left:auto;background:none;border:0;font:700 16px 'Open Sans',sans-serif;color:#3D3B3F;min-height:40px;padding:0 6px;cursor:pointer;text-decoration:underline}
+.cpx:focus-visible{outline:3px solid #F9A429;outline-offset:2px;border-radius:8px}
+.cpnote{flex-basis:100%;margin:0;font-size:17px;color:#3D3B3F}
+.clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-radius:12px;padding:10px 12px 10px 16px;box-shadow:0 1px 3px rgba(20,35,70,.10);min-width:0}
+.crow-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.crow-n{font:700 17px/1.3 'Open Sans',sans-serif;color:#1F2430}
+.crow-p{font-size:15px;color:#4A4A4F}
+.cbtn{flex:0 0 auto;min-height:46px;padding:0 20px;border-radius:10px;font:800 17px 'Nunito Sans',sans-serif;cursor:pointer;border:2px solid transparent;white-space:nowrap}
+.cbtn.book{background:#F9A429;color:#1F2430;box-shadow:0 2px 0 #C97F12}
+.cbtn.book:hover{background:#FAB654}
+.cbtn.req{background:#fff;color:#004EC2;border-color:#004EC2}
+.cbtn.req:hover{background:#E8F0FE}
+.cbtn:focus-visible{outline:3px solid #F9A429;outline-offset:2px}
 @media (max-width: 1100px){
-  .trtabs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
-}
-@media (max-width: 900px){
-  .trpanel{padding:20px}
-  .trart{width:100%;border-radius:16px}
-  .trcard{position:relative;z-index:1;left:auto;bottom:auto;width:auto;margin:-30px 16px 0}
+  .cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (max-width: 640px){
-  .tr-in{padding:28px 0 8px}
-  .trtabs{grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-template-columns:none;grid-auto-columns:96px;overflow-x:auto;padding:0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .trtab{font-size:14px;gap:6px;padding-bottom:12px}
-  .trico{width:64px;height:64px}
-  .trico img{width:48px;height:48px}
-  .trmode{margin:20px 16px 0;font-size:16px}
-  .trswipe{display:block;margin:10px 16px 0;font-size:15px;font-weight:700;color:#004EC2}
-  .trtabs{scroll-snap-type:x proximity}.trtab{scroll-snap-align:start}
-  .trpills{gap:10px;padding:22px 16px 0}
-  .trpill{font-size:16px;padding:10px 18px;min-height:48px}
-  .trpanel{margin:26px 16px 0;padding:16px;border-radius:20px}
-  .trart{width:100%;border-radius:14px}
-  .trcard{position:relative;z-index:1;left:auto;bottom:auto;width:auto;margin:-26px 8px 0;padding:20px;gap:10px}
-  .trcard h3{font-size:28px}
+  .tr-in{padding:26px 14px 24px}
+  .trh{font-size:25px}
+  .trsub{font-size:16px;margin:4px 0 14px}
+  .cgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .cat{min-height:56px;font-size:15px;padding:6px 8px 6px 6px;gap:8px;border-radius:12px}
+  .cat img{width:34px;height:34px;flex-basis:34px}
+  .cpanel{padding:14px 10px 12px;border-radius:14px}
+  .cphead{padding:0 4px}
+  .cphead h3{font-size:21px}
+  .cpnote{font-size:16px}
+  .clist{grid-template-columns:minmax(0,1fr);gap:8px}
+  .crow{padding:10px 10px 10px 12px}
+  .crow-n{font-size:16px}
+  .cbtn{padding:0 14px;font-size:16px}
 }
+.co0{order:0}.co2{order:2}.co4{order:4}.co6{order:6}.co8{order:8}.co10{order:10}.co12{order:12}.co14{order:14}.co16{order:16}.co18{order:18}.co20{order:20}.co22{order:22}.co24{order:24}.co26{order:26}.co28{order:28}.co30{order:30}.co32{order:32}.co34{order:34}.co36{order:36}.co38{order:38}.co40{order:40}.co42{order:42}
+.p6-11{order:11}.p6-23{order:23}.p6-35{order:35}.p6-43{order:43}
+@media (max-width: 1100px){.p4-7{order:7}.p4-15{order:15}.p4-23{order:23}.p4-31{order:31}.p4-39{order:39}.p4-43{order:43}}
+@media (max-width: 640px){.p2-3{order:3}.p2-7{order:7}.p2-11{order:11}.p2-15{order:15}.p2-19{order:19}.p2-23{order:23}.p2-27{order:27}.p2-31{order:31}.p2-35{order:35}.p2-39{order:39}.p2-43{order:43}}
 </style>
 <style>[v-cloak]{display:none}</style>
 </head>
@@ -259,8 +266,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
               <strong>We couldn’t find that one.</strong> Try other words, browse the services below, or call us at <strong>847-922-3418</strong>. We’re happy to help.
             </div>
           </template>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
-            <span style="font-size: 17px; font-weight: 700; color: #FFFFFF">Most requested:</span>
+          <div class="chiprow" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+            <span style="font-size: 15px; font-weight: 700; color: #FFFFFF">Most requested:</span>
             <template v-for="(c, idx_c) in v.chips" :key="idx_c">
               <button type="button" class="chip" @click="c.pick">{{ c.label }}</button>
             </template>
@@ -271,21 +278,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
     <section class="tr" aria-label="Browse Get Dwell services">
       <div class="tr-in">
-        <div class="trtabs" role="tablist" aria-label="Service categories">
-          <template v-for="(ct, idx_ct) in v.catTabs" :key="idx_ct"><button type="button" role="tab" :class="ct.cls" :aria-selected="ct.on" @click="ct.show"><span class="trico"><img :src="ct.icon" alt=""></span><span class="trlbl">{{ ct.label }}</span></button></template>
-        </div>
-        <p class="trswipe" aria-hidden="true">Swipe for more services →</p>
-        <p :class="v.catModeCls">{{ v.catModeText }}</p>
-        <div class="trpills" role="tabpanel" :aria-label="`${v.catTitle} services`">
-          <template v-for="(sp, idx_sp) in v.catPills" :key="idx_sp"><button type="button" class="trpill" @click="sp.pick">{{ sp.label }}</button></template>
-        </div>
-        <div :class="v.catPanel">
-          <img class="trart" :src="v.catArt" alt="">
-          <div class="trcard">
-            <h3>{{ v.catTitle }}</h3>
-            <p>{{ v.catBlurb }}</p>
-            <ul class="trchecks"><template v-for="(ck, idx_ck) in v.catChecks" :key="idx_ck"><li>{{ ck.t }}</li></template></ul>
-            <button type="button" class="btn btn-sun" @click="v.catLead.pick">{{ v.catLead.label }}</button>
+        <h2 class="trh">Browse services</h2>
+        <p class="trsub">Tap a category to see its services and prices.</p>
+        <div class="cgrid">
+          <template v-for="(cg, idx_cg) in v.catGrid" :key="idx_cg"><button type="button" :class="cg.cls" :aria-expanded="cg.on" @click="cg.pick"><img :src="cg.icon" alt=""><span>{{ cg.label }}</span></button></template>
+          <div :class="v.cpCls" id="cpanel" role="region" :aria-label="`${v.cpTitle} services`">
+            <div class="cphead">
+              <h3>{{ v.cpTitle }}</h3>
+              <span class="cmode">{{ v.cpMode }}</span>
+              <button type="button" class="cpx" @click="v.cpClose">Close</button>
+              <p class="cpnote">{{ v.cpNote }}</p>
+            </div>
+            <div class="clist">
+              <template v-for="(cr, idx_cr) in v.cpRows" :key="idx_cr"><div class="crow"><span class="crow-t"><span class="crow-n">{{ cr.label }}</span><span class="crow-p">{{ cr.price }}</span></span><button type="button" :class="cr.cls" :aria-label="cr.aria" @click="cr.pick">{{ cr.btn }}</button></div></template>
+            </div>
           </div>
         </div>
       </div>
@@ -705,6 +711,12 @@ class Component extends DCLogic {
       if (REQ[name]) { set({ screen: 'request', rq: Object.assign({}, s.rq || {}, { service: label || name }), rqSent: false, rqErr: false, cameFrom: from || 'start' }); toTop(); return; }
       set({ svc: name, level: null, mode: null, picked: null, win: null, page: 0, nDays: 0, levelsOpen: false, cameFrom: from || 'start', screen: 'when' });
     };
+    var CGO = function (i, cols) { return 2 * (Math.min((Math.floor(i / cols) + 1) * cols, CATORDER.length) - 1) + 1; };
+    var openK = CATS[s.ocat] ? s.ocat : null, oc = openK ? CATS[openK] : null, openI = openK ? CATORDER.indexOf(openK) : -1;
+    var bringPanel = function () { setTimeout(function () { try { var el = document.getElementById('cpanel'); if (!el) return; var r = el.getBoundingClientRect(), vh = window.innerHeight; if (r.bottom > vh - 8) window.scrollBy({ top: Math.max(0, Math.min(r.bottom - vh + 16, r.top - 96)), behavior: 'smooth' }); } catch (e) {} }, 60); };
+    var catGrid = CATORDER.map(function (k, i) { var on = k === openK; return { label: CATS[k].t, icon: CATS[k].ic, on: on ? 'true' : 'false', cls: 'cat ' + CATS[k].a + ' co' + (2 * i) + (on ? ' on' : ''), pick: function () { self.setState({ ocat: on ? null : k }); if (!on) bringPanel(); } }; });
+    var rowPrice = function (name) { var v = find(name); if (!v) return ''; if (REQ[name]) return 'Free estimate'; if (v[1] === 'hourly') return 'From $' + low(LV[v[2]]) + ' an hour'; if (v[1] === 'fixed') return 'Set price: ' + v[6]; return 'Free estimate visit'; };
+    var cpRows = oc ? oc.p.map(function (p) { var rq = !!REQ[p[1]]; return { label: p[0], price: rowPrice(p[1]), btn: rq ? 'Get estimate' : 'Book', cls: 'cbtn ' + (rq ? 'req' : 'book'), aria: (rq ? 'Get an estimate for ' : 'Book ') + p[0], pick: function () { pickSvc(p[1], rq ? p[0] : p[1], 'start'); } }; }) : [];
     var catPill = function (p) { return { label: p[0], pick: function () { pickSvc(p[1], p[0], 'start'); } }; };
     var catTabs = CATORDER.map(function (k) { return { label: CATS[k].t, icon: CATS[k].ic, on: k === curCat, cls: 'trtab ' + CATS[k].a + (k === curCat ? ' on' : ''), show: function () { self.setState({ cat: k }); } }; });
     var row = function (v, idx) {
@@ -784,7 +796,7 @@ class Component extends DCLogic {
     var labels = ['Your job', 'When', 'Your details', 'Check & book'];
     var prev = { sub: 'start', list: (s.cameFromList || 'start'), when: s.cameFrom || 'start', details: 'when', review: 'details' };
     var what = type === 'estimate' ? 'Your free estimate visit' : 'Your appointment';
-    var CHIPS = [['Remodeling','i want to remodel my kitchen'],['Handyman to-do list','i have a list of small things to fix around the house'],['Carpentry or trim','my baseboard is coming off the wall'],['Roof or gutters','my roof is leaking'],['Door or window','my door sticks and is hard to close'],['Deck or fence','some boards on my deck are rotten'],['Leaky faucet','my kitchen faucet is dripping'],['Light or outlet','my outlet stopped working'],['Whole home checkup','can someone look over my whole house']];
+    var CHIPS = [['Remodeling','i want to remodel my kitchen'],['Handyman to-do list','i have a list of small things to fix around the house'],['Carpentry or trim','my baseboard is coming off the wall'],['Roof or gutters','my roof is leaking'],['Door or window','my door sticks and is hard to close']];
     var INIT = { screen: 'start', q: '', submitted: false, typing: false, pillar: null, sub: null, svc: null, level: null, mode: null, picked: null, win: null, page: 0, nDays: 0, levelsOpen: false, err: false, name: '', phone: '', addr: '', notes: '', cameFrom: 'start', cameFromList: 'start' };
     return {
       isStart: s.screen === 'start', isCallback: s.screen === 'callback', isDone: s.screen === 'done',
@@ -838,6 +850,11 @@ class Component extends DCLogic {
       },
       rqReset: function () { self.setState({ rq: {}, rqSent: false, rqErr: false }); },
       catTabs: catTabs,
+      catGrid: catGrid, cpRows: cpRows,
+      cpCls: oc ? 'cpanel ' + oc.a + ' p6-' + CGO(openI, 6) + ' p4-' + CGO(openI, 4) + ' p2-' + CGO(openI, 2) : 'cpanel shut',
+      cpTitle: oc ? oc.t : '', cpMode: oc ? (oc.m === 'req' ? 'Free estimate' : 'Book online') : '',
+      cpNote: oc ? (oc.m === 'req' ? 'Choose a service and send a short request. A Project Manager will call you back.' : 'Choose a service, then pick a day and time that works for you.') : '',
+      cpClose: function () { self.setState({ ocat: null }); },
       catTitle: cc.t, catBlurb: cc.b, catArt: cc.art, catPanel: 'trpanel ' + cc.a.replace('a-', 'p-'),
       catModeCls: 'trmode ' + cc.m, catModeText: cc.m === 'req' ? 'Free estimate: send us a short request and a Project Manager will get back to you.' : 'Book online: pick a day and time that works for you.',
       catPills: cc.p.map(catPill), catChecks: cc.ck.map(function (t) { return { t: t }; }),
