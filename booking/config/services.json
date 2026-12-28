@@ -1,6 +1,6 @@
 {
  "source": "Marketplace services sheet, Dec 28 2026: https://claude.ai/artifact/RRyUxQoCH5R1uyNZXU6NSR",
- "howItWorks": "A service books online when its kind has an Acuity type for the customer's area. Otherwise it goes to the Jobber request form. To turn a service on, add its type here (or in ACUITY_KIND_TYPES on Render) and redeploy.",
+ "howItWorks": "A service books online when it has an Acuity type for the customer's area: its own (types/type on the service) or its kind's. Otherwise it goes to the contact form (the Jobber form on getdwell.com/contact). Edit through the services review page and the sheet; 'apply the review changes' updates this file.",
  "areas": {
   "northshore": {
    "label": "Northshore",
@@ -230,7 +230,8 @@
     "lt20": 49406610,
     "m20to40": 49406417,
     "gt40": null
-   }
+   },
+   "main": "s08"
   },
   "carp": {
    "label": "Carpenter",
@@ -240,7 +241,8 @@
     "lt20": 49406395,
     "m20to40": 47065581,
     "gt40": null
-   }
+   },
+   "main": "s05"
   },
   "chore": {
    "label": "Chore help",
@@ -250,46 +252,56 @@
     "lt20": 56481505,
     "m20to40": null,
     "gt40": 58800997
-   }
+   },
+   "main": "s09"
   },
   "attic": {
    "label": "Attic cleanup",
-   "type": 37636193
+   "type": 37636193,
+   "main": "s14"
   },
   "base": {
    "label": "Basement & crawlspace cleanup",
    "type": 37636284,
    "areas": [
     "northshore"
-   ]
+   ],
+   "main": "s15"
   },
   "move": {
    "label": "Move-out cleanup",
-   "type": 37636341
+   "type": 37636341,
+   "main": "s13"
   },
   "elec": {
    "label": "Electrician",
-   "type": 47065734
+   "type": 47065734,
+   "main": "s27"
   },
   "ev": {
    "label": "Car charger estimate",
-   "type": 37635815
+   "type": 37635815,
+   "main": "s29"
   },
   "gen": {
    "label": "Generator estimate",
-   "type": 37635931
+   "type": 37635931,
+   "main": "s30"
   },
   "mail": {
    "label": "Mailbox & post replacement",
-   "type": 40528316
+   "type": 40528316,
+   "main": "s50"
   },
   "mailnew": {
    "label": "New mailbox & post",
-   "type": 62522379
+   "type": 62522379,
+   "main": "s51"
   },
   "wha": {
    "label": "Whole Home Assessment",
-   "type": 85083215
+   "type": 85083215,
+   "main": "s20"
   },
   "wha99": {
    "label": "Whole Home Assessment (existing client)",
@@ -297,35 +309,43 @@
   },
   "drone": {
    "label": "Roof drone video",
-   "type": null
+   "type": null,
+   "main": "s21"
   },
   "atticA": {
    "label": "Attic assessment",
-   "type": null
+   "type": null,
+   "main": "s22"
   },
   "press": {
    "label": "Pressure washing",
-   "type": null
+   "type": null,
+   "main": "s18"
   },
   "winwash": {
    "label": "Window washing",
-   "type": null
+   "type": null,
+   "main": "s19"
   },
   "doors": {
    "label": "Doors & windows",
-   "type": null
+   "type": null,
+   "main": "s24"
   },
   "plumb": {
    "label": "Plumber",
-   "type": null
+   "type": null,
+   "main": "s31"
   },
   "duct": {
    "label": "Air duct cleaning",
-   "type": null
+   "type": null,
+   "main": "s40"
   },
   "fence": {
    "label": "Fences & gates",
-   "type": null
+   "type": null,
+   "main": "s48"
   }
  },
  "types": {
@@ -335,7 +355,9 @@
    "price": "349.00",
    "forms": [
     1149236
-   ]
+   ],
+   "description": "Our professional carpentry services have a minimum charge of two hours at $349.00, followed by an hourly rate of $149.00. Billing is done in half-hour increments, and your credit card is charged upon project completion or at the end of the day. Materials and expenses charged separately.",
+   "acuityName": "Professional Carpenter -  2 hour minimum   (TN)"
   },
   "37635815": {
    "name": "Estimate - Car Charging Station",
@@ -343,7 +365,9 @@
    "price": "99.00",
    "forms": [
     1149236
-   ]
+   ],
+   "description": "A vetted and licensed electrician with extensive professional experience installing car charging stations will acquaint you with the best and most professional way to install your car charging station including making any necessary improvements or accommodations to make your project happen. There is a $99.00 charge for an on-site estimate. If you decide to move forward with the project, that amount will be deducted from our proposal.",
+   "acuityName": "Estimate - Car Charging Station"
   },
   "37635931": {
    "name": "Home Back-up Generator Estimate",
@@ -351,7 +375,9 @@
    "price": "149.00",
    "forms": [
     1149236
-   ]
+   ],
+   "description": "In order to help you decide which generator is right for you, we must first make sure that your home has the capacity for one. From there, we’ll determine your needs and the installation methods best suited to your needs. We charge $149.00 for this service, which includes at least one on-site visit from an experienced, licensed electrician and/or other team members. If you decide to move forward with the project, the $149.00 will be deducted from our proposal.",
+   "acuityName": "Home Back-up Generator Estimate"
   },
   "37636193": {
    "name": "Attic vacuuming and clean-up",
@@ -359,7 +385,9 @@
    "price": "499.00",
    "forms": [
     1149236
-   ]
+   ],
+   "description": "Attics require cleaning and maintenance like any area of your house. Our professional cleaners employ HEPA shoulder-pack vacuums and all the tools needed to clean and vacuum your attic and its hard-to-reach places. Each attic cleaning is $495.00. A 50% deposit is required with the balance due upon completion.",
+   "acuityName": "Attic vacuuming and clean-up"
   },
   "37636284": {
    "name": "Garage, Basement, Crawlspace and Attic Vacuuming and Clean-up",
@@ -367,7 +395,9 @@
    "price": "499.00",
    "forms": [
     1149236
-   ]
+   ],
+   "description": "Two professional cleaners with HEPA shoulder-pack vacuums employing top down and horizontal cleaning and vacuuming will also mop the floors with organic cleaners to get your basement and crawlspace sparkling. $495.00 includes basements, attics and crawlspaces up to 3,000 square feet.",
+   "acuityName": "Garage, Basement, Crawlspace and Attic Vacuuming and Clean-up"
   },
   "37636341": {
    "name": "4.0 Move Out Clean-Ups",
@@ -375,13 +405,17 @@
    "price": "895.00",
    "forms": [
     1149236
-   ]
+   ],
+   "description": "Using only organic cleaning products, our service includes two professional cleaners with EPA HEPA shoulder-pack vacuums who will also perform any mopping or wipe down necessary for 6.5 hours. The total cost is $895.00. If more time is necessary, the cost is $139.00 per hour thereafter for both cleaners.",
+   "acuityName": "4.0 Move Out Clean-Ups"
   },
   "40528316": {
    "name": "Mailbox and Post Installation",
    "minutes": 60,
    "price": "299.00",
-   "forms": []
+   "forms": [],
+   "description": "Our mailbox installation services have a charge of $299.00. Credit cards will be charged upon project completion or at the end of the day. Materials and expenses charged separately.",
+   "acuityName": "Mailbox and Post Installation"
   },
   "47065521": {
    "name": "Professional Carpenter - 2 hour minimum (TC)",
@@ -389,7 +423,9 @@
    "price": "395.00",
    "forms": [
     1149236
-   ]
+   ],
+   "description": "Our professional carpentry services have a minimum charge of two hours at $395.00, followed by an hourly rate of $149.00. Billing is done in half-hour increments, and your credit card is charged upon project completion or at the end of the day. Materials and expenses charged separately.",
+   "acuityName": "Professional Carpenter - 2 hour minimum (TC)"
   },
   "47065581": {
    "name": "Professional Carpenter - 2 hour minimum (TT)",
@@ -397,7 +433,9 @@
    "price": "349.00",
    "forms": [
     1149236
-   ]
+   ],
+   "description": "Our professional carpentry services have a minimum charge of two hours at $349.00, followed by an hourly rate of $149.00. Billing is done in half-hour increments, and your credit card is charged upon project completion or at the end of the day. Materials and expenses charged separately.",
+   "acuityName": "Professional Carpenter - 2 hour minimum (TT)"
   },
   "47065648": {
    "name": "Professional Craftsperson - 2 hours (TN)",
@@ -405,7 +443,9 @@
    "price": "349.00",
    "forms": [
     1149236
-   ]
+   ],
+   "description": "Our professional handyman services have a minimum charge of two hours at $349.00, followed by an hourly rate of $149.00. Billing is done in half-hour increments, and your credit card is charged upon project completion or at the end of the day. Materials and expenses charged separately.",
+   "acuityName": "Professional Craftsperson - 2 hours (TN)"
   },
   "47065690": {
    "name": "Professional Handyperson - 2 Hours (TC)",
@@ -413,7 +453,9 @@
    "price": "395.00",
    "forms": [
     1149236
-   ]
+   ],
+   "description": "Our local professional handyman services have a minimum charge of two hours at $395.00, followed by an hourly rate of $149.00. Billing is done in half-hour increments, and your credit card is charged upon project completion or at the end of the day. Materials and expenses charged separately.",
+   "acuityName": "Professional Handyperson - 2 Hours (TC)"
   },
   "47065734": {
    "name": "New Licensed Electrician (B)",
@@ -421,7 +463,9 @@
    "price": "349.00",
    "forms": [
     1149236
-   ]
+   ],
+   "description": "We charge a minimum of $349.00 for the first 2 hours and $149.00 per hour thereafter. This is in addition to any materials, expenses, etc. You will only be charged for the actual amount of time worked and we bill to the half hour. Your credit card will be charged once your electrician has finished for the day.",
+   "acuityName": "New Licensed Electrician (B)"
   },
   "49406395": {
    "name": "Professional Carpenter - 2 hour minimum (TLT)",
@@ -429,7 +473,9 @@
    "price": "349.00",
    "forms": [
     1149236
-   ]
+   ],
+   "description": "Our professional carpentry services have a minimum charge of two hours at $349.00, followed by an hourly rate of $149.00. Billing is done in half-hour increments, and your credit card is charged upon project completion or at the end of the day. Materials and expenses charged separately.",
+   "acuityName": "Professional Carpenter - 2 hour minimum (TLT)"
   },
   "49406417": {
    "name": "Professional Handyperson - 2 Hours (TT)",
@@ -437,7 +483,9 @@
    "price": "349.00",
    "forms": [
     1149236
-   ]
+   ],
+   "description": "Our professional handyman services have a minimum charge of two hours at $349.00, followed by an hourly rate of $149.00. Billing is done in half-hour increments, and your credit card is charged upon project completion or at the end of the day. Materials and expenses charged separately.",
+   "acuityName": "Professional Handyperson - 2 Hours (TT)"
   },
   "49406610": {
    "name": "Professional Handyman - 2 Hours (TLT)",
@@ -445,7 +493,9 @@
    "price": "349.00",
    "forms": [
     1149236
-   ]
+   ],
+   "description": "Our professional handyman services have a minimum charge of two hours at $349.00, followed by an hourly rate of $149.00. Billing is done in half-hour increments, and your credit card is charged upon project completion or at the end of the day. Materials and expenses charged separately.",
+   "acuityName": "Professional Handyman - 2 Hours (TLT)"
   },
   "55839414": {
    "name": "Chore Tasker",
@@ -453,7 +503,9 @@
    "price": "129.00",
    "forms": [
     1149236
-   ]
+   ],
+   "description": "Our chore taskers have a minimum charge of $99.00 for the first hour, followed by an hourly rate of $65. Billing is done in half-hour increments, and your credit card is charged upon project completion or at the end of the day. Materials and expenses charged separately.",
+   "acuityName": "Chore Tasker"
   },
   "56481505": {
    "name": "Chore Tasker (Copy)",
@@ -461,7 +513,9 @@
    "price": "129.00",
    "forms": [
     1149236
-   ]
+   ],
+   "description": "Our chore taskers have a minimum charge of $129.00 for the first hour, followed by an hourly rate of $65. Billing is done in half-hour increments, and your credit card is charged upon project completion or at the end of the day. Materials and expenses charged separately.",
+   "acuityName": "Chore Tasker (Copy)"
   },
   "58800997": {
    "name": "Chore Tasker",
@@ -469,7 +523,9 @@
    "price": "129.00",
    "forms": [
     1149236
-   ]
+   ],
+   "description": "Our chore taskers have a minimum charge of $129.00 for the first hour, followed by an hourly rate of $65. Billing is done in half-hour increments, and your credit card is charged upon project completion or at the end of the day. Materials and expenses charged separately.",
+   "acuityName": "Chore Tasker"
   },
   "58801012": {
    "name": "Chore Tasker",
@@ -477,13 +533,17 @@
    "price": "129.00",
    "forms": [
     1149236
-   ]
+   ],
+   "description": "Our chore taskers have a minimum charge of $129.00 for the first hour, followed by an hourly rate of $65. Billing is done in half-hour increments, and your credit card is charged upon project completion or at the end of the day. Materials and expenses charged separately.",
+   "acuityName": "Chore Tasker"
   },
   "62522379": {
    "name": "Mailbox and Post Installation",
    "minutes": 60,
    "price": "299.00",
-   "forms": []
+   "forms": [],
+   "description": "Our mailbox installation services have a charge of $299.00. Credit cards will be charged upon project completion or at the end of the day. Materials and expenses charged separately.",
+   "acuityName": "Mailbox and Post Installation"
   },
   "85083215": {
    "name": "Get Dwell’s Trustable Home Whole House Assessment $199.00",
@@ -491,7 +551,9 @@
    "price": "199.00",
    "forms": [
     2198804
-   ]
+   ],
+   "description": "A checkup for your home. A clear plan for what to do next.\n\nOne of our home maintenance professionals will walk through your home inside and out, identify small problems before they become costly repairs, and point out maintenance that’s easy to overlook.\n\nYou’ll receive a written report with recommended repairs and maintenance. We’ll review it with you so you know what needs attention now, what can wait, and how to plan for it around your budget and schedule.",
+   "acuityName": "Get Dwell’s Trustable Home Whole House Assessment  $199.00"
   },
   "85083903": {
    "name": "Get Dwell’s Trustable Home Whole House Assessment (Existing Get Dwell client $99.00)",
@@ -499,394 +561,688 @@
    "price": "99.00",
    "forms": [
     2198804
-   ]
+   ],
+   "description": "Preventative healthcare isn’t just good for you — it’s also good for your home.\nA regular home checkup by our professionals can identify small problems that when ignored can become major expenses down the road. Over the last 20 years, Get Dwell has helped clients enjoy their homes even more by keeping them maintained and healthy throughout the year, even during Chicago’s most extreme weather conditions.",
+   "acuityName": "Get Dwell’s Trustable Home Whole House Assessment (Existing Get Dwell client $99.00)"
+  },
+  "60424264": {
+   "name": "Wallpaper Estimate",
+   "minutes": 60,
+   "price": "0.00",
+   "forms": [],
+   "description": "Your free wallpaper assessment and estimate includes an on-site visit from a Get Dwell professional wallpaper expert.",
+   "acuityName": "Wallpaper Estimate"
+  },
+  "60425945": {
+   "name": "Masonry Estimate",
+   "minutes": 60,
+   "price": "0.00",
+   "forms": [],
+   "description": "Your masonry assessment and estimate includes an on-site visit from a Get Dwell professional masonry expert.",
+   "acuityName": "Masonry Estimate"
   }
  },
  "services": [
   {
+   "id": "s01",
    "category": "Remodeling",
    "service": "Kitchen Remodeling",
+   "pill": "Kitchen Remodeling",
+   "key": "Remodeling",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s02",
    "category": "Remodeling",
    "service": "Bathroom Remodeling",
+   "pill": "Bathroom Remodeling",
+   "key": "Bathroom Remodeling & Renovation",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s03",
    "category": "Remodeling",
    "service": "Basement Remodeling",
+   "pill": "Basement Remodeling",
+   "key": "Remodeling",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s04",
    "category": "Remodeling",
    "service": "Whole-Home Remodeling",
+   "pill": "Whole-Home Remodeling",
+   "key": "Remodeling",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s05",
    "category": "Carpentry",
    "service": "Carpentry Services",
+   "pill": "Carpentry Services",
+   "key": "Carpentry Services",
    "booksBy": "book",
    "kind": "carp",
-   "zips": "all"
+   "zips": "all",
+   "price": "$349 for the first 2 hours, then $149 an hour",
+   "priceChi": "$395 for the first 2 hours, then $149 an hour"
   },
   {
+   "id": "s06",
    "category": "Carpentry",
    "service": "Custom Cabinets & Built-ins",
+   "pill": "Custom Cabinets & Built-ins",
+   "key": "Carpentry: Custom Cabinets & Built-ins",
    "booksBy": "book",
    "kind": "carp",
-   "zips": "all"
+   "zips": "all",
+   "price": "$349 for the first 2 hours, then $149 an hour",
+   "priceChi": "$395 for the first 2 hours, then $149 an hour"
   },
   {
+   "id": "s07",
    "category": "Carpentry",
    "service": "Bi-fold Door Repair",
+   "pill": "Bi-fold Door Repair",
+   "key": "Bi-fold Door Repair",
    "booksBy": "book",
    "kind": "carp",
-   "zips": null
+   "zips": null,
+   "price": "$349 for the first 2 hours, then $149 an hour",
+   "priceChi": "$395 for the first 2 hours, then $149 an hour"
   },
   {
+   "id": "s08",
    "category": "Handyman",
    "service": "Handyman Services",
+   "pill": "Handyman Services",
+   "key": "Handyman Services",
    "booksBy": "book",
    "kind": "handy",
-   "zips": "all"
+   "zips": "all",
+   "price": "$349 for the first 2 hours, then $149 an hour",
+   "priceChi": "$395 for the first 2 hours, then $149 an hour"
   },
   {
+   "id": "s09",
    "category": "Handyman",
    "service": "Chore Taskers (Handyman Lite)",
+   "pill": "Chore Taskers (Handyman Lite)",
+   "key": "Chore Taskers (Handyman Lite)",
    "booksBy": "book",
    "kind": "chore",
-   "zips": "all"
+   "zips": "all",
+   "price": "$129 for the first hour, then $65 an hour",
+   "priceChi": ""
   },
   {
+   "id": "s10",
    "category": "Handyman",
    "service": "Drywall Repair",
+   "pill": "Drywall Repair",
+   "key": "Drywall Repair: Wall & Ceiling",
    "booksBy": "book",
    "kind": "handy",
-   "zips": "all"
+   "zips": "all",
+   "price": "$349 for the first 2 hours, then $149 an hour",
+   "priceChi": "$395 for the first 2 hours, then $149 an hour"
   },
   {
+   "id": "s11",
    "category": "Handyman",
    "service": "Grab Bar & Railing Installation",
+   "pill": "Grab Bar & Railing Installation",
+   "key": "Grab Bar & Railing Installation",
    "booksBy": "book",
    "kind": "handy",
-   "zips": "all"
+   "zips": "all",
+   "price": "$349 for the first 2 hours, then $149 an hour",
+   "priceChi": "$395 for the first 2 hours, then $149 an hour"
   },
   {
+   "id": "s12",
    "category": "Handyman",
    "service": "Junk Pickup",
+   "pill": "Junk Pickup",
+   "key": "Junk Pickup",
    "booksBy": "book",
    "kind": "chore",
-   "zips": "all"
+   "zips": "all",
+   "price": "$129 for the first hour, then $65 an hour",
+   "priceChi": ""
   },
   {
+   "id": "s13",
    "category": "Handyman",
    "service": "Move Out Cleanup",
+   "pill": "Move Out Cleanup",
+   "key": "Move Out Cleanup",
    "booksBy": "book",
    "kind": "move",
-   "zips": "all"
+   "zips": "all",
+   "price": "$895 for two cleaners",
+   "priceChi": ""
   },
   {
+   "id": "s14",
    "category": "Handyman",
    "service": "Attic Vacuum & Cleanup",
+   "pill": "Attic Vacuum & Cleanup",
+   "key": "Attic: Vacuum & Cleanup",
    "booksBy": "book",
    "kind": "attic",
-   "zips": "all"
+   "zips": "all",
+   "price": "$499 for two cleaners",
+   "priceChi": ""
   },
   {
+   "id": "s15",
    "category": "Handyman",
    "service": "Basement & Crawlspace Cleanup",
+   "pill": "Basement & Crawlspace Cleanup",
+   "key": "Basement & Crawlspace: Vacuum & Cleanup",
    "booksBy": "book",
    "kind": "base",
-   "zips": "northshore"
+   "zips": "northshore",
+   "price": "$499 for two cleaners, up to 3,000 sq ft",
+   "priceChi": ""
   },
   {
+   "id": "s16",
    "category": "Painting & Wallpaper",
    "service": "Painting",
+   "pill": "Painting",
+   "key": "Painting",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s17",
    "category": "Painting & Wallpaper",
    "service": "Wallpaper Installation",
+   "pill": "Wallpaper Installation",
+   "key": "Wallpaper Installation",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s18",
    "category": "Pressure Washing",
    "service": "Pressure Washing",
+   "pill": "Pressure Washing",
+   "key": "Pressure Washing",
    "booksBy": "book",
    "kind": "press",
-   "zips": "all"
+   "zips": "all",
+   "price": "Free estimate visit",
+   "priceChi": ""
   },
   {
+   "id": "s19",
    "category": "Pressure Washing",
    "service": "Window Washing",
+   "pill": "Window Washing",
+   "key": "Window Washing",
    "booksBy": "book",
    "kind": "winwash",
-   "zips": "all"
+   "zips": "all",
+   "price": "Free estimate visit",
+   "priceChi": ""
   },
   {
+   "id": "s20",
    "category": "Whole Home Assessment",
    "service": "Whole Home Assessment",
+   "pill": "Whole Home Assessment",
+   "key": "Get Dwell Whole Home Assessment",
    "booksBy": "book",
    "kind": "wha",
-   "zips": "all"
+   "zips": "all",
+   "price": "$199",
+   "priceChi": ""
   },
   {
+   "id": "s21",
    "category": "Whole Home Assessment",
    "service": "Roof Drone Video & Assessment",
+   "pill": "Roof Drone Video & Assessment",
+   "key": "Roof: Drone Video & Assessment",
    "booksBy": "book",
    "kind": "drone",
-   "zips": "all"
+   "zips": "all",
+   "price": "$99",
+   "priceChi": ""
   },
   {
+   "id": "s22",
    "category": "Whole Home Assessment",
    "service": "Attic Assessment",
+   "pill": "Attic Assessment",
+   "key": "Attic Assessment",
    "booksBy": "book",
    "kind": "atticA",
-   "zips": "all"
+   "zips": "all",
+   "price": "Free estimate visit",
+   "priceChi": ""
   },
   {
+   "id": "s23",
    "category": "Whole Home Assessment",
    "service": "Electrical Safety Assessment",
+   "pill": "Electrical Safety Assessment",
+   "key": "Electrical Safety Assessment",
    "booksBy": "book",
    "kind": "elec",
-   "zips": "all"
+   "zips": "all",
+   "price": "$349 for the first 2 hours, then $149 an hour",
+   "priceChi": ""
   },
   {
+   "id": "s24",
    "category": "Doors & Windows",
    "service": "Door & Window Installation",
+   "pill": "Door & Window Installation",
+   "key": "Door & Window Installation",
    "booksBy": "book",
    "kind": "doors",
-   "zips": "all"
+   "zips": "all",
+   "price": "From $68 an hour",
+   "priceChi": ""
   },
   {
+   "id": "s25",
    "category": "Doors & Windows",
    "service": "Bi-fold Door Repair",
+   "pill": "Bi-fold Door Repair",
+   "key": "Bi-fold Door Repair",
    "booksBy": "book",
    "kind": "carp",
-   "zips": null
+   "zips": null,
+   "price": "$349 for the first 2 hours, then $149 an hour",
+   "priceChi": "$395 for the first 2 hours, then $149 an hour"
   },
   {
+   "id": "s26",
    "category": "Doors & Windows",
    "service": "Shutter Repair or Replacement",
+   "pill": "Shutter Repair or Replacement",
+   "key": "Shutter Repair or Replacement",
    "booksBy": "book",
    "kind": "doors",
-   "zips": "all"
+   "zips": "all",
+   "price": "From $68 an hour",
+   "priceChi": ""
   },
   {
+   "id": "s27",
    "category": "Electrical",
    "service": "Electrical Services",
+   "pill": "Electrical Services",
+   "key": "Electrical Services",
    "booksBy": "book",
    "kind": "elec",
-   "zips": "all"
+   "zips": "all",
+   "price": "$349 for the first 2 hours, then $149 an hour",
+   "priceChi": ""
   },
   {
+   "id": "s28",
    "category": "Electrical",
    "service": "Electrical Safety Assessment",
+   "pill": "Electrical Safety Assessment",
+   "key": "Electrical Safety Assessment",
    "booksBy": "book",
    "kind": "elec",
-   "zips": "all"
+   "zips": "all",
+   "price": "$349 for the first 2 hours, then $149 an hour",
+   "priceChi": ""
   },
   {
+   "id": "s29",
    "category": "Electrical",
    "service": "Car Charging Station Installation",
+   "pill": "Car Charging Station Installation",
+   "key": "Car Charging Station Installation",
    "booksBy": "book",
    "kind": "ev",
-   "zips": "all"
+   "zips": "all",
+   "price": "$99 for the on-site estimate",
+   "priceChi": ""
   },
   {
+   "id": "s30",
    "category": "Electrical",
    "service": "Home Backup Generator Installation",
+   "pill": "Home Backup Generator Installation",
+   "key": "Home Backup Generator Installation",
    "booksBy": "book",
    "kind": "gen",
-   "zips": "all"
+   "zips": "all",
+   "price": "$149 for the on-site estimate",
+   "priceChi": ""
   },
   {
+   "id": "s31",
    "category": "Plumbing",
    "service": "Plumbing Repair",
+   "pill": "Plumbing Repair",
+   "key": "Plumbing Repair",
    "booksBy": "book",
    "kind": "plumb",
-   "zips": "all"
+   "zips": "all",
+   "price": "From $224 an hour",
+   "priceChi": ""
   },
   {
+   "id": "s32",
    "category": "Plumbing",
    "service": "Sump Pump & Backup System",
+   "pill": "Sump Pump & Backup System",
+   "key": "Basement: Sump Pump & Backup System",
    "booksBy": "book",
    "kind": "plumb",
-   "zips": "all"
+   "zips": "all",
+   "price": "From $224 an hour",
+   "priceChi": ""
   },
   {
+   "id": "s33",
    "category": "Siding & Exteriors",
    "service": "Home Exterior & Siding Repair",
+   "pill": "Home Exterior & Siding Repair",
+   "key": "Home Exterior Repair & Siding Repair",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s34",
    "category": "Roofing",
    "service": "Roof Repair",
+   "pill": "Roof Repair",
+   "key": "Roof Repair",
    "booksBy": "request",
    "kind": null,
-   "zips": null
+   "zips": null,
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s35",
    "category": "Roofing",
    "service": "Roof Replacement",
+   "pill": "Roof Replacement",
+   "key": "Roof Replacement",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s36",
    "category": "Roofing",
    "service": "Skylight Installation",
+   "pill": "Skylight Installation",
+   "key": "Skylight Installation",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s37",
    "category": "Gutters & Downspouts",
    "service": "Gutter & Downspout Repair",
+   "pill": "Gutter & Downspout Repair",
+   "key": "Gutter & Downspout Repair",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s38",
    "category": "Gutters & Downspouts",
    "service": "Gutter Guard Installation",
+   "pill": "Gutter Guard Installation",
+   "key": "Gutter Guard Installation",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s39",
    "category": "Window Wells",
    "service": "Window Well Cover Installation",
+   "pill": "Window Well Cover Installation",
+   "key": "Window Well Cover Installation",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s40",
    "category": "Air Duct Cleaning",
    "service": "Air Duct Cleaning",
+   "pill": "Air Duct Cleaning",
+   "key": "Air Duct Cleaning",
    "booksBy": "book",
    "kind": "duct",
-   "zips": "all"
+   "zips": "all",
+   "price": "Free estimate visit",
+   "priceChi": ""
   },
   {
+   "id": "s41",
    "category": "Insulation",
    "service": "Attic Insulation",
+   "pill": "Attic Insulation",
+   "key": "Attic: Insulation Installation",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s42",
    "category": "Tile",
    "service": "Backsplash Installation",
+   "pill": "Backsplash Installation",
+   "key": "Backsplash Installation",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s43",
    "category": "Tile",
    "service": "Tile Installation & Repair",
+   "pill": "Tile Installation & Repair",
+   "key": "Tile Installation & Repair",
    "booksBy": "request",
    "kind": null,
-   "zips": null
+   "zips": null,
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s44",
    "category": "Masonry & Tuckpointing",
    "service": "Masonry Repair",
+   "pill": "Masonry Repair",
+   "key": "Masonry Repair",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s45",
    "category": "Masonry & Tuckpointing",
    "service": "Tuckpointing",
+   "pill": "Tuckpointing",
+   "key": "Masonry Repair",
    "booksBy": "request",
    "kind": null,
-   "zips": null
+   "zips": null,
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s46",
    "category": "Masonry & Tuckpointing",
    "service": "Chimney Repair",
+   "pill": "Chimney Repair",
+   "key": "Chimney Repair",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s47",
    "category": "Deck",
    "service": "Deck Repair & Refresh",
+   "pill": "Deck Repair & Refresh",
+   "key": "Deck Repair & Refresh",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s48",
    "category": "Fences & Gates",
    "service": "Fence & Gate Repair",
+   "pill": "Fence & Gate Repair",
+   "key": "Fence & Gate Repair",
    "booksBy": "book",
    "kind": "fence",
-   "zips": "all"
+   "zips": "all",
+   "price": "From $68 an hour",
+   "priceChi": ""
   },
   {
+   "id": "s49",
    "category": "Fences & Gates",
    "service": "New Fences & Dog Runs",
+   "pill": "New Fences & Dog Runs",
+   "key": "Fences, Enclosures & Dog Run Installation",
    "booksBy": "book",
    "kind": "fence",
-   "zips": "all"
+   "zips": "all",
+   "price": "From $68 an hour",
+   "priceChi": ""
   },
   {
+   "id": "s50",
    "category": "Mailboxes & Posts",
    "service": "Mailbox & Post Replacement",
+   "pill": "Mailbox & Post Replacement",
+   "key": "Mailbox & Post",
    "booksBy": "book",
    "kind": "mail",
-   "zips": "all"
+   "zips": "all",
+   "price": "$299, labor and materials included",
+   "priceChi": ""
   },
   {
+   "id": "s51",
    "category": "Mailboxes & Posts",
    "service": "New Mailbox & Post Installation",
+   "pill": "New Mailbox & Post Installation",
+   "key": "Mailbox & Post",
    "booksBy": "book",
    "kind": "mailnew",
-   "zips": "all"
+   "zips": "all",
+   "price": "$299, labor and materials included",
+   "priceChi": ""
   },
   {
+   "id": "s52",
    "category": "Waterproofing",
    "service": "Basement Waterproofing",
+   "pill": "Basement Waterproofing",
+   "key": "Basement Waterproofing",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s53",
    "category": "Waterproofing",
    "service": "Window Well Cover Installation",
+   "pill": "Window Well Cover Installation",
+   "key": "Window Well Cover Installation",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s54",
    "category": "Mold & Asbestos",
    "service": "Mold Cleanup & Remediation",
+   "pill": "Mold Cleanup & Remediation",
+   "key": "Mold Cleanup & Remediation",
    "booksBy": "request",
    "kind": null,
-   "zips": "all"
+   "zips": "all",
+   "price": "",
+   "priceChi": ""
   },
   {
+   "id": "s55",
    "category": "Mold & Asbestos",
    "service": "Asbestos Removal",
+   "pill": "Asbestos Removal",
+   "key": "Asbestos Removal",
    "booksBy": "request",
    "kind": null,
-   "zips": null
+   "zips": null,
+   "price": "",
+   "priceChi": ""
   }
- ]
+ ],
+ "typesFrom": "Acuity public scheduling pages, read Dec 28 2026"
 }

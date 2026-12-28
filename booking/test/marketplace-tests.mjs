@@ -22,6 +22,7 @@ const acuity = http.createServer(async (req, res) => {
   acuityCalls.push(call);
   const send = (s, o) => { res.writeHead(s, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(o)); };
   if (req.headers.authorization !== 'Basic ' + Buffer.from('111:secret').toString('base64')) return send(401, { message: 'Unauthorized' });
+  if (url.pathname === '/api/v1/appointment-types') return send(200, [{ id: 47065648, name: 'Professional Craftsperson - 2 hours (TN)', price: '349.00', duration: 120, description: 'Fresh from Acuity: two-hour minimum.', formIDs: [1149236] }, { id: 99999, name: 'Unused type', price: '1.00', duration: 30, description: 'x' }]);
   if (url.pathname === '/api/v1/availability/dates') return send(200, [{ date: '2026-12-22' }, { date: '2026-12-23' }]);
   if (url.pathname === '/api/v1/availability/times') return send(200, [{ time: '2026-12-22T08:00:00-0600', slotsAvailable: 1 }, { time: '2026-12-22T10:00:00-0600', slotsAvailable: 1 }]);
   if (url.pathname === '/api/v1/appointments' && req.method === 'POST') {
@@ -117,6 +118,11 @@ try {
   await check('Chicago zips use the Chicago Handyman type, Glenview its own', async () => {
     await get('/api/mkt/times?kind=handy&zip=60614&date=2026-12-22'); assert.equal(acuityCalls.at(-1).query.appointmentTypeID, '47065690');
     await get('/api/mkt/times?kind=handy&zip=60025&date=2026-12-22'); assert.equal(acuityCalls.at(-1).query.appointmentTypeID, '49406610');
+  });
+  await check('appointment type descriptions come from Acuity and only for types in use', async () => {
+    let r; for (let n = 0; n < 20; n++) { r = await get('/api/mkt/types'); if (r.body['47065648'] && /Fresh/.test(r.body['47065648'].description)) break; await new Promise((ok) => setTimeout(ok, 50)); }
+    assert.equal(r.body['47065648'].description, 'Fresh from Acuity: two-hour minimum.');
+    assert.ok(!r.body['99999']); assert.ok(r.body['37636341'] && r.body['37636341'].description.length > 20);
   });
   await check('times come back from Acuity', async () => {
     const r = await get('/api/mkt/times?kind=elec&zip=60091&date=2026-12-22');

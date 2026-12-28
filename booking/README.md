@@ -88,7 +88,9 @@ The same server also runs the marketplace at `https://YOUR-BOOKING-ADDRESS/marke
 
 **Charging after the job:** in Stripe, open the customer (search by email) and create a payment or invoice. The saved card is the default. Acuity will show the appointment as unpaid, because Acuity's API can't record a payment taken in Stripe.
 
-**Services with no Acuity appointment type yet** (pressure washing, window washing, doors & windows, plumbing, air ducts, fences, roof drone video, attic assessment) go to the request form on the live site. Areas with no type for a kind of visit (Handyman and Carpenter in Greater than 40 min, Chore Tasker in 20-40 min) say "can't be booked online in your area yet" with a button to the request form. The preview (no server) shows every path with sample times so the whole list can be reviewed, and has a "Present all services" tour.
+**Descriptions.** Each appointment type's pricing blurb comes from Acuity. The server reads it from the Acuity API at startup (`GET /appointment-types`) and serves it, with name, price and minutes, at `/api/mkt/types`, so the page shows Acuity's current text under the price. `config/services.json` keeps a copy for the preview. A description changed in the services review is saved as the service's `desc` and overrides Acuity's text on the booking site only; Acuity itself is not changed.
+
+**Services with no Acuity appointment type yet** (pressure washing, window washing, doors & windows, plumbing, air ducts, fences, roof drone video, attic assessment) go to the contact form on the live site (the same Jobber form as getdwell.com/contact). Areas with no type for a kind of visit (Handyman and Carpenter in Greater than 40 min, Chore Tasker in 20-40 min) say "can't be booked online in your area yet" with a button to the request form. The preview (no server) shows every path with sample times so the whole list can be reviewed, and has a "Present all services" tour.
 
 To turn a service on: create its type in Acuity, then either add it to `config/services.json` and redeploy, or set `ACUITY_KIND_TYPES` on Render without a code change, for example `{"plumb": 12345, "handy": {"gt40": 67890}}`. Area keys: northshore, chicagoland, lt20, m20to40, gt40.
 
@@ -106,6 +108,17 @@ To turn a service on: create its type in Acuity, then either add it to `config/s
   - the staff note is on the appointment
   - the card shows under the Stripe customer
 
+## Applying the services review
+
+The services review page (one screen per service, used in meetings) saves each edit: name, book online or contact form, price, Chicagoland price, areas, Acuity type IDs (one per area, or one for all), a new type's name, description, a Keep/Change/Drop verdict and notes. Nothing changes until someone asks for the edits to be applied. Then:
+
+1. Export the review's saved edits (collection `edits`) to `edits.json`.
+2. Run `node tools/apply-review.mjs edits.json --write`. It reads the sheet's current rows from `config/sheet-rows.json` (or `SHEET_ROWS`), updates `config/services.json`, rewrites `config/sheet-rows.json` as the sheet's columns A to I in review order, and prints a report. A service that shared a visit type with others and gets its own Acuity ID or new type becomes its own kind (`k_<id>`). A Drop verdict is reported, not applied.
+3. Copy `config/sheet-rows.json` into the Marketplace services sheet (rows 2 to 56). Review notes are added to the Notes column.
+4. Rebuild the marketplace page and the review page, run `npm test`, push, and Render redeploys the test server.
+
+Applying never changes getdwell.com or Acuity. Acuity's prices are what customers are charged, so a price change in the review should also be made on the Acuity type.
+
 ## Preview mode
 If the page can't reach the server, for example when opened straight from GitHub, it shows sample times and a "Preview mode" note, and nothing is booked or sent. If the server runs without Acuity settings, the page still shows sample times, but bookings create Jobber requests. That way you can test Jobber first.
 
@@ -121,6 +134,8 @@ This runs the real server against stand-in Acuity and Jobber servers. It covers:
 - a time taken in the meantime
 - Jobber errors and spam
 - the admin pages and rate limits
+- the marketplace: the right Acuity type for each of the 5 areas, refusals, descriptions from Acuity
+- applying review edits to the master list and the sheet rows
 
 ## Good to know
 - The Acuity appointment holds the time on your calendar. The Jobber request does not schedule a Jobber assessment yet. That can be added once `/jobber/check` confirms the assessment fields for your Jobber API version.

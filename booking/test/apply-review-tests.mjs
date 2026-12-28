@@ -1,0 +1,55 @@
+// Applying the services review's edits to the master list.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { applyReview, sheetRows } from '../tools/apply-review.mjs';
+
+const master = JSON.parse(readFileSync(new URL('../config/services.json', import.meta.url), 'utf8'));
+const byId = (M, id) => M.services.find((s) => s.id === id);
+let passed = 0;
+const check = (name, fn) => { fn(); passed++; console.log('  ok', name); };
+
+check('nothing changes without edits', () => {
+  const { master: M, report } = applyReview(master, {});
+  assert.deepEqual(M, master); assert.equal(report.length, 0);
+  const rows = sheetRows(M); assert.equal(rows.length, 55);
+  assert.deepEqual(rows[7].slice(0, 5), ['Handyman', 'Handyman Services', 'Book online', 'Professional Craftsperson - 2 hours (TN) (one per area)', 'Northshore 47065648 · Chicagoland 47065690 · Less than 20 min 49406610 · 20-40 min 49406417']);
+  assert.equal(rows[0][2], 'Contact form'); assert.match(rows[7][8], /two hours at \$349/);
+});
+
+check('the main service of a kind changes that kind: a Greater than 40 min handyman type, a new price', () => {
+  const { master: M } = applyReview(master, { s08: { ids: { gt40: '71234567' }, price: '$325 for the first 2 hours, then $139 an hour', verdict: 'change', note: 'Try $325' } });
+  assert.equal(M.kinds.handy.types.gt40, 71234567); assert.equal(M.kinds.handy.types.northshore, 47065648);
+  assert.equal(byId(M, 's08').price, '$325 for the first 2 hours, then $139 an hour');
+  assert.equal(byId(M, 's10').kind, 'handy'); // Drywall still books a Handyman visit
+  assert.match(sheetRows(M, { s08: { verdict: 'change', note: 'Try $325' } })[7][7], /Review: Change\. Try \$325/);
+});
+
+check('a service that shares a kind gets its own before its type changes', () => {
+  const { master: M, report } = applyReview(master, { s10: { ids: { all: '72000001' }, typeName: 'Drywall Repair - 2 hours', name: 'Drywall & Plaster Repair' } });
+  const s = byId(M, 's10');
+  assert.equal(s.kind, 'k_s10'); assert.equal(M.kinds.k_s10.type, 72000001); assert.equal(M.kinds.k_s10.label, 'Drywall & Plaster Repair');
+  assert.equal(M.kinds.handy.types.northshore, 47065648); assert.equal(byId(M, 's08').kind, 'handy');
+  assert.equal(M.types['72000001'].name, 'Drywall Repair - 2 hours');
+  assert.ok(report[0].changes.some((c) => c.startsWith('own kind')));
+});
+
+check('areas, contact form switch, description and drop', () => {
+  const { master: M, report } = applyReview(master, {
+    s32: { how: 'request' },
+    s16: { areas: ['northshore', 'chicagoland'], desc: 'Interior and exterior painting.' },
+    s55: { verdict: 'drop' },
+    s09: { areas: ['northshore', 'chicagoland', 'lt20'] },
+  });
+  assert.equal(byId(M, 's32').booksBy, 'request');
+  assert.deepEqual(byId(M, 's16').zips, ['northshore', 'chicagoland']); assert.equal(byId(M, 's16').desc, 'Interior and exterior painting.');
+  assert.deepEqual(M.kinds.chore.areas, ['northshore', 'chicagoland', 'lt20']);
+  assert.ok(report.find((r) => r.id === 's55').drop); assert.equal(byId(M, 's55').booksBy, 'request');
+  const rows = sheetRows(M); assert.equal(rows[31][2], 'Contact form'); assert.equal(rows[15][5], 'Northshore, Chicagoland'); assert.equal(rows[15][8], 'Interior and exterior painting.');
+});
+
+check('a contact-form service switched to book online with a type books through a kind of its own', () => {
+  const { master: M } = applyReview(master, { s16: { how: 'book', ids: { all: '73000001' } } });
+  const s = byId(M, 's16'); assert.equal(s.booksBy, 'book'); assert.equal(s.kind, 'k_s16'); assert.equal(M.kinds.k_s16.type, 73000001);
+});
+
+console.log(`${passed} apply-review checks passed`);

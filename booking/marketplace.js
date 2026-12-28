@@ -41,6 +41,7 @@ export function createMarketplace({ HERE, env, acuity, json, send, readBody, cle
     if (ACUITY) {
       try { const me = await acuity('/me'); log(`Marketplace: Acuity connected (account ${me.id}${me.timezone ? ', ' + me.timezone : ''}).`); }
       catch (e) { log(`Marketplace: Acuity check failed (${e.status || ''} ${e.message}). Check ACUITY_USER_ID and ACUITY_API_KEY.`); }
+      await refreshTypes();
     } else log('Marketplace: Acuity keys missing (ACUITY_USER_ID, ACUITY_API_KEY).');
     if (STRIPE.secret) {
       try { const a = await stripe('/v1/account'); log(`Marketplace: Stripe connected (account ${a.id}, ${mode(STRIPE.secret)} mode).`); }
@@ -49,6 +50,30 @@ export function createMarketplace({ HERE, env, acuity, json, send, readBody, cle
       else if (mode(STRIPE.pk) !== mode(STRIPE.secret)) log(`Marketplace: Stripe keys don't match: secret key is ${mode(STRIPE.secret)}, publishable key is ${mode(STRIPE.pk)}.`);
     } else log('Marketplace: Stripe secret key missing.');
   }, 0);
+
+  // Appointment types' names, prices, lengths and descriptions, straight from Acuity, so the booking page
+  // shows Acuity's current copy (a description changed in the services review still wins on the page).
+  async function refreshTypes() {
+    if (!ACUITY) return;
+    try {
+      const list = await acuity('/appointment-types');
+      let n = 0;
+      for (const t of Array.isArray(list) ? list : []) {
+        const cur = MASTER.types[String(t.id)];
+        if (!cur && !usedTypeIds().has(Number(t.id))) continue;
+        MASTER.types[String(t.id)] = { ...(cur || { forms: [] }), name: t.name, acuityName: t.name, price: String(t.price ?? (cur && cur.price) ?? '0'),
+          minutes: Number(t.duration) || (cur && cur.minutes) || 60, description: String(t.description || '').replace(/[ \t]+/g, ' ').trim(),
+          forms: Array.isArray(t.formIDs) && t.formIDs.length ? t.formIDs : (cur && cur.forms) || [], fromAcuity: true };
+        n++;
+      }
+      log(`Marketplace: read ${n} appointment types from Acuity.`);
+    } catch (e) { log(`Marketplace: could not read appointment types from Acuity (${e.message}); using the saved copy.`); }
+  }
+  function usedTypeIds() {
+    const ids = new Set();
+    for (const k of Object.values(KINDS)) { if (k.type) ids.add(Number(k.type)); for (const t of Object.values(k.types || {})) if (t) ids.add(Number(t)); }
+    return ids;
+  }
 
   function safeJson(t, f) { if (!t) return f; try { return JSON.parse(t); } catch { log('ACUITY_KIND_TYPES is not valid JSON, ignoring it'); return f; } }
   function areaOf(zip) { for (const [a, v] of Object.entries(MASTER.areas)) if (v.zips.includes(zip)) return a; return null; }
@@ -124,6 +149,11 @@ export function createMarketplace({ HERE, env, acuity, json, send, readBody, cle
     }
     if (!p.startsWith('/api/mkt/')) return false;
 
+    if (p === '/api/mkt/types') {
+      const ids = usedTypeIds(), out = {};
+      for (const id of ids) { const t = MASTER.types[String(id)]; if (t) out[id] = { name: t.name, price: t.price, minutes: t.minutes, description: t.description || '' }; }
+      json(res, 200, out); return true;
+    }
     if (p === '/api/mkt/config') { json(res, 200, { acuity: ACUITY, card: STRIPE_ON, stripeKey: STRIPE_ON ? STRIPE.pk : '' }); return true; }
 
     if (p === '/api/mkt/dates' && req.method === 'GET') {
