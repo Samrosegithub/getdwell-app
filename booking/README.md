@@ -110,11 +110,22 @@ To turn a service on: create its type in Acuity, then either add it to `config/s
 
 ## Applying the services review
 
-The services review page (one screen per service, used in meetings) saves each edit: name, book online or contact form, price, Chicagoland price, areas, Acuity type IDs (one per area, or one for all), a new type's name, description, a Keep/Change/Drop verdict and notes. Nothing changes until someone asks for the edits to be applied. Then:
+The services review page (one screen per service, used in meetings) saves each edit: name, book online or contact form, price, Chicagoland price, areas, Acuity type IDs (one per area, or one for all), a new type's name, description, what's included and not included, a Keep/Change/Drop verdict, notes, and follow-ups with an owner and due date.
+
+It also helps run the meeting:
+- **Filters** jump to the services that need a decision: no Acuity type (or a gap in one area), no zip codes, listed under two categories, or a price/hours mismatch. Back and Next then move only through that set.
+- **Mismatch warnings** compare each Acuity type's description, price and length with what the review shows (for example a description that says $99 on a type that charges $129).
+- **Listed twice:** a service under two categories shares its edits; the verdict, notes and follow-ups stay per listing.
+- **getdwell.com today vs. after this review**, from the website's service list, including links to Acuity types that no longer exist.
+- **Market prices** from public cost guides (Chicago where available), with the source linked.
+- **Booking counts** from Acuity for the last 12 months, when they have been loaded (totals per appointment type only).
+- **Present:** a second window (a TV) in present mode hides the edit fields and follows the laptop's window, in the same browser or on another device.
+
+Nothing changes until someone asks for the edits to be applied. Then:
 
 1. Export the review's saved edits (collection `edits`) to `edits.json`.
 2. Run `node tools/apply-review.mjs edits.json --write`. It reads the sheet's current rows from `config/sheet-rows.json` (or `SHEET_ROWS`), updates `config/services.json`, rewrites `config/sheet-rows.json` as the sheet's columns A to I in review order, and prints a report. A service that shared a visit type with others and gets its own Acuity ID or new type becomes its own kind (`k_<id>`). A Drop verdict is reported, not applied.
-3. Copy `config/sheet-rows.json` into the Marketplace services sheet (rows 2 to 56). Review notes are added to the Notes column.
+3. Copy `config/sheet-rows.json` into the Marketplace services sheet (rows 2 to 56). Review notes, open follow-ups and what's included are added to the Notes column. What's included / not included also go into `config/services.json`, and the booking page shows them under the description (the visit's main service on the booking screen, each service on the contact screen).
 4. Rebuild the marketplace page and the review page, run `npm test`, push, and Render redeploys the test server.
 
 Applying never changes getdwell.com or Acuity. Acuity's prices are what customers are charged, so a price change in the review should also be made on the Acuity type.

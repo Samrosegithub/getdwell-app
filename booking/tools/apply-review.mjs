@@ -2,7 +2,7 @@
 //
 //   node tools/apply-review.mjs <edits.json> [--write]
 //
-// edits.json is what the review page saved: { "s08": { name, how, price, priceChi, areas, ids, typeName, desc, verdict, note }, ... }
+// edits.json is what the review page saved: { "s08": { name, how, price, priceChi, areas, ids, typeName, desc, included, excluded, verdict, note, tasks }, ... }
 // Without --write it prints what would change. With --write it saves config/services.json and
 // config/sheet-rows.json (the services sheet's rows, Category to Description, in sheet order) for the sheet update.
 // A description edited in the review replaces the Acuity description on the booking site (not in Acuity itself).
@@ -12,7 +12,8 @@
 // - ids: { area: typeId } for visits with one Acuity type per area, or { all: typeId }.
 // - A service that shares its kind of visit with others (Drywall books a Handyman visit) gets a kind of its
 //   own, copied from the shared one, before its areas, Acuity type or price change, so the others stay as they were.
-// - Verdicts and notes go to the sheet's Notes column. A "drop" verdict is reported, never applied on its own.
+// - What's included / not included (one item per line) go into the master list, so the booking site can show them.
+// - Verdicts, notes and open follow-ups (who, due date) go to the sheet's Notes column. A "drop" verdict is reported, never applied on its own.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -62,6 +63,15 @@ export function applyReview(master, edits) {
     if (e.price !== undefined && e.price !== s.price) { changes.push(`price: ${s.price || '(none)'} -> ${e.price || '(none)'}`); s.price = e.price; }
     if (e.priceChi !== undefined && e.priceChi !== s.priceChi) { changes.push(`Chicagoland price: ${s.priceChi || '(none)'} -> ${e.priceChi || '(none)'}`); s.priceChi = e.priceChi; }
     if (e.desc !== undefined && e.desc !== (s.desc || '')) { changes.push('description: ' + (e.desc ? 'changed' : 'back to the Acuity description')); if (e.desc) s.desc = e.desc; else delete s.desc; }
+    const list = t => String(t || '').split('\n').map(x => x.trim()).filter(Boolean);
+    for (const [f, label] of [['included', 'what’s included'], ['excluded', 'not included']]) {
+      if (e[f] === undefined) continue;
+      const v = list(e[f]);
+      if (JSON.stringify(v) === JSON.stringify(s[f] || [])) continue;
+      changes.push(`${label}: ${v.length ? v.join('; ') : 'cleared'}`);
+      if (v.length) s[f] = v; else delete s[f];
+    }
+    for (const t of (e.tasks || []).filter(t => (t.t || '').trim())) changes.push(`follow-up${t.done ? ' (done)' : ''}: ${t.t}${t.who ? ' - ' + t.who : ''}${t.due ? ' - due ' + t.due : ''}`);
     if (e.verdict) changes.push(`verdict: ${e.verdict}`);
     if (e.note) changes.push(`note: ${e.note}`);
     report.push({ id: s.id, service: s.service, changes, drop: e.verdict === 'drop' });
@@ -103,7 +113,9 @@ export function sheetRows(M, edits = {}, oldRows = []) {
     }
     const zips = s.zips === 'all' ? `All 5 areas (${total} zips)` : Array.isArray(s.zips) ? s.zips.map((a) => AL[a]).join(', ') : s.zips ? `${AL[s.zips]} only (${M.areas[s.zips].zips.length} zips)` : null;
     const e = edits[s.id] || {};
-    const review = [e.verdict ? `Review: ${e.verdict[0].toUpperCase() + e.verdict.slice(1)}.` : '', e.note || ''].filter(Boolean).join(' ');
+    const todo = (e.tasks || []).filter(t => (t.t || '').trim() && !t.done).map(t => `To do: ${t.t.trim()}${t.who || t.due ? ' (' + [t.who, t.due].filter(Boolean).join(', ') + ')' : ''}.`).join(' ');
+    const inc = [(s.included || []).length ? `Included: ${s.included.join('; ')}.` : '', (s.excluded || []).length ? `Not included: ${s.excluded.join('; ')}.` : ''].filter(Boolean).join(' ');
+    const review = [e.verdict ? `Review: ${e.verdict[0].toUpperCase() + e.verdict.slice(1)}.` : '', e.note || '', todo, inc].filter(Boolean).join(' ');
     let notes = old[7] || null;
     if (review) notes = notes && !notes.includes(review) ? `${notes} | ${review}` : review;
     return [s.category, s.service, s.booksBy === 'book' ? 'Book online' : 'Contact form', d, id, zips, old[6] || null, notes, (s.booksBy === 'book' && descOf(M, s)) || s.desc || null];

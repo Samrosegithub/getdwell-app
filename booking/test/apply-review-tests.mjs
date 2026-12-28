@@ -52,4 +52,22 @@ check('a contact-form service switched to book online with a type books through 
   const s = byId(M, 's16'); assert.equal(s.booksBy, 'book'); assert.equal(s.kind, 'k_s16'); assert.equal(M.kinds.k_s16.type, 73000001);
 });
 
+check('what is included goes to the master list; follow-ups go to the sheet notes, done ones left out', () => {
+  const edits = {
+    s08: { included: 'Up to 2 hours of work\n All tools \n', excluded: 'Materials', tasks: [{ t: 'Add a Greater than 40 min type', who: 'Sam', due: '2027-01-08', done: false }, { t: 'Old item', done: true }] },
+    s07: { included: 'Adjust the track', verdict: 'change' },
+    s25: { included: 'Adjust the track' },
+  };
+  const { master: M, report } = applyReview(master, edits);
+  assert.deepEqual(byId(M, 's08').included, ['Up to 2 hours of work', 'All tools']); assert.deepEqual(byId(M, 's08').excluded, ['Materials']);
+  assert.deepEqual(byId(M, 's25').included, ['Adjust the track']);
+  assert.ok(report.find((r) => r.id === 's08').changes.some((c) => c.includes('follow-up: Add a Greater than 40 min type - Sam - due 2027-01-08')));
+  const rows = sheetRows(M, edits);
+  assert.ok(rows[7][7].includes('To do: Add a Greater than 40 min type (Sam, 2027-01-08).'));
+  assert.ok(!rows[7][7].includes('Old item'));
+  assert.ok(rows[7][7].includes('Included: Up to 2 hours of work; All tools.') && rows[7][7].includes('Not included: Materials.'));
+  const again = applyReview(M, { s08: { included: '' } }).master;
+  assert.equal(byId(again, 's08').included, undefined);
+});
+
 console.log(`${passed} apply-review checks passed`);
