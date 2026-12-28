@@ -470,7 +470,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
             <template v-if="v.rqHasSvc"><p class="rqsvc">You’re asking about: <strong>{{ v.rqSvc }}</strong></p></template>
           </div>
           <div class="rqinner" style="flex: 1 1 100%; background: #FFFFFF; border-radius: 18px; padding: 24px; box-sizing: border-box">
-            <template v-if="v.rqJobber"><div class="jbwrap"><div id="f6843a27-a5d8-48bd-a2f8-ee6c63d23141"></div></div></template>
+            <template v-if="v.rqJobber"><div class="jbwrap"><div id="f6843a27-a5d8-48bd-a2f8-ee6c63d23141"></div></div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 12px"><span style="font-size: 17px; color: #5E5D60">Sent your request? Need something else done too?</span><button type="button" class="btn btn-sun" @click="v.nextSvc">Schedule your next service</button></div></template>
             <template v-if="v.rqOpenP">
               <div style="display: flex; flex-direction: column; gap: 18px">
                 <h3 style="margin: 0; font-size: 22px; font-weight: 900">Contact details</h3>
@@ -505,7 +505,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
                 <h3 style="margin: 0; font-size: 26px; font-weight: 900">Thanks, {{ v.rq.first }}! We got your request.</h3>
                 <p style="margin: 0; font-size: 19px">A Get Dwell Project Manager will get back to you soon.</p>
                 <p style="margin: 0; font-size: 16px; color: #5E5D60">This is a preview, so nothing was sent. The live form on getdwell.com sends your request to Get Dwell.</p>
-                <button type="button" class="btn-out" @click="v.rqReset">Start a new request</button>
+                <button type="button" class="btn btn-sun" @click="v.nextSvc">Schedule your next service</button>
               </div>
             </template>
           </div>
@@ -521,7 +521,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
       <div style="width: 104px; height: 104px; border-radius: 50%; background: #E4F5EA; display: flex; align-items: center; justify-content: center"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#1A6B37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></div>
       <h1 style="margin: 0; font-size: 46px; font-weight: 900">Thanks, {{ v.name }}!</h1>
       <p style="margin: 0; font-size: 22px">A Get Dwell Project Manager will call you at <strong>{{ v.phone }}</strong>, usually within one business day.</p>
-      <button type="button" class="btn-out" @click="v.restart">Back to the start</button>
+      <button type="button" class="btn btn-sun" @click="v.nextSvc">Schedule your next service</button>
     </main>
   </template>
 
@@ -813,8 +813,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
         <div class="sumline" style="border-bottom: 0; padding-bottom: 0"><span>Address</span><span>{{ v.bk.street }}, {{ v.bk.city }} {{ v.bkSelZip }}</span></div>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
-        <button type="button" class="btn">Add to my calendar</button>
-        <button type="button" class="btn-out" @click="v.bkRestart">Book something else</button>
+        <button type="button" class="btn btn-sun" @click="v.nextSvc">Schedule your next service</button>
+        <button type="button" class="btn-out">Add to my calendar</button>
       </div>
       <p style="margin: 0; font-size: 19px; color: #5E5D60">Need to change something? Call us at <strong>847-922-3418</strong>.</p>
     </main>
@@ -833,8 +833,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
         <div class="sumline" style="border-bottom: 0; padding-bottom: 0"><span>Price</span><span>{{ v.priceText }}</span></div>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
-        <button type="button" class="btn">Add to my calendar</button>
-        <button type="button" class="btn-out" @click="v.restart">Book something else</button>
+        <button type="button" class="btn btn-sun" @click="v.nextSvc">Schedule your next service</button>
+        <button type="button" class="btn-out">Add to my calendar</button>
       </div>
       <p style="margin: 0; font-size: 19px; color: #5E5D60">Need to change something? Call us at <strong>847-922-3418</strong>.</p>
     </main>
@@ -1382,7 +1382,8 @@ class Component extends DCLogic {
       goStart: function () { set({ screen: 'start' }); }, goWhen: function () { set({ screen: 'when' }); }, goDetails: function () { set({ screen: 'details' }); },
       book: function () { set({ screen: 'done' }); },
       doneText: what + ' is booked. ' + (s.mode === 'flex' ? 'We’ll call you at ' + s.phone + ' to pick the day.' : 'We’ll call you at ' + s.phone + ' the day before.'),
-      restart: function () { self.setState(INIT); }
+      restart: function () { self.setState(INIT); },
+      nextSvc: function () { if (typeof LIVE !== 'undefined' && LIVE) LIVE.si = null; var r = s.rq || {}; self.setState(Object.assign({}, INIT, { name: s.name, phone: s.phone, addr: s.addr, ocat: null, bsel: null, bkErr: false, bkFail: '', bkCard: null, bday: null, bpg: 0, bkMore: false, rqSent: false, rqErr: false, rq: { first: r.first || '', last: r.last || '', email: r.email || '', phone: r.phone || '', street: r.street || '', city: r.city || '', zip: r.zip || '' } })); setTimeout(function () { try { var g = document.querySelector('.cgrid'); if (g) { var y = g.getBoundingClientRect().top + window.pageYOffset - 90; window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } } catch (e) {} }, 80); }
     };
   }
 }
