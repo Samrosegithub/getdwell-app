@@ -1,0 +1,892 @@
+{
+ "source": "Marketplace services sheet, Dec 28 2026: https://claude.ai/artifact/RRyUxQoCH5R1uyNZXU6NSR",
+ "howItWorks": "A service books online when its kind has an Acuity type for the customer's area. Otherwise it goes to the Jobber request form. To turn a service on, add its type here (or in ACUITY_KIND_TYPES on Render) and redeploy.",
+ "areas": {
+  "northshore": {
+   "label": "Northshore",
+   "zips": [
+    "60022",
+    "60035",
+    "60037",
+    "60040",
+    "60043",
+    "60045",
+    "60076",
+    "60091",
+    "60093",
+    "60201",
+    "60202",
+    "60203",
+    "60204",
+    "60208"
+   ]
+  },
+  "chicagoland": {
+   "label": "Chicagoland",
+   "zips": [
+    "60007",
+    "60009",
+    "60017",
+    "60018",
+    "60019",
+    "60068",
+    "60104",
+    "60107",
+    "60130",
+    "60131",
+    "60133",
+    "60141",
+    "60153",
+    "60154",
+    "60155",
+    "60160",
+    "60161",
+    "60162",
+    "60163",
+    "60164",
+    "60165",
+    "60171",
+    "60176",
+    "60193",
+    "60301",
+    "60302",
+    "60303",
+    "60304",
+    "60305",
+    "60526",
+    "60546",
+    "60601",
+    "60602",
+    "60603",
+    "60604",
+    "60605",
+    "60606",
+    "60607",
+    "60608",
+    "60610",
+    "60611",
+    "60612",
+    "60613",
+    "60614",
+    "60616",
+    "60618",
+    "60622",
+    "60623",
+    "60624",
+    "60625",
+    "60626",
+    "60630",
+    "60631",
+    "60634",
+    "60639",
+    "60640",
+    "60641",
+    "60642",
+    "60644",
+    "60645",
+    "60646",
+    "60647",
+    "60651",
+    "60654",
+    "60656",
+    "60657",
+    "60659",
+    "60660",
+    "60661",
+    "60664",
+    "60666",
+    "60668",
+    "60669",
+    "60670",
+    "60673",
+    "60674",
+    "60675",
+    "60677",
+    "60678",
+    "60680",
+    "60681",
+    "60682",
+    "60684",
+    "60685",
+    "60686",
+    "60687",
+    "60688",
+    "60689",
+    "60690",
+    "60691",
+    "60693",
+    "60694",
+    "60695",
+    "60696",
+    "60697",
+    "60699",
+    "60701",
+    "60706",
+    "60707",
+    "60712",
+    "60714",
+    "60804"
+   ]
+  },
+  "lt20": {
+   "label": "Less than 20 min",
+   "zips": [
+    "60015",
+    "60025",
+    "60026",
+    "60029",
+    "60053",
+    "60055",
+    "60077",
+    "60092"
+   ]
+  },
+  "m20to40": {
+   "label": "20-40 min",
+   "zips": [
+    "60004",
+    "60005",
+    "60016",
+    "60031",
+    "60044",
+    "60047",
+    "60056",
+    "60060",
+    "60061",
+    "60062",
+    "60064",
+    "60065",
+    "60069",
+    "60070",
+    "60079",
+    "60082",
+    "60085",
+    "60088",
+    "60089",
+    "60090",
+    "60094",
+    "60095",
+    "60159"
+   ]
+  },
+  "gt40": {
+   "label": "Greater than 40 min",
+   "zips": [
+    "60006",
+    "60008",
+    "60010",
+    "60011",
+    "60012",
+    "60013",
+    "60014",
+    "60020",
+    "60021",
+    "60030",
+    "60033",
+    "60034",
+    "60038",
+    "60041",
+    "60042",
+    "60046",
+    "60048",
+    "60050",
+    "60051",
+    "60067",
+    "60071",
+    "60072",
+    "60073",
+    "60074",
+    "60075",
+    "60078",
+    "60081",
+    "60083",
+    "60084",
+    "60087",
+    "60096",
+    "60097",
+    "60098",
+    "60099",
+    "60102",
+    "60142",
+    "60152",
+    "60156",
+    "60168",
+    "60169",
+    "60173",
+    "60179",
+    "60180",
+    "60192",
+    "60194",
+    "60195"
+   ]
+  }
+ },
+ "kinds": {
+  "handy": {
+   "label": "Handyman",
+   "types": {
+    "northshore": 47065648,
+    "chicagoland": 47065690,
+    "lt20": 49406610,
+    "m20to40": 49406417,
+    "gt40": null
+   }
+  },
+  "carp": {
+   "label": "Carpenter",
+   "types": {
+    "northshore": 6104291,
+    "chicagoland": 47065521,
+    "lt20": 49406395,
+    "m20to40": 47065581,
+    "gt40": null
+   }
+  },
+  "chore": {
+   "label": "Chore help",
+   "types": {
+    "northshore": 55839414,
+    "chicagoland": 58801012,
+    "lt20": 56481505,
+    "m20to40": null,
+    "gt40": 58800997
+   }
+  },
+  "attic": {
+   "label": "Attic cleanup",
+   "type": 37636193
+  },
+  "base": {
+   "label": "Basement & crawlspace cleanup",
+   "type": 37636284,
+   "areas": [
+    "northshore"
+   ]
+  },
+  "move": {
+   "label": "Move-out cleanup",
+   "type": 37636341
+  },
+  "elec": {
+   "label": "Electrician",
+   "type": 47065734
+  },
+  "ev": {
+   "label": "Car charger estimate",
+   "type": 37635815
+  },
+  "gen": {
+   "label": "Generator estimate",
+   "type": 37635931
+  },
+  "mail": {
+   "label": "Mailbox & post replacement",
+   "type": 40528316
+  },
+  "mailnew": {
+   "label": "New mailbox & post",
+   "type": 62522379
+  },
+  "wha": {
+   "label": "Whole Home Assessment",
+   "type": 85083215
+  },
+  "wha99": {
+   "label": "Whole Home Assessment (existing client)",
+   "type": 85083903
+  },
+  "drone": {
+   "label": "Roof drone video",
+   "type": null
+  },
+  "atticA": {
+   "label": "Attic assessment",
+   "type": null
+  },
+  "press": {
+   "label": "Pressure washing",
+   "type": null
+  },
+  "winwash": {
+   "label": "Window washing",
+   "type": null
+  },
+  "doors": {
+   "label": "Doors & windows",
+   "type": null
+  },
+  "plumb": {
+   "label": "Plumber",
+   "type": null
+  },
+  "duct": {
+   "label": "Air duct cleaning",
+   "type": null
+  },
+  "fence": {
+   "label": "Fences & gates",
+   "type": null
+  }
+ },
+ "types": {
+  "6104291": {
+   "name": "Professional Carpenter - 2 hour minimum (TN)",
+   "minutes": 120,
+   "price": "349.00",
+   "forms": [
+    1149236
+   ]
+  },
+  "37635815": {
+   "name": "Estimate - Car Charging Station",
+   "minutes": 120,
+   "price": "99.00",
+   "forms": [
+    1149236
+   ]
+  },
+  "37635931": {
+   "name": "Home Back-up Generator Estimate",
+   "minutes": 120,
+   "price": "149.00",
+   "forms": [
+    1149236
+   ]
+  },
+  "37636193": {
+   "name": "Attic vacuuming and clean-up",
+   "minutes": 180,
+   "price": "499.00",
+   "forms": [
+    1149236
+   ]
+  },
+  "37636284": {
+   "name": "Garage, Basement, Crawlspace and Attic Vacuuming and Clean-up",
+   "minutes": 120,
+   "price": "499.00",
+   "forms": [
+    1149236
+   ]
+  },
+  "37636341": {
+   "name": "4.0 Move Out Clean-Ups",
+   "minutes": 120,
+   "price": "895.00",
+   "forms": [
+    1149236
+   ]
+  },
+  "40528316": {
+   "name": "Mailbox and Post Installation",
+   "minutes": 60,
+   "price": "299.00",
+   "forms": []
+  },
+  "47065521": {
+   "name": "Professional Carpenter - 2 hour minimum (TC)",
+   "minutes": 120,
+   "price": "395.00",
+   "forms": [
+    1149236
+   ]
+  },
+  "47065581": {
+   "name": "Professional Carpenter - 2 hour minimum (TT)",
+   "minutes": 120,
+   "price": "349.00",
+   "forms": [
+    1149236
+   ]
+  },
+  "47065648": {
+   "name": "Professional Craftsperson - 2 hours (TN)",
+   "minutes": 120,
+   "price": "349.00",
+   "forms": [
+    1149236
+   ]
+  },
+  "47065690": {
+   "name": "Professional Handyperson - 2 Hours (TC)",
+   "minutes": 120,
+   "price": "395.00",
+   "forms": [
+    1149236
+   ]
+  },
+  "47065734": {
+   "name": "New Licensed Electrician (B)",
+   "minutes": 120,
+   "price": "349.00",
+   "forms": [
+    1149236
+   ]
+  },
+  "49406395": {
+   "name": "Professional Carpenter - 2 hour minimum (TLT)",
+   "minutes": 120,
+   "price": "349.00",
+   "forms": [
+    1149236
+   ]
+  },
+  "49406417": {
+   "name": "Professional Handyperson - 2 Hours (TT)",
+   "minutes": 120,
+   "price": "349.00",
+   "forms": [
+    1149236
+   ]
+  },
+  "49406610": {
+   "name": "Professional Handyman - 2 Hours (TLT)",
+   "minutes": 120,
+   "price": "349.00",
+   "forms": [
+    1149236
+   ]
+  },
+  "55839414": {
+   "name": "Chore Tasker",
+   "minutes": 60,
+   "price": "129.00",
+   "forms": [
+    1149236
+   ]
+  },
+  "56481505": {
+   "name": "Chore Tasker (Copy)",
+   "minutes": 60,
+   "price": "129.00",
+   "forms": [
+    1149236
+   ]
+  },
+  "58800997": {
+   "name": "Chore Tasker",
+   "minutes": 60,
+   "price": "129.00",
+   "forms": [
+    1149236
+   ]
+  },
+  "58801012": {
+   "name": "Chore Tasker",
+   "minutes": 60,
+   "price": "129.00",
+   "forms": [
+    1149236
+   ]
+  },
+  "62522379": {
+   "name": "Mailbox and Post Installation",
+   "minutes": 60,
+   "price": "299.00",
+   "forms": []
+  },
+  "85083215": {
+   "name": "Get Dwell’s Trustable Home Whole House Assessment $199.00",
+   "minutes": 120,
+   "price": "199.00",
+   "forms": [
+    2198804
+   ]
+  },
+  "85083903": {
+   "name": "Get Dwell’s Trustable Home Whole House Assessment (Existing Get Dwell client $99.00)",
+   "minutes": 120,
+   "price": "99.00",
+   "forms": [
+    2198804
+   ]
+  }
+ },
+ "services": [
+  {
+   "category": "Remodeling",
+   "service": "Kitchen Remodeling",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Remodeling",
+   "service": "Bathroom Remodeling",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Remodeling",
+   "service": "Basement Remodeling",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Remodeling",
+   "service": "Whole-Home Remodeling",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Carpentry",
+   "service": "Carpentry Services",
+   "booksBy": "book",
+   "kind": "carp",
+   "zips": "all"
+  },
+  {
+   "category": "Carpentry",
+   "service": "Custom Cabinets & Built-ins",
+   "booksBy": "book",
+   "kind": "carp",
+   "zips": "all"
+  },
+  {
+   "category": "Carpentry",
+   "service": "Bi-fold Door Repair",
+   "booksBy": "book",
+   "kind": "carp",
+   "zips": null
+  },
+  {
+   "category": "Handyman",
+   "service": "Handyman Services",
+   "booksBy": "book",
+   "kind": "handy",
+   "zips": "all"
+  },
+  {
+   "category": "Handyman",
+   "service": "Chore Taskers (Handyman Lite)",
+   "booksBy": "book",
+   "kind": "chore",
+   "zips": "all"
+  },
+  {
+   "category": "Handyman",
+   "service": "Drywall Repair",
+   "booksBy": "book",
+   "kind": "handy",
+   "zips": "all"
+  },
+  {
+   "category": "Handyman",
+   "service": "Grab Bar & Railing Installation",
+   "booksBy": "book",
+   "kind": "handy",
+   "zips": "all"
+  },
+  {
+   "category": "Handyman",
+   "service": "Junk Pickup",
+   "booksBy": "book",
+   "kind": "chore",
+   "zips": "all"
+  },
+  {
+   "category": "Handyman",
+   "service": "Move Out Cleanup",
+   "booksBy": "book",
+   "kind": "move",
+   "zips": "all"
+  },
+  {
+   "category": "Handyman",
+   "service": "Attic Vacuum & Cleanup",
+   "booksBy": "book",
+   "kind": "attic",
+   "zips": "all"
+  },
+  {
+   "category": "Handyman",
+   "service": "Basement & Crawlspace Cleanup",
+   "booksBy": "book",
+   "kind": "base",
+   "zips": "northshore"
+  },
+  {
+   "category": "Painting & Wallpaper",
+   "service": "Painting",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Painting & Wallpaper",
+   "service": "Wallpaper Installation",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Pressure Washing",
+   "service": "Pressure Washing",
+   "booksBy": "book",
+   "kind": "press",
+   "zips": "all"
+  },
+  {
+   "category": "Pressure Washing",
+   "service": "Window Washing",
+   "booksBy": "book",
+   "kind": "winwash",
+   "zips": "all"
+  },
+  {
+   "category": "Whole Home Assessment",
+   "service": "Whole Home Assessment",
+   "booksBy": "book",
+   "kind": "wha",
+   "zips": "all"
+  },
+  {
+   "category": "Whole Home Assessment",
+   "service": "Roof Drone Video & Assessment",
+   "booksBy": "book",
+   "kind": "drone",
+   "zips": "all"
+  },
+  {
+   "category": "Whole Home Assessment",
+   "service": "Attic Assessment",
+   "booksBy": "book",
+   "kind": "atticA",
+   "zips": "all"
+  },
+  {
+   "category": "Whole Home Assessment",
+   "service": "Electrical Safety Assessment",
+   "booksBy": "book",
+   "kind": "elec",
+   "zips": "all"
+  },
+  {
+   "category": "Doors & Windows",
+   "service": "Door & Window Installation",
+   "booksBy": "book",
+   "kind": "doors",
+   "zips": "all"
+  },
+  {
+   "category": "Doors & Windows",
+   "service": "Bi-fold Door Repair",
+   "booksBy": "book",
+   "kind": "carp",
+   "zips": null
+  },
+  {
+   "category": "Doors & Windows",
+   "service": "Shutter Repair or Replacement",
+   "booksBy": "book",
+   "kind": "doors",
+   "zips": "all"
+  },
+  {
+   "category": "Electrical",
+   "service": "Electrical Services",
+   "booksBy": "book",
+   "kind": "elec",
+   "zips": "all"
+  },
+  {
+   "category": "Electrical",
+   "service": "Electrical Safety Assessment",
+   "booksBy": "book",
+   "kind": "elec",
+   "zips": "all"
+  },
+  {
+   "category": "Electrical",
+   "service": "Car Charging Station Installation",
+   "booksBy": "book",
+   "kind": "ev",
+   "zips": "all"
+  },
+  {
+   "category": "Electrical",
+   "service": "Home Backup Generator Installation",
+   "booksBy": "book",
+   "kind": "gen",
+   "zips": "all"
+  },
+  {
+   "category": "Plumbing",
+   "service": "Plumbing Repair",
+   "booksBy": "book",
+   "kind": "plumb",
+   "zips": "all"
+  },
+  {
+   "category": "Plumbing",
+   "service": "Sump Pump & Backup System",
+   "booksBy": "book",
+   "kind": "plumb",
+   "zips": "all"
+  },
+  {
+   "category": "Siding & Exteriors",
+   "service": "Home Exterior & Siding Repair",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Roofing",
+   "service": "Roof Repair",
+   "booksBy": "request",
+   "kind": null,
+   "zips": null
+  },
+  {
+   "category": "Roofing",
+   "service": "Roof Replacement",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Roofing",
+   "service": "Skylight Installation",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Gutters & Downspouts",
+   "service": "Gutter & Downspout Repair",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Gutters & Downspouts",
+   "service": "Gutter Guard Installation",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Window Wells",
+   "service": "Window Well Cover Installation",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Air Duct Cleaning",
+   "service": "Air Duct Cleaning",
+   "booksBy": "book",
+   "kind": "duct",
+   "zips": "all"
+  },
+  {
+   "category": "Insulation",
+   "service": "Attic Insulation",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Tile",
+   "service": "Backsplash Installation",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Tile",
+   "service": "Tile Installation & Repair",
+   "booksBy": "request",
+   "kind": null,
+   "zips": null
+  },
+  {
+   "category": "Masonry & Tuckpointing",
+   "service": "Masonry Repair",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Masonry & Tuckpointing",
+   "service": "Tuckpointing",
+   "booksBy": "request",
+   "kind": null,
+   "zips": null
+  },
+  {
+   "category": "Masonry & Tuckpointing",
+   "service": "Chimney Repair",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Deck",
+   "service": "Deck Repair & Refresh",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Fences & Gates",
+   "service": "Fence & Gate Repair",
+   "booksBy": "book",
+   "kind": "fence",
+   "zips": "all"
+  },
+  {
+   "category": "Fences & Gates",
+   "service": "New Fences & Dog Runs",
+   "booksBy": "book",
+   "kind": "fence",
+   "zips": "all"
+  },
+  {
+   "category": "Mailboxes & Posts",
+   "service": "Mailbox & Post Replacement",
+   "booksBy": "book",
+   "kind": "mail",
+   "zips": "all"
+  },
+  {
+   "category": "Mailboxes & Posts",
+   "service": "New Mailbox & Post Installation",
+   "booksBy": "book",
+   "kind": "mailnew",
+   "zips": "all"
+  },
+  {
+   "category": "Waterproofing",
+   "service": "Basement Waterproofing",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Waterproofing",
+   "service": "Window Well Cover Installation",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Mold & Asbestos",
+   "service": "Mold Cleanup & Remediation",
+   "booksBy": "request",
+   "kind": null,
+   "zips": "all"
+  },
+  {
+   "category": "Mold & Asbestos",
+   "service": "Asbestos Removal",
+   "booksBy": "request",
+   "kind": null,
+   "zips": null
+  }
+ ]
+}

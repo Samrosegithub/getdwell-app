@@ -11,7 +11,8 @@ booking/
   public/index.html   the consultation page (works on its own in preview mode with sample times)
   server.js           the server: Acuity times and booking, Jobber request, Jobber sign-in
   marketplace.js      marketplace Book online: right Acuity type per service and zip, Stripe card on file
-  config/getdwell-acuity.json  service areas, zip codes, Acuity types and form fields
+  config/services.json        the master list: services, the 5 service areas and their zips, the Acuity type per area
+  config/getdwell-acuity.json  what getdwell.com used before (kept for reference)
   test/run-tests.mjs  automatic checks against stand-in Acuity and Jobber servers
   test/marketplace-tests.mjs  marketplace checks against stand-in Acuity and Stripe servers
   .env.example        every setting the server reads
@@ -71,7 +72,7 @@ The same server also runs the marketplace at `https://YOUR-BOOKING-ADDRESS/marke
 **What the customer does:** pick a service, enter a zip code, tap a day and a time, fill in one short form, add a card, and the visit is booked.
 
 **What happens behind the scenes**
-1. **Picking the right appointment type.** Each service uses the Acuity appointment type that getdwell.com uses for that zip code. Handyman, Carpenter and Chore Tasker have one type per service area. The table is in `config/getdwell-acuity.json`, which was read from the website's scheduler and Acuity's public scheduling pages.
+1. **Picking the right appointment type.** `config/services.json` is the master list, built from the Marketplace services sheet. It has the five service areas (Northshore, Chicagoland, Less than 20 min, 20-40 min, Greater than 40 min) with their zip codes, and the Acuity type each kind of visit uses. Handyman, Carpenter and Chore Tasker have one type per area; the rest use one type everywhere (Basement & Crawlspace Cleanup is Northshore only). The page and the server both read this file.
 2. **Saving the card.** Stripe's secure card box shows on the page. Stripe saves the card to a Stripe customer through a SetupIntent. **Nothing is charged.** The card number never reaches this server.
 3. **Booking in Acuity.** The appointment is booked as a normal client booking, not in admin mode and without turning emails off. So Acuity:
    - checks the time is still open
@@ -87,7 +88,9 @@ The same server also runs the marketplace at `https://YOUR-BOOKING-ADDRESS/marke
 
 **Charging after the job:** in Stripe, open the customer (search by email) and create a payment or invoice. The saved card is the default. Acuity will show the appointment as unpaid, because Acuity's API can't record a payment taken in Stripe.
 
-**Services with no Acuity appointment type yet** (pressure washing, window washing, doors & windows, plumbing, air ducts, fences, roof drone video, attic assessment) show "booked by request for now" with a button to the request form. The same happens for zips whose website link points to a deleted Acuity type (Handyman and Carpentry in the northwest suburbs, Chore Tasker in the Northbrook / Deerfield area). Once you add or fix the types in Acuity, add them with `ACUITY_KIND_TYPES`.
+**Services with no Acuity appointment type yet** (pressure washing, window washing, doors & windows, plumbing, air ducts, fences, roof drone video, attic assessment) go to the request form on the live site. Areas with no type for a kind of visit (Handyman and Carpenter in Greater than 40 min, Chore Tasker in 20-40 min) say "can't be booked online in your area yet" with a button to the request form. The preview (no server) shows every path with sample times so the whole list can be reviewed, and has a "Present all services" tour.
+
+To turn a service on: create its type in Acuity, then either add it to `config/services.json` and redeploy, or set `ACUITY_KIND_TYPES` on Render without a code change, for example `{"plumb": 12345, "handy": {"gt40": 67890}}`. Area keys: northshore, chicagoland, lt20, m20to40, gt40.
 
 **Get estimate:** the request screen loads your own Jobber work request form (Jobber's embed), so those requests go straight into Jobber.
 

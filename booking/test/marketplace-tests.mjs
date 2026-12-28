@@ -122,11 +122,28 @@ try {
     const r = await get('/api/mkt/times?kind=elec&zip=60091&date=2026-12-22');
     assert.equal(r.body.times.length, 2); assert.equal(acuityCalls.at(-1).query.appointmentTypeID, '47065734');
   });
-  await check('zips outside the area, missing services and broken Acuity links are refused clearly', async () => {
+  await check('each of the 5 service areas uses its own type (master list)', async () => {
+    const typeFor = async (kind, zip) => { const r = await get(`/api/mkt/times?kind=${kind}&zip=${zip}&date=2026-12-22`); return r.body.code || acuityCalls.at(-1).query.appointmentTypeID; };
+    // Northshore, Chicagoland, Less than 20 min, 20-40 min, Greater than 40 min
+    assert.deepEqual([await typeFor('handy', '60091'), await typeFor('handy', '60657'), await typeFor('handy', '60025'), await typeFor('handy', '60062'), await typeFor('handy', '60010')],
+      ['47065648', '47065690', '49406610', '49406417', 'not_offered']);
+    assert.deepEqual([await typeFor('carp', '60201'), await typeFor('carp', '60302'), await typeFor('carp', '60077'), await typeFor('carp', '60004'), await typeFor('carp', '60067')],
+      ['6104291', '47065521', '49406395', '47065581', 'not_offered']);
+    assert.deepEqual([await typeFor('chore', '60093'), await typeFor('chore', '60618'), await typeFor('chore', '60053'), await typeFor('chore', '60089'), await typeFor('chore', '60014')],
+      ['55839414', '58801012', '56481505', 'not_offered', '58800997']);
+    assert.equal(await typeFor('handy', '60104'), '47065690'); // near west is part of Chicagoland now
+    assert.equal(await typeFor('handy', '60623'), '47065690'); // added in the master list
+    assert.equal(await typeFor('mail', '60010'), '40528316'); assert.equal(await typeFor('mailnew', '60010'), '62522379');
+    assert.equal(await typeFor('base', '60091'), '37636284'); assert.equal(await typeFor('wha', '60623'), '85083215');
+  });
+  await check('zips outside the areas, area gaps and services with no type yet are refused clearly', async () => {
     assert.equal((await get('/api/mkt/dates?kind=handy&zip=53140&month=2026-12')).body.code, 'out_of_area');
-    assert.equal((await get('/api/mkt/dates?kind=base&zip=60614&month=2026-12')).body.code, 'not_offered');
-    assert.equal((await get('/api/mkt/dates?kind=handy&zip=60010&month=2026-12')).body.code, 'not_online'); // area E link is broken on the website
-    assert.equal((await get('/api/mkt/dates?kind=plumb&zip=60091&month=2026-12')).body.code, 'not_online');
+    assert.equal((await get('/api/mkt/dates?kind=handy&zip=60002&month=2026-12')).body.code, 'out_of_area'); // not in the 5 areas
+    assert.equal((await get('/api/mkt/dates?kind=base&zip=60614&month=2026-12')).body.code, 'not_offered'); // Northshore only
+    assert.equal((await get('/api/mkt/dates?kind=handy&zip=60010&month=2026-12')).body.code, 'not_offered'); // no type for Greater than 40 min yet
+    for (const k of ['plumb', 'press', 'winwash', 'drone', 'atticA', 'doors', 'duct', 'fence'])
+      assert.equal((await get(`/api/mkt/dates?kind=${k}&zip=60091&month=2026-12`)).body.code, 'not_online', k);
+    assert.equal((await get('/api/mkt/dates?kind=nope&zip=60091&month=2026-12')).body.code, 'bad_kind');
   });
   let si;
   await check('saving a card makes a Stripe customer and a SetupIntent, and charges nothing', async () => {

@@ -1,6 +1,8 @@
 // Marketplace "Book online"
-// - Picks the right Acuity appointment type for each service and zip code
-//   (the same types getdwell.com uses; see config/getdwell-acuity.json).
+// - Picks the Acuity appointment type for each service and zip code from
+//   config/services.json, the master list (built from the Marketplace services
+//   sheet): five service areas, and the type each kind of visit uses in each area.
+//   A kind with no type for an area is booked by request instead.
 // - Saves the customer's card with Stripe (a SetupIntent: nothing is charged now).
 // - Books the appointment in Acuity as a normal client booking, so Acuity sends
 //   the same confirmations, staff notifications and calendar syncs as a booking
@@ -10,7 +12,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 
 export function createMarketplace({ HERE, env, acuity, json, send, readBody, clean, tooMany, log, businessTz, jobberForBooking, whenText }) {
-  const DATA = JSON.parse(readFileSync(path.join(HERE, 'config', 'getdwell-acuity.json'), 'utf8'));
+  const MASTER = JSON.parse(readFileSync(path.join(HERE, 'config', 'services.json'), 'utf8'));
   const ACUITY = Boolean(env.ACUITY_USER_ID && env.ACUITY_API_KEY);
   const STRIPE = {
     base: (env.STRIPE_BASE_URL || 'https://api.stripe.com').replace(/\/$/, ''),
@@ -22,24 +24,11 @@ export function createMarketplace({ HERE, env, acuity, json, send, readBody, cle
   if (!existsSync(path.join(PAGE_DIR, 'index.html'))) log(`Marketplace page not found in ${PAGE_DIR}. Deploy from the repository root, or set MARKETPLACE_DIR.`);
   const TZ = businessTz || 'America/Chicago';
 
-  // Book-online kinds -> the website service each one uses in Acuity
-  const KINDS = {
-    handy: { svc: 'Handyman Services', web: 'Repair|Handyman Services', label: 'Handyman' },
-    carp: { svc: 'Carpentry Services', web: 'Repair|Carpentry Services', label: 'Carpenter' },
-    chore: { svc: 'Chore Tasker', web: 'Repair|Chore Tasker', label: 'Chore help' },
-    attic: { svc: 'Attic Vacuum & Cleanup', web: 'Maintain|Attic Vacuum & Cleanup', label: 'Attic cleanup' },
-    base: { svc: 'Basement & Crawlspace Vacuum & Cleanup', web: 'Maintain|Basement & Crawlspace Vacuum & Cleanup', label: 'Basement & crawlspace cleanup' },
-    move: { svc: 'Move Out Cleanup', web: 'Maintain|Move Out Cleanup', label: 'Move-out cleanup' },
-    elec: { svc: 'Electrical Repair', web: 'Repair|Electrical Repair', label: 'Electrician' },
-    ev: { svc: 'Car Charging Station Installation', web: 'Improve|Car Charging Station Installation', label: 'Car charger estimate' },
-    gen: { svc: 'Home Back-up Generator', web: 'Improve|Home Back-up Generator', label: 'Generator estimate' },
-    mail: { svc: 'Mailbox and Post Replacement', web: 'Repair|Mailbox and Post Replacement', label: 'Mailbox & post' },
-    wha: { type: 85083215, web: 'Maintain|Whole House Assessment', label: 'Whole Home Assessment' },
-    wha99: { type: 85083903, web: 'Maintain|Whole House Assessment', label: 'Whole Home Assessment (existing client)' },
-  };
-  // Optional override once more types exist in Acuity, e.g. {"plumb": 12345, "handy": {"E": 67890}}
+  // Book-online kinds (handy, carp, chore, ...) -> Acuity type, by area or the same everywhere
+  const KINDS = MASTER.kinds;
+  // Optional override once more types exist in Acuity, without a code change:
+  // {"plumb": 12345, "handy": {"gt40": 67890}}. Area keys: northshore, chicagoland, lt20, m20to40, gt40.
   const OVERRIDE = safeJson(env.ACUITY_KIND_TYPES, {});
-  const BROKEN = new Set(Object.keys(DATA.brokenLinks || {}).map(Number));
   // Acuity intake-form field ids, by form
   const FIELDS = {
     1149236: { address: 18853494, desc: 6251451, heard: 6251453 },
@@ -62,26 +51,26 @@ export function createMarketplace({ HERE, env, acuity, json, send, readBody, cle
   }, 0);
 
   function safeJson(t, f) { if (!t) return f; try { return JSON.parse(t); } catch { log('ACUITY_KIND_TYPES is not valid JSON, ignoring it'); return f; } }
-  function areaOf(zip) { for (const [a, v] of Object.entries(DATA.areas)) if (v.zips.includes(zip)) return a; return null; }
+  function areaOf(zip) { for (const [a, v] of Object.entries(MASTER.areas)) if (v.zips.includes(zip)) return a; return null; }
 
-  // -> { typeId, type, area } or { error, code, status }
+  // -> { typeId, type, area, label } or { error, code, status }
   function resolve(kind, zip) {
     const k = KINDS[kind];
+    if (!k) return { status: 400, code: 'bad_kind', error: 'Unknown service.' };
     if (!/^\d{5}$/.test(zip || '')) return { status: 400, code: 'bad_zip', error: 'Please enter a 5-digit zip code.' };
     const area = areaOf(zip);
     if (!area) return { status: 404, code: 'out_of_area', error: 'We don’t serve that zip code yet.' };
-    let typeId = null;
     const o = OVERRIDE[kind];
-    if (o) typeId = typeof o === 'object' ? o[area] : o;
-    if (!typeId && k) typeId = k.type || (DATA.byArea[k.svc] && DATA.byArea[k.svc][area]) || DATA.sameEverywhere[k.svc] || null;
-    if (!k && !o) return { status: 404, code: 'not_online', error: 'This service is booked by request for now.' };
-    if (k) {
-      const missing = DATA.missingByZip[zip] || [];
-      if (missing.includes(DATA.websiteServices.indexOf(k.web))) return { status: 404, code: 'not_offered', error: 'This service isn’t booked online in your area yet.' };
+    let typeId = o ? (typeof o === 'object' ? o[area] : o) : null;
+    const anyType = Boolean(o || k.type || Object.values(k.types || {}).some(Boolean));
+    if (!anyType) return { status: 404, code: 'not_online', error: 'This service is booked by request for now.' };
+    if (!typeId) {
+      if (k.areas && !k.areas.includes(area)) return { status: 404, code: 'not_offered', error: 'This service isn’t booked online in your area yet.' };
+      typeId = k.types ? k.types[area] : k.type;
     }
-    if (!typeId || BROKEN.has(Number(typeId))) return { status: 404, code: 'not_online', error: 'This service is booked by request for now.' };
-    const type = DATA.types[String(typeId)] || { name: k ? k.label : kind, price: '0', forms: [] };
-    return { typeId: Number(typeId), type, area, label: k ? k.label : kind };
+    if (!typeId) return { status: 404, code: 'not_offered', error: 'This service isn’t booked online in your area yet.' };
+    const type = MASTER.types[String(typeId)] || { name: k.label, price: '0', forms: [] };
+    return { typeId: Number(typeId), type, area, areaLabel: MASTER.areas[area].label, label: k.label };
   }
   const needsCard = (r) => Number(r.type.price) > 0;
 
