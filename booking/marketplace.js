@@ -14,8 +14,8 @@ export function createMarketplace({ HERE, env, acuity, json, send, readBody, cle
   const ACUITY = Boolean(env.ACUITY_USER_ID && env.ACUITY_API_KEY);
   const STRIPE = {
     base: (env.STRIPE_BASE_URL || 'https://api.stripe.com').replace(/\/$/, ''),
-    secret: env.STRIPE_SECRET_KEY || env.STRIPE_API_KEY || env.STRIPE_KEY || '',
-    pk: env.STRIPE_PUBLISHABLE_KEY || env.STRIPE_PUBLIC_KEY || '',
+    secret: env.STRIPE_SECRET_KEY || env.STRIPE_API_KEY || env.STRIPE_KEY || env.STRIPE_SECRET || '',
+    pk: env.STRIPE_PUBLISHABLE_KEY || env.STRIPE_PUBLIC_KEY || env.STRIPE_PK || '',
   };
   const STRIPE_ON = Boolean(STRIPE.secret && STRIPE.pk);
   const PAGE_DIR = env.MARKETPLACE_DIR || path.join(HERE, '..', 'public', 'marketplace-mvp');
@@ -45,6 +45,21 @@ export function createMarketplace({ HERE, env, acuity, json, send, readBody, cle
     1149236: { address: 18853494, desc: 6251451, heard: 6251453 },
     2198804: { address: 17748194, city: 17748196, age: 12298926, years: 12298927, goals: 12298931, extra: 12298933 },
   };
+
+  // Startup check, so the server log says which accounts it reached (never the keys themselves)
+  const mode = (k) => (/_live_/.test(k) ? 'live' : /_test_/.test(k) ? 'test' : 'unknown');
+  setTimeout(async () => {
+    if (ACUITY) {
+      try { const me = await acuity('/me'); log(`Marketplace: Acuity connected (account ${me.id}${me.timezone ? ', ' + me.timezone : ''}).`); }
+      catch (e) { log(`Marketplace: Acuity check failed (${e.status || ''} ${e.message}). Check ACUITY_USER_ID and ACUITY_API_KEY.`); }
+    } else log('Marketplace: Acuity keys missing (ACUITY_USER_ID, ACUITY_API_KEY).');
+    if (STRIPE.secret) {
+      try { const a = await stripe('/v1/account'); log(`Marketplace: Stripe connected (account ${a.id}, ${mode(STRIPE.secret)} mode).`); }
+      catch (e) { log(`Marketplace: Stripe check failed (${e.message}).`); }
+      if (!STRIPE.pk) log('Marketplace: STRIPE_PUBLISHABLE_KEY is missing, so the card box cannot load.');
+      else if (mode(STRIPE.pk) !== mode(STRIPE.secret)) log(`Marketplace: Stripe keys don't match: secret key is ${mode(STRIPE.secret)}, publishable key is ${mode(STRIPE.pk)}.`);
+    } else log('Marketplace: Stripe secret key missing.');
+  }, 0);
 
   function safeJson(t, f) { if (!t) return f; try { return JSON.parse(t); } catch { log('ACUITY_KIND_TYPES is not valid JSON, ignoring it'); return f; } }
   function areaOf(zip) { for (const [a, v] of Object.entries(DATA.areas)) if (v.zips.includes(zip)) return a; return null; }
