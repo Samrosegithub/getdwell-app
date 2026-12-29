@@ -176,6 +176,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .cat:focus-visible{outline:3px solid #F9A429;outline-offset:2px}
 .cpanel{grid-column:1 / -1;background:var(--al);border:1.5px solid var(--ab);border-radius:16px;padding:16px 18px 18px;scroll-margin:90px}
 .cpanel.shut{display:none}
+.cgrid .cpanel{order:99}
+.cgrid .cat.on::after{display:none}
 .cphead{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:12px}
 .cphead h3{margin:0;font:900 24px/1.2 'Nunito Sans',sans-serif;color:#1F2430}
 .cmode{font-size:15px;font-weight:800;padding:4px 12px;border-radius:999px;background:#fff;color:var(--ac);border:1.5px solid var(--ab)}
@@ -1501,7 +1503,7 @@ class Component extends DCLogic {
       cpCls: oc ? 'cpanel ' + oc.a + ' p6-' + CGO(openI, 6) + ' p4-' + CGO(openI, 4) + ' p3-' + CGO(openI, 3) + ' p2-' + CGO(openI, 2) : 'cpanel shut',
       cpTitle: oc ? oc.t : '', cpMode: oc ? (oc.m === 'req' ? 'Contact form' : (bkCat ? (BOTH[openK] ? 'Schedule or contact us' : 'Book online') : 'Contact form for now')) : '',
       cpNote: oc ? (GUIDES[openK] || DIRECT[openK] ? '' : oc.m === 'req' ? 'Choose a service and fill out our contact form. A Project Manager will call you back.' : (bkCat ? BOTH[openK] ? 'Schedule right now, or send us the contact form.' : 'Pick a day and a time, then add your details. That’s it.' : 'Fill out our contact form and we’ll call you to set a time.')) : '',
-      cpClose: function () { self.setState({ ocat: null }); },
+      cpClose: function () { self.setState({ ocat: null }); setTimeout(function () { try { var g = document.querySelector('.cgrid'); if (g && g.getBoundingClientRect().top < 0) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 60); },
       cpHasGuides: !!(oc && (GUIDES[openK] || DIRECT[openK])), cpFormBack: !!(oc && GUIDES[openK]), cpNoGuides: !(oc && GUIDES[openK]),
       cpFormOn: cpFormOn, cpGuidesOn: !!(oc && GUIDES[openK]) && !cpFormOn, cpCardsOn: !!(oc && GUIDES[openK]) && !cpFormOn && !gpvG, cpSwLabel: oc ? oc.t + ': guides or contact form' : '',
       cpShowGuides: function () { var v = Object.assign({}, s.cpv || {}); delete v[openK]; self.setState({ cpv: v, gpv: null }); },
