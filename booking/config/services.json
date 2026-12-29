@@ -242,7 +242,10 @@
     "m20to40": 47065581,
     "gt40": null
    },
-   "main": "s05"
+   "main": "s05",
+   "contactAreas": [
+    "gt40"
+   ]
   },
   "chore": {
    "label": "Chore help",
@@ -322,7 +325,10 @@
     "lt20": 47066571,
     "m20to40": 47066554,
     "gt40": null
-   }
+   },
+   "contactAreas": [
+    "gt40"
+   ]
   },
   "press": {
    "label": "Pressure washing",
@@ -718,7 +724,10 @@
    "kind": "carp",
    "zips": "all",
    "price": "$349 for the first 2 hours, then $149 an hour",
-   "priceChi": "$395 for the first 2 hours, then $149 an hour"
+   "priceChi": "$395 for the first 2 hours, then $149 an hour",
+   "contactAreas": [
+    "gt40"
+   ]
   },
   {
    "id": "s06",
@@ -730,7 +739,10 @@
    "kind": "carp",
    "zips": "all",
    "price": "$349 for the first 2 hours, then $149 an hour",
-   "priceChi": "$395 for the first 2 hours, then $149 an hour"
+   "priceChi": "$395 for the first 2 hours, then $149 an hour",
+   "contactAreas": [
+    "gt40"
+   ]
   },
   {
    "id": "s07",
@@ -742,7 +754,10 @@
    "kind": "carp",
    "zips": null,
    "price": "$349 for the first 2 hours, then $149 an hour",
-   "priceChi": "$395 for the first 2 hours, then $149 an hour"
+   "priceChi": "$395 for the first 2 hours, then $149 an hour",
+   "contactAreas": [
+    "gt40"
+   ]
   },
   {
    "id": "s08",
@@ -922,7 +937,10 @@
    "kind": "atticA",
    "zips": "all",
    "price": "Free estimate visit",
-   "priceChi": ""
+   "priceChi": "",
+   "contactAreas": [
+    "gt40"
+   ]
   },
   {
    "id": "s23",
@@ -958,7 +976,10 @@
    "kind": "carp",
    "zips": null,
    "price": "$349 for the first 2 hours, then $149 an hour",
-   "priceChi": "$395 for the first 2 hours, then $149 an hour"
+   "priceChi": "$395 for the first 2 hours, then $149 an hour",
+   "contactAreas": [
+    "gt40"
+   ]
   },
   {
    "id": "s26",

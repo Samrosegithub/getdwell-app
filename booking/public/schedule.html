@@ -56,6 +56,10 @@ table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(-
 th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}th{font-size:12px;text-transform:uppercase;color:var(--soft);background:#fafbfc}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.filters input{max-width:340px}
 .muted{color:var(--soft)}
+.cal{font:700 14px var(--f);min-height:40px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;margin:2px 6px 2px 0}
+.cal:hover{border-color:var(--blue);color:var(--blue)}
+.cal.maybe{border-style:dashed}
+tr.grp td{background:#f2f5f9;font:800 13px var(--f);text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -65,6 +69,7 @@ th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vert
   <p>Book a specific person directly. These appointment types book one person's calendar and don't show on getdwell.com.</p>
   <div class="tabs" role="tablist">
     <button type="button" role="tab" id="tabBook" aria-selected="true">Book someone</button>
+    <button type="button" role="tab" id="tabStaff" aria-selected="false">Staff types and calendars</button>
     <button type="button" role="tab" id="tabAll" aria-selected="false">All appointment types</button>
   </div>
 </header>
@@ -103,6 +108,12 @@ th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vert
         <div id="result"></div>
       </section>
     </div>
+  </div>
+
+  <div id="viewStaff" hidden>
+    <p class="muted" id="staffIntro"></p>
+    <div class="filters"><input type="search" id="sq" placeholder="Search by type, person or code" aria-label="Search staff appointment types"><div class="chips" id="calF"></div></div>
+    <table><thead><tr><th>Staff appointment type</th><th>Calendars it books</th><th>ID</th><th>Check it</th></tr></thead><tbody id="staffRows"></tbody></table>
   </div>
 
   <div id="viewAll" hidden>
@@ -145,7 +156,7 @@ th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vert
     const map = new Map();
     for (const t of manual) {
       const cals = Array.isArray(t.calendars) ? t.calendars : null;
-      const keys = cals && cals.length ? cals.map((c) => ({ key: 'cal:' + c.id, label: c.name, calendar: c.id, sub: '' })) : [{ key: 'code:' + (t.code || 'none'), label: t.code ? 'Code ' + t.code : 'No code in name', calendar: null, sub: 'calendar shows once Acuity is connected' }];
+      const keys = cals && cals.length ? cals.map((c) => ({ key: 'cal:' + c.id, label: c.name, calendar: c.id, sub: '' })) : [{ key: 'code:' + (t.code || 'none'), label: t.code ? 'Code ' + t.code : 'No code in name', calendar: null, sub: 'no calendar found' }];
       for (const k of keys) {
         if (!map.has(k.key)) map.set(k.key, { ...k, trades: new Set(), types: [] });
         const p = map.get(k.key); p.trades.add(t.trade); p.types.push(t);
@@ -166,7 +177,7 @@ th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vert
     const p = st.person;
     if (!p) { $('types').innerHTML = ''; $('typeHint').textContent = 'Pick a person first.'; return; }
     $('typeHint').textContent = `${p.types.length} appointment type${p.types.length === 1 ? '' : 's'} book ${p.calendar ? p.label : 'this code'} directly. Open a booking page to check it.`;
-    $('types').innerHTML = p.types.map((t) => `<div style="display:flex;gap:10px;align-items:center"><button type="button" class="type" data-type="${esc(t.id)}" aria-pressed="${st.type && st.type.id === t.id}"><span style="flex:1"><b>${esc(t.name)}</b><span>${[money(t.price), dur(t.minutes), 'ID ' + t.id, t.acuityShows].filter(Boolean).map(esc).join(' · ')}</span><br>${t.books ? `<span class="tag">${esc(t.books)}</span>` : ''}${t.sameName ? `<span class="tag grey">${t.sameName} types share this name</span>` : ''}${t.inAcuity === false ? '<span class="tag">Not in Acuity any more</span>' : ''}</span></button><a class="bk" href="${esc(link(t.id))}" target="_blank" rel="noopener noreferrer">Booking page ↗</a></div>`).join('');
+    $('types').innerHTML = p.types.map((t) => `<div style="display:flex;gap:10px;align-items:center"><button type="button" class="type" data-type="${esc(t.id)}" aria-pressed="${st.type && st.type.id === t.id}"><span style="flex:1"><b>${esc(t.name)}</b><span>${[money(t.price), dur(t.minutes), 'ID ' + t.id, t.acuityShows].filter(Boolean).map(esc).join(' · ')}</span><br>${t.books ? `<span class="tag">${esc(t.books)}</span>` : ''}${t.sameName ? `<span class="tag grey">${t.sameName} types share this name</span>` : ''}${t.inAcuity === false ? '<span class="tag">Not in Acuity any more</span>' : ''}${(t.calendars || []).some((c) => c.maybe && p.calendar && String(c.id) === String(p.calendar)) ? `<span class="tag">Not sure ${esc(p.label)} has this one: ${esc(t.calendars.find((c) => String(c.id) === String(p.calendar)).maybe)}</span>` : ''}</span></button><a class="bk" href="${esc(link(t.id))}" target="_blank" rel="noopener noreferrer">Booking page ↗</a></div>`).join('');
   }
   // ---------- days and times
   const isoDay = (dt) => dt.toLocaleDateString('en-CA', { timeZone: TZ });
@@ -181,7 +192,7 @@ th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vert
   }
   function renderDays() {
     if (!st.type) { $('days').innerHTML = ''; $('times').innerHTML = ''; $('whenHint').textContent = 'Pick a visit first.'; return; }
-    $('whenHint').textContent = D.live ? 'Days with open times are marked. Tap a day, then a time.' : 'Acuity isn’t connected on the server yet, so open times can’t be shown. Use the office override to type a time.';
+    $('whenHint').textContent = D.live ? 'Days with open times are marked. Tap a day, then a time.' : D.preview ? 'Open times show in the tool on the booking server.' : 'Acuity isn’t connected on the server yet, so open times can’t be shown. Use the office override to type a time.';
     $('days').innerHTML = nextDays(21).map((d) => { const dt = new Date(d + 'T12:00:00'); const open = st.open.has(d); return `<button type="button" class="day${open ? ' open' : ''}" data-day="${d}" aria-pressed="${st.day === d}" ${D.live ? '' : 'disabled'}><span>${dt.toLocaleDateString('en-US', { weekday: 'short' })}</span><b>${dt.getDate()}</b><span>${open ? 'Open' : dt.toLocaleDateString('en-US', { month: 'short' })}</span></button>`; }).join('');
   }
   async function loadTimes() {
@@ -205,7 +216,7 @@ th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vert
     $('sum').innerHTML = bits.join(' · ');
     const ok = p && ty && t && $('fn').value.trim() && $('ln').value.trim() && $('ph').value.trim() && ($('em').value.trim() || $('override').checked) && (!$('override').checked || p.calendar);
     $('go').disabled = !ok || !D.live;
-    $('go').textContent = D.live ? 'Book it' : 'Booking needs Acuity connected on the server';
+    $('go').textContent = D.live ? 'Book it' : D.preview ? 'Booking works in the tool on the booking server' : 'Booking needs Acuity connected on the server';
   }
   $('go').addEventListener('click', async () => {
     $('go').disabled = true; $('result').innerHTML = '<p class="muted">Booking in Acuity…</p>';
@@ -229,13 +240,17 @@ th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vert
     if (db) { st.day = db.dataset.day; st.time = null; st.calendarForTime = null; renderDays(); loadTimes(); renderSum(); return; }
     const tm = ev.target.closest('[data-time]');
     if (tm) { st.time = tm.dataset.time; st.calendarForTime = tm.dataset.tcal || null; document.querySelectorAll('[data-time]').forEach((b) => b.setAttribute('aria-pressed', String(b === tm))); renderSum(); return; }
+    const bc = ev.target.closest('[data-bookcal]');
+    if (bc) { bookWith(bc.dataset.bookcal, bc.dataset.booktype); return; }
+    const cf = ev.target.closest('[data-calf]');
+    if (cf) { calF = cf.dataset.calf; renderStaff(); return; }
     const uf = ev.target.closest('[data-use]');
     if (uf) { useF = uf.dataset.use; renderAll(); return; }
   });
   ['fn', 'ln', 'ph', 'em', 'dt'].forEach((id) => $(id).addEventListener('input', renderSum));
   $('override').addEventListener('change', () => { $('overrideBox').hidden = !$('override').checked; renderSum(); });
-  $('tabBook').addEventListener('click', () => tab('book')); $('tabAll').addEventListener('click', () => tab('all'));
-  function tab(w) { $('tabBook').setAttribute('aria-selected', String(w === 'book')); $('tabAll').setAttribute('aria-selected', String(w === 'all')); $('viewBook').hidden = w !== 'book'; $('viewAll').hidden = w !== 'all'; if (w === 'all') renderAll(); }
+  $('tabBook').addEventListener('click', () => tab('book')); $('tabStaff').addEventListener('click', () => tab('staff')); $('tabAll').addEventListener('click', () => tab('all'));
+  function tab(w) { [['tabBook', 'book'], ['tabStaff', 'staff'], ['tabAll', 'all']].forEach(([id, k]) => $(id).setAttribute('aria-selected', String(w === k))); $('viewBook').hidden = w !== 'book'; $('viewStaff').hidden = w !== 'staff'; $('viewAll').hidden = w !== 'all'; if (w === 'all') renderAll(); if (w === 'staff') renderStaff(); window.scrollTo(0, 0); }
   // ---------- all appointment types: what each one is used for
   const USE = { manual: ['Manual booking', 'Books one person directly; not on getdwell.com'], customers: ['Customers book it', 'Used by getdwell.com or the new booking site'], unused: ['Not used anywhere', 'Not on getdwell.com, not in the new booking site, not a manual tool: could be removed from Acuity after the review'], 'not-a-service': ['Not a home service', 'Calls, demos, dog walking'], new: ['New in Acuity', 'Made in Acuity after this list was built'] };
   let useF = 'all';
@@ -247,14 +262,41 @@ th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vert
     $('allRows').innerHTML = rows.map((t) => `<tr><td><b>${esc(t.name)}</b><div class="muted" style="font-size:13px">${esc(t.category)}${t.code ? ' · code ' + esc(t.code) : ''} · ${[money(t.price), dur(t.minutes), t.acuityShows].filter(Boolean).map(esc).join(' · ')}</div></td><td><code>${esc(t.id)}</code></td><td><span class="tag ${t.use === 'customers' ? 'blue' : t.use === 'manual' ? '' : 'grey'}">${esc((USE[t.use] || [t.use])[0])}</span>${t.onWebsite ? '<div class="muted" style="font-size:13px">on getdwell.com</div>' : ''}${t.inNewBookingSite ? '<div class="muted" style="font-size:13px">in the new booking site</div>' : ''}</td><td>${Array.isArray(t.calendars) ? (t.calendars.length ? t.calendars.map((c) => esc(c.name)).join(', ') : '<span class="muted">none</span>') : '<span class="muted">shows once Acuity is connected</span>'}</td><td><a class="bk" href="${esc(link(t.id))}" target="_blank" rel="noopener noreferrer">Booking page ↗</a></td></tr>`).join('') || '<tr><td colspan="5" class="muted">No types match.</td></tr>';
   }
   $('q').addEventListener('input', renderAll);
+  // ---------- staff types with the calendars they book
+  let calF = 'all';
+  function renderStaff() {
+    const staff = D.types.filter((t) => t.use === 'manual');
+    const q = $('sq').value.trim().toLowerCase();
+    const cals = new Map(); staff.forEach((t) => (t.calendars || []).forEach((c) => cals.set(c.id, c.name)));
+    $('calF').innerHTML = [['all', 'Everyone'], ...[...cals.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([id, n]) => [String(id), n])].map(([k, l]) => `<button type="button" class="chip" data-calf="${esc(k)}" aria-pressed="${calF === k}">${esc(l)}</button>`).join('');
+    const rows = staff.filter((t) => (calF === 'all' || (t.calendars || []).some((c) => String(c.id) === calF)) && (!q || `${t.name} ${t.code || ''} ${t.id} ${(t.calendars || []).map((c) => c.name).join(' ')}`.toLowerCase().includes(q)));
+    const order = ['Carpentry', 'Handyman', 'Chore help', 'Estimates and assessments', 'Other']; let last = '';
+    $('staffRows').innerHTML = rows.sort((a, b) => order.indexOf(a.trade) - order.indexOf(b.trade)).map((t) => {
+      const head = t.trade !== last ? `<tr class="grp"><td colspan="4">${esc(t.trade)}</td></tr>` : ''; last = t.trade;
+      const cl = (t.calendars || []).length ? t.calendars.map((c) => `<button type="button" class="cal${c.maybe ? ' maybe' : ''}" data-bookcal="${esc(c.id)}" data-booktype="${esc(t.id)}" title="${esc(c.maybe ? 'Not sure: ' + c.maybe + '. Book ' + c.name + ' with this type' : 'Book ' + c.name + ' with this type')}">${esc(c.name)}${c.maybe ? ' ?' : ''}</button>`).join('') : '<span class="muted">no calendar</span>';
+      return head + `<tr><td><b>${esc(t.name)}</b><div class="muted" style="font-size:13px">${[t.code ? 'code ' + t.code : '', money(t.price), dur(t.minutes), t.acuityShows, t.books].filter(Boolean).map(esc).join(' · ')}</div></td><td>${cl}</td><td><code>${esc(t.id)}</code></td><td><a class="bk" href="${esc(link(t.id))}" target="_blank" rel="noopener noreferrer">Booking page ↗</a></td></tr>`;
+    }).join('') || '<tr><td colspan="4" class="muted">No staff types match.</td></tr>';
+    const maybe = staff.some((t) => (t.calendars || []).some((c) => c.maybe));
+    $('staffIntro').textContent = `${staff.length} staff appointment types: they book one person's calendar and don't show on getdwell.com. Tap a calendar to book that person with that type.` + (D.live ? ' Calendars are live from Acuity.' : ` Calendars as read from Acuity on ${D.calendarsRead ? D.calendarsRead.replace(/^.*, /, '') : D.read}.`) + (maybe ? ' A dashed calendar with “?” has only some of the types that share this name: check the booking page.' : '');
+  }
+  $('sq').addEventListener('input', renderStaff);
+  async function bookWith(calId, typeId) {
+    tab('book');
+    const ps = st._people || [], p = ps.find((x) => x.calendar && String(x.calendar) === String(calId));
+    if (!p) return;
+    st.person = p; st.type = p.types.find((t) => String(t.id) === String(typeId)) || null; st.day = null; st.time = null; st.calendarForTime = null;
+    renderPeople(); renderTypes(); renderDays(); await loadOpen(); renderDays(); renderSum();
+  }
   // ---------- start
   (async () => {
     try { $('by').value = localStorage.getItem('dwellBookedBy') || ''; } catch (e) {}
-    try { D = await api('/admin/api/manual'); }
+    if (window.DWELL_MANUAL_DB) { D = { ...window.DWELL_MANUAL_DB, live: false, preview: true }; }
+    else try { D = await api('/admin/api/manual'); }
     catch (e) { $('status').hidden = false; $('status').className = 'banner bad'; $('status').textContent = e.status === 403 ? 'This page needs the office key: open it as /admin/schedule?key=YOUR_ADMIN_KEY.' : 'Could not load: ' + e.message; return; }
     OWNER = D.owner || OWNER;
     const s = $('status'); s.hidden = false;
-    if (D.live) { s.className = 'banner ok'; s.textContent = `Connected to Acuity: ${D.calendars.length} calendars. ${D.types.filter((t) => t.use === 'manual').length} manual booking types.`; }
+    if (D.preview) { s.className = 'banner warn'; s.textContent = `Preview copy (Acuity read ${D.read}): it shows every staff appointment type and the calendars it books. To book, open the scheduling tool on the booking server: /admin/schedule?key=YOUR_ADMIN_KEY.`; }
+    else if (D.live) { s.className = 'banner ok'; s.textContent = `Connected to Acuity: ${D.calendars.length} calendars. ${D.types.filter((t) => t.use === 'manual').length} manual booking types.`; }
     else { s.className = 'banner warn'; s.textContent = 'Acuity isn’t connected on this server yet' + (D.liveError ? ` (${D.liveError})` : '') + ', so people show by the code in each type’s name and booking is off. Set ACUITY_USER_ID and ACUITY_API_KEY on the server to turn it on.'; }
     $('allIntro').textContent = `Every active Acuity appointment type (read ${D.read}), sorted by what it's used for. Nothing is changed or deleted here.`;
     renderPeople(); renderTypes(); renderDays(); renderSum();

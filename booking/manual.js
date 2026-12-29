@@ -57,7 +57,7 @@ export function createManual({ HERE, acuity, acuityOn, json, send, readBody, cle
       id: Number(a.id), name: String(a.name || ''), category: String(a.category || ''), price: a.price ?? '', minutes: Number(a.duration) || null,
       acuityShows: a.private ? 'Private' : 'Public', use: 'new', calendars: (a.calendarIDs || []).map((id) => ({ id: Number(id), name: calName.get(Number(id)) || `Calendar ${id}` })),
     })) : [];
-    return { live: Boolean(L), liveError, owner: base.owner, read: base.read, counts: base.counts, types: [...types, ...added], calendars: L ? L.calendars : [], inactive: base.inactive || [] };
+    return { live: Boolean(L), liveError, owner: base.owner, read: base.read, calendarsRead: L ? 'live from Acuity' : base.calendarsRead, counts: base.counts, types: [...types, ...added], calendars: L ? L.calendars : (base.calendars || []), inactive: base.inactive || [] };
   }
 
   return async function handleManual(req, res, url) {

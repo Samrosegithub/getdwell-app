@@ -10,51 +10,6 @@
  },
  "types": [
   {
-   "id": 97197551,
-   "name": "2 Professional Craftsmen -2 hour minimum (ScheduleV)",
-   "category": "Schedule a Carpenter (By Trade Partner)",
-   "trade": "Carpentry",
-   "price": 298,
-   "minutes": 60,
-   "acuityShows": "Private",
-   "use": "manual",
-   "onWebsite": false,
-   "inNewBookingSite": false,
-   "books": "Books one trade partner directly",
-   "code": "2 Professional Craftsmen (ScheduleV)",
-   "calendars": null
-  },
-  {
-   "id": 100718960,
-   "name": "2 Professional Craftspeople -2 hour minimum (ScheduleV)",
-   "category": "Schedule a Carpenter (By Trade Partner)",
-   "trade": "Carpentry",
-   "price": 698,
-   "minutes": 120,
-   "acuityShows": "Private",
-   "use": "manual",
-   "onWebsite": false,
-   "inNewBookingSite": false,
-   "books": "Books one trade partner directly",
-   "code": "2 Professional Craftspeople (ScheduleV)",
-   "calendars": null
-  },
-  {
-   "id": 85411417,
-   "name": "3 Man Project - 2 Chore Taskers 1 Carpenter",
-   "category": "Schedule a Carpenter (By Trade Partner)",
-   "trade": "Carpentry",
-   "price": 695,
-   "minutes": 60,
-   "acuityShows": "Public",
-   "use": "manual",
-   "onWebsite": false,
-   "inNewBookingSite": false,
-   "books": "Books one trade partner directly",
-   "code": "3 Man Project",
-   "calendars": null
-  },
-  {
    "id": 92257933,
    "name": "Professional Carpenter -2 hour minimum (77)",
    "category": "Schedule a Carpenter (By Trade Partner)",
@@ -67,7 +22,12 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "77",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 12830544,
+     "name": "Damian"
+    }
+   ]
   },
   {
    "id": 69242873,
@@ -82,7 +42,12 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "77",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 12830544,
+     "name": "Damian"
+    }
+   ]
   },
   {
    "id": 100289162,
@@ -97,7 +62,12 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "CP",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14748631,
+     "name": "Chris Paszek"
+    }
+   ]
   },
   {
    "id": 100288998,
@@ -112,7 +82,12 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "CP",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14748631,
+     "name": "Chris Paszek"
+    }
+   ]
   },
   {
    "id": 69240226,
@@ -127,7 +102,20 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "Chicago",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14748631,
+     "name": "Chris Paszek"
+    },
+    {
+     "id": 9485711,
+     "name": "Ray"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    }
+   ]
   },
   {
    "id": 96634287,
@@ -142,7 +130,12 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "DD",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 12830544,
+     "name": "Damian"
+    }
+   ]
   },
   {
    "id": 82845404,
@@ -157,7 +150,12 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "Darius",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2849069,
+     "name": "Darius"
+    }
+   ]
   },
   {
    "id": 61268676,
@@ -172,7 +170,12 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "Dm",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14112106,
+     "name": "Dmitry"
+    }
+   ]
   },
   {
    "id": 70599229,
@@ -188,7 +191,12 @@
    "books": "Books one trade partner directly",
    "code": "Dm",
    "sameName": 2,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14112106,
+     "name": "Dmitry"
+    }
+   ]
   },
   {
    "id": 96609175,
@@ -204,7 +212,12 @@
    "books": "Books one trade partner directly",
    "code": "Dm",
    "sameName": 2,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14112106,
+     "name": "Dmitry"
+    }
+   ]
   },
   {
    "id": 61862528,
@@ -219,7 +232,12 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "M",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    }
+   ]
   },
   {
    "id": 70354655,
@@ -234,7 +252,12 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "M",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    }
+   ]
   },
   {
    "id": 80662246,
@@ -249,7 +272,12 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "M",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    }
+   ]
   },
   {
    "id": 67690902,
@@ -264,7 +292,12 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "R",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 9485711,
+     "name": "Ray"
+    }
+   ]
   },
   {
    "id": 73352782,
@@ -280,7 +313,12 @@
    "books": "Books one trade partner directly",
    "code": "R",
    "sameName": 2,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 9485711,
+     "name": "Ray"
+    }
+   ]
   },
   {
    "id": 73352840,
@@ -296,7 +334,12 @@
    "books": "Books one trade partner directly",
    "code": "R",
    "sameName": 2,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 9485711,
+     "name": "Ray"
+    }
+   ]
   },
   {
    "id": 83742542,
@@ -311,7 +354,12 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "ScheduleV",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 12749140,
+     "name": "Schedule (V)"
+    }
+   ]
   },
   {
    "id": 97197575,
@@ -326,7 +374,72 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "ScheduleV Copy",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 12749140,
+     "name": "Schedule (V)"
+    }
+   ]
+  },
+  {
+   "id": 97197551,
+   "name": "2 Professional Craftsmen -2 hour minimum (ScheduleV)",
+   "category": "Schedule a Carpenter (By Trade Partner)",
+   "trade": "Carpentry",
+   "price": 298,
+   "minutes": 60,
+   "acuityShows": "Private",
+   "use": "manual",
+   "onWebsite": false,
+   "inNewBookingSite": false,
+   "books": "Books one trade partner directly",
+   "code": "ScheduleV crew of 2",
+   "calendars": [
+    {
+     "id": 12749140,
+     "name": "Schedule (V)"
+    }
+   ]
+  },
+  {
+   "id": 100718960,
+   "name": "2 Professional Craftspeople -2 hour minimum (ScheduleV)",
+   "category": "Schedule a Carpenter (By Trade Partner)",
+   "trade": "Carpentry",
+   "price": 698,
+   "minutes": 120,
+   "acuityShows": "Private",
+   "use": "manual",
+   "onWebsite": false,
+   "inNewBookingSite": false,
+   "books": "Books one trade partner directly",
+   "code": "ScheduleV crew of 2",
+   "calendars": [
+    {
+     "id": 12749140,
+     "name": "Schedule (V)"
+    }
+   ]
+  },
+  {
+   "id": 85411417,
+   "name": "3 Man Project - 2 Chore Taskers 1 Carpenter",
+   "category": "Schedule a Carpenter (By Trade Partner)",
+   "trade": "Carpentry",
+   "price": 695,
+   "minutes": 60,
+   "acuityShows": "Public",
+   "use": "manual",
+   "onWebsite": false,
+   "inNewBookingSite": false,
+   "books": "Books one trade partner directly",
+   "code": "crew of 3",
+   "calendars": [
+    {
+     "id": 12749140,
+     "name": "Schedule (V)"
+    }
+   ]
   },
   {
    "id": 47065572,
@@ -340,7 +453,24 @@
    "onWebsite": false,
    "inNewBookingSite": false,
    "books": "Staff picks by equipment needed",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14748631,
+     "name": "Chris Paszek"
+    },
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 9485711,
+     "name": "Ray"
+    },
+    {
+     "id": 9920732,
+     "name": "Dan"
+    }
+   ]
   },
   {
    "id": 61268636,
@@ -355,7 +485,34 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "sameName": 2,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14748631,
+     "name": "Chris Paszek"
+    },
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 9485711,
+     "name": "Ray"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    },
+    {
+     "id": 9920732,
+     "name": "Dan",
+     "maybe": "this calendar has 1 of the 2 types with this name"
+    },
+    {
+     "id": 14112106,
+     "name": "Dmitry",
+     "maybe": "this calendar has 1 of the 2 types with this name"
+    }
+   ]
   },
   {
    "id": 70531311,
@@ -370,7 +527,34 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "sameName": 2,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14748631,
+     "name": "Chris Paszek"
+    },
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 9485711,
+     "name": "Ray"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    },
+    {
+     "id": 9920732,
+     "name": "Dan",
+     "maybe": "this calendar has 1 of the 2 types with this name"
+    },
+    {
+     "id": 14112106,
+     "name": "Dmitry",
+     "maybe": "this calendar has 1 of the 2 types with this name"
+    }
+   ]
   },
   {
    "id": 67984506,
@@ -385,7 +569,12 @@
    "inNewBookingSite": false,
    "books": "Manual scheduling tool",
    "code": "Schedule",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2849069,
+     "name": "Darius"
+    }
+   ]
   },
   {
    "id": 62882502,
@@ -400,7 +589,16 @@
    "inNewBookingSite": false,
    "books": "Books one estimator directly",
    "code": "D",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 9920732,
+     "name": "Dan"
+    }
+   ]
   },
   {
    "id": 69243076,
@@ -415,7 +613,16 @@
    "inNewBookingSite": false,
    "books": "Books one estimator directly",
    "code": "D",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 12830544,
+     "name": "Damian"
+    },
+    {
+     "id": 9920732,
+     "name": "Dan"
+    }
+   ]
   },
   {
    "id": 70867646,
@@ -430,7 +637,12 @@
    "inNewBookingSite": false,
    "books": "Books one estimator directly",
    "code": "DN",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14112106,
+     "name": "Dmitry"
+    }
+   ]
   },
   {
    "id": 70562788,
@@ -445,7 +657,12 @@
    "inNewBookingSite": false,
    "books": "Books one estimator directly",
    "code": "M",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    }
+   ]
   },
   {
    "id": 74412121,
@@ -461,7 +678,26 @@
    "books": "Books one estimator directly",
    "code": "M",
    "sameName": 3,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    },
+    {
+     "id": 9920732,
+     "name": "Dan",
+     "maybe": "this calendar has 1 of the 3 types with this name"
+    },
+    {
+     "id": 12960776,
+     "name": "Hardware Store Hero",
+     "maybe": "this calendar has 1 of the 3 types with this name"
+    }
+   ]
   },
   {
    "id": 76548036,
@@ -477,7 +713,26 @@
    "books": "Books one estimator directly",
    "code": "M",
    "sameName": 3,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    },
+    {
+     "id": 9920732,
+     "name": "Dan",
+     "maybe": "this calendar has 1 of the 3 types with this name"
+    },
+    {
+     "id": 12960776,
+     "name": "Hardware Store Hero",
+     "maybe": "this calendar has 1 of the 3 types with this name"
+    }
+   ]
   },
   {
    "id": 82461655,
@@ -493,7 +748,26 @@
    "books": "Books one estimator directly",
    "code": "M",
    "sameName": 3,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    },
+    {
+     "id": 9920732,
+     "name": "Dan",
+     "maybe": "this calendar has 1 of the 3 types with this name"
+    },
+    {
+     "id": 12960776,
+     "name": "Hardware Store Hero",
+     "maybe": "this calendar has 1 of the 3 types with this name"
+    }
+   ]
   },
   {
    "id": 70956321,
@@ -508,7 +782,12 @@
    "inNewBookingSite": false,
    "books": "Books one estimator directly",
    "code": "M",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    }
+   ]
   },
   {
    "id": 39293691,
@@ -524,7 +803,25 @@
    "books": "Books one estimator directly",
    "code": "MDR",
    "sameName": 2,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 9485711,
+     "name": "Ray"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    },
+    {
+     "id": 9920732,
+     "name": "Dan",
+     "maybe": "this calendar has 1 of the 2 types with this name"
+    }
+   ]
   },
   {
    "id": 47866329,
@@ -540,7 +837,25 @@
    "books": "Books one estimator directly",
    "code": "MDR",
    "sameName": 2,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 9485711,
+     "name": "Ray"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    },
+    {
+     "id": 9920732,
+     "name": "Dan",
+     "maybe": "this calendar has 1 of the 2 types with this name"
+    }
+   ]
   },
   {
    "id": 61072954,
@@ -555,7 +870,28 @@
    "inNewBookingSite": false,
    "books": "Books one estimator directly",
    "code": "MDR",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 9485711,
+     "name": "Ray"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    },
+    {
+     "id": 9920732,
+     "name": "Dan"
+    },
+    {
+     "id": 12768476,
+     "name": "Samuel Rose"
+    }
+   ]
   },
   {
    "id": 88523630,
@@ -570,7 +906,12 @@
    "inNewBookingSite": false,
    "books": "Books one estimator directly",
    "code": "R",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 9485711,
+     "name": "Ray"
+    }
+   ]
   },
   {
    "id": 62506095,
@@ -585,7 +926,16 @@
    "inNewBookingSite": false,
    "books": "Books one estimator directly",
    "code": "R",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 9485711,
+     "name": "Ray"
+    }
+   ]
   },
   {
    "id": 64701785,
@@ -600,7 +950,12 @@
    "inNewBookingSite": false,
    "books": "Books one estimator directly",
    "code": "R",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 9485711,
+     "name": "Ray"
+    }
+   ]
   },
   {
    "id": 47065679,
@@ -616,7 +971,17 @@
    "books": "Books one trade partner directly",
    "code": "D",
    "sameName": 2,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius",
+     "maybe": "this calendar has 1 of the 2 types with this name"
+    },
+    {
+     "id": 9920732,
+     "name": "Dan"
+    }
+   ]
   },
   {
    "id": 61268725,
@@ -632,7 +997,17 @@
    "books": "Books one trade partner directly",
    "code": "D",
    "sameName": 2,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius",
+     "maybe": "this calendar has 1 of the 2 types with this name"
+    },
+    {
+     "id": 9920732,
+     "name": "Dan"
+    }
+   ]
   },
   {
    "id": 93678729,
@@ -647,7 +1022,12 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "DN",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14112106,
+     "name": "Dmitry"
+    }
+   ]
   },
   {
    "id": 96279226,
@@ -662,7 +1042,12 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "DN Copy",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14112106,
+     "name": "Dmitry"
+    }
+   ]
   },
   {
    "id": 62324779,
@@ -677,7 +1062,16 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "DR",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 2849069,
+     "name": "Darius"
+    }
+   ]
   },
   {
    "id": 64460661,
@@ -692,7 +1086,12 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "M",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    }
+   ]
   },
   {
    "id": 63222581,
@@ -707,7 +1106,12 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "M",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    }
+   ]
   },
   {
    "id": 68377633,
@@ -722,7 +1126,12 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "M 2",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    }
+   ]
   },
   {
    "id": 61268698,
@@ -737,7 +1146,24 @@
    "inNewBookingSite": false,
    "books": "Books one trade partner directly",
    "code": "R",
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 9485711,
+     "name": "Ray"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    },
+    {
+     "id": 14112106,
+     "name": "Dmitry"
+    }
+   ]
   },
   {
    "id": 47065521,
@@ -750,7 +1176,24 @@
    "use": "customers",
    "onWebsite": true,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14748631,
+     "name": "Chris Paszek"
+    },
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 9485711,
+     "name": "Ray"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    }
+   ]
   },
   {
    "id": 49406395,
@@ -763,7 +1206,24 @@
    "use": "customers",
    "onWebsite": true,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14748631,
+     "name": "Chris Paszek"
+    },
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 9485711,
+     "name": "Ray"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    }
+   ]
   },
   {
    "id": 6104291,
@@ -776,7 +1236,24 @@
    "use": "customers",
    "onWebsite": true,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14748631,
+     "name": "Chris Paszek"
+    },
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 9485711,
+     "name": "Ray"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    }
+   ]
   },
   {
    "id": 47065581,
@@ -789,7 +1266,24 @@
    "use": "customers",
    "onWebsite": true,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14748631,
+     "name": "Chris Paszek"
+    },
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 9485711,
+     "name": "Ray"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    }
+   ]
   },
   {
    "id": 47065648,
@@ -802,7 +1296,28 @@
    "use": "customers",
    "onWebsite": true,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14748631,
+     "name": "Chris Paszek"
+    },
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 9485711,
+     "name": "Ray"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    },
+    {
+     "id": 14112106,
+     "name": "Dmitry"
+    }
+   ]
   },
   {
    "id": 55839414,
@@ -816,7 +1331,12 @@
    "onWebsite": true,
    "inNewBookingSite": true,
    "sameName": 3,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14112106,
+     "name": "Dmitry"
+    }
+   ]
   },
   {
    "id": 58800997,
@@ -830,7 +1350,12 @@
    "onWebsite": true,
    "inNewBookingSite": true,
    "sameName": 3,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14112106,
+     "name": "Dmitry"
+    }
+   ]
   },
   {
    "id": 58801012,
@@ -844,7 +1369,12 @@
    "onWebsite": true,
    "inNewBookingSite": true,
    "sameName": 3,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14112106,
+     "name": "Dmitry"
+    }
+   ]
   },
   {
    "id": 56481505,
@@ -857,7 +1387,12 @@
    "use": "customers",
    "onWebsite": true,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14112106,
+     "name": "Dmitry"
+    }
+   ]
   },
   {
    "id": 37636341,
@@ -870,7 +1405,12 @@
    "use": "customers",
    "onWebsite": true,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 7222268,
+     "name": "Nic's Cleaning Service"
+    }
+   ]
   },
   {
    "id": 37636193,
@@ -883,7 +1423,12 @@
    "use": "customers",
    "onWebsite": true,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 7222268,
+     "name": "Nic's Cleaning Service"
+    }
+   ]
   },
   {
    "id": 37636284,
@@ -896,7 +1441,12 @@
    "use": "customers",
    "onWebsite": true,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 7222268,
+     "name": "Nic's Cleaning Service"
+    }
+   ]
   },
   {
    "id": 47065734,
@@ -909,7 +1459,12 @@
    "use": "customers",
    "onWebsite": true,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2798658,
+     "name": "Yuriy (licensed electrician)"
+    }
+   ]
   },
   {
    "id": 34596479,
@@ -922,7 +1477,12 @@
    "use": "customers",
    "onWebsite": false,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2849069,
+     "name": "Darius"
+    }
+   ]
   },
   {
    "id": 47066514,
@@ -935,7 +1495,12 @@
    "use": "customers",
    "onWebsite": false,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2849069,
+     "name": "Darius"
+    }
+   ]
   },
   {
    "id": 47066554,
@@ -948,7 +1513,12 @@
    "use": "customers",
    "onWebsite": false,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2849069,
+     "name": "Darius"
+    }
+   ]
   },
   {
    "id": 47066571,
@@ -961,7 +1531,12 @@
    "use": "customers",
    "onWebsite": false,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2849069,
+     "name": "Darius"
+    }
+   ]
   },
   {
    "id": 37635815,
@@ -974,7 +1549,12 @@
    "use": "customers",
    "onWebsite": true,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2798658,
+     "name": "Yuriy (licensed electrician)"
+    }
+   ]
   },
   {
    "id": 13507991,
@@ -987,7 +1567,12 @@
    "use": "customers",
    "onWebsite": false,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2849069,
+     "name": "Darius"
+    }
+   ]
   },
   {
    "id": 85083215,
@@ -1000,7 +1585,12 @@
    "use": "customers",
    "onWebsite": false,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 12721429,
+     "name": "DR"
+    }
+   ]
   },
   {
    "id": 85083903,
@@ -1013,7 +1603,12 @@
    "use": "customers",
    "onWebsite": false,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2849069,
+     "name": "Darius"
+    }
+   ]
   },
   {
    "id": 37635931,
@@ -1026,7 +1621,12 @@
    "use": "customers",
    "onWebsite": true,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2798658,
+     "name": "Yuriy (licensed electrician)"
+    }
+   ]
   },
   {
    "id": 60425945,
@@ -1039,7 +1639,12 @@
    "use": "customers",
    "onWebsite": true,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 9873266,
+     "name": "Licensed Mason"
+    }
+   ]
   },
   {
    "id": 34596234,
@@ -1052,7 +1657,12 @@
    "use": "customers",
    "onWebsite": false,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2849069,
+     "name": "Darius"
+    }
+   ]
   },
   {
    "id": 60424264,
@@ -1065,7 +1675,12 @@
    "use": "customers",
    "onWebsite": true,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 9873038,
+     "name": "Wallpaper Estimater"
+    }
+   ]
   },
   {
    "id": 49406610,
@@ -1078,7 +1693,28 @@
    "use": "customers",
    "onWebsite": true,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14748631,
+     "name": "Chris Paszek"
+    },
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 9485711,
+     "name": "Ray"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    },
+    {
+     "id": 14112106,
+     "name": "Dmitry"
+    }
+   ]
   },
   {
    "id": 47065690,
@@ -1091,7 +1727,32 @@
    "use": "customers",
    "onWebsite": true,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14748631,
+     "name": "Chris Paszek"
+    },
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 9485711,
+     "name": "Ray"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    },
+    {
+     "id": 9920732,
+     "name": "Dan"
+    },
+    {
+     "id": 12749140,
+     "name": "Schedule (V)"
+    }
+   ]
   },
   {
    "id": 64462217,
@@ -1104,7 +1765,20 @@
    "use": "customers",
    "onWebsite": true,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14748631,
+     "name": "Chris Paszek"
+    },
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    }
+   ]
   },
   {
    "id": 49406417,
@@ -1117,7 +1791,28 @@
    "use": "customers",
    "onWebsite": true,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14748631,
+     "name": "Chris Paszek"
+    },
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 9485711,
+     "name": "Ray"
+    },
+    {
+     "id": 12830544,
+     "name": "Damian"
+    },
+    {
+     "id": 14112106,
+     "name": "Dmitry"
+    }
+   ]
   },
   {
    "id": 47066259,
@@ -1130,7 +1825,20 @@
    "use": "customers",
    "onWebsite": false,
    "inNewBookingSite": true,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    },
+    {
+     "id": 9485711,
+     "name": "Ray"
+    },
+    {
+     "id": 9920732,
+     "name": "Dan"
+    }
+   ]
   },
   {
    "id": 40528316,
@@ -1144,7 +1852,12 @@
    "onWebsite": true,
    "inNewBookingSite": true,
    "sameName": 2,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10096401,
+     "name": "Mailbox Installation"
+    }
+   ]
   },
   {
    "id": 62522379,
@@ -1158,7 +1871,12 @@
    "onWebsite": true,
    "inNewBookingSite": true,
    "sameName": 2,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10096401,
+     "name": "Mailbox Installation"
+    }
+   ]
   },
   {
    "id": 64621446,
@@ -1171,7 +1889,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 9347521,
+     "name": "Nic"
+    }
+   ]
   },
   {
    "id": 47066819,
@@ -1184,7 +1907,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 7222268,
+     "name": "Nic's Cleaning Service"
+    }
+   ]
   },
   {
    "id": 47066835,
@@ -1197,7 +1925,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 7222268,
+     "name": "Nic's Cleaning Service"
+    }
+   ]
   },
   {
    "id": 47066841,
@@ -1210,7 +1943,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 7222268,
+     "name": "Nic's Cleaning Service"
+    }
+   ]
   },
   {
    "id": 37636693,
@@ -1223,7 +1961,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 7222268,
+     "name": "Nic's Cleaning Service"
+    }
+   ]
   },
   {
    "id": 37153397,
@@ -1236,7 +1979,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 7222268,
+     "name": "Nic's Cleaning Service"
+    }
+   ]
   },
   {
    "id": 47065754,
@@ -1249,7 +1997,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2798658,
+     "name": "Yuriy (licensed electrician)"
+    }
+   ]
   },
   {
    "id": 37622832,
@@ -1262,7 +2015,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2798658,
+     "name": "Yuriy (licensed electrician)"
+    }
+   ]
   },
   {
    "id": 47065747,
@@ -1275,7 +2033,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2798658,
+     "name": "Yuriy (licensed electrician)"
+    }
+   ]
   },
   {
    "id": 13507968,
@@ -1288,7 +2051,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2849069,
+     "name": "Darius"
+    }
+   ]
   },
   {
    "id": 34598678,
@@ -1301,7 +2069,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2798658,
+     "name": "Yuriy (licensed electrician)"
+    }
+   ]
   },
   {
    "id": 47066597,
@@ -1314,7 +2087,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2798658,
+     "name": "Yuriy (licensed electrician)"
+    }
+   ]
   },
   {
    "id": 47066604,
@@ -1327,7 +2105,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2798658,
+     "name": "Yuriy (licensed electrician)"
+    }
+   ]
   },
   {
    "id": 47066627,
@@ -1340,7 +2123,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2798658,
+     "name": "Yuriy (licensed electrician)"
+    }
+   ]
   },
   {
    "id": 91785922,
@@ -1353,7 +2141,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    }
+   ]
   },
   {
    "id": 43069550,
@@ -1366,7 +2159,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 10585167,
+     "name": "Marius"
+    }
+   ]
   },
   {
    "id": 37636597,
@@ -1379,7 +2177,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2798658,
+     "name": "Yuriy (licensed electrician)"
+    }
+   ]
   },
   {
    "id": 39961371,
@@ -1392,7 +2195,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2798658,
+     "name": "Yuriy (licensed electrician)"
+    }
+   ]
   },
   {
    "id": 47066180,
@@ -1405,7 +2213,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2798658,
+     "name": "Yuriy (licensed electrician)"
+    }
+   ]
   },
   {
    "id": 47066196,
@@ -1418,7 +2231,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2798658,
+     "name": "Yuriy (licensed electrician)"
+    }
+   ]
   },
   {
    "id": 47066215,
@@ -1431,7 +2249,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2798658,
+     "name": "Yuriy (licensed electrician)"
+    }
+   ]
   },
   {
    "id": 13507924,
@@ -1444,7 +2267,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2849069,
+     "name": "Darius"
+    }
+   ]
   },
   {
    "id": 34595925,
@@ -1457,7 +2285,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 12721429,
+     "name": "DR"
+    }
+   ]
   },
   {
    "id": 47066327,
@@ -1470,7 +2303,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2798658,
+     "name": "Yuriy (licensed electrician)"
+    }
+   ]
   },
   {
    "id": 47066340,
@@ -1483,7 +2321,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2798658,
+     "name": "Yuriy (licensed electrician)"
+    }
+   ]
   },
   {
    "id": 47066358,
@@ -1496,7 +2339,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2798658,
+     "name": "Yuriy (licensed electrician)"
+    }
+   ]
   },
   {
    "id": 91785859,
@@ -1509,7 +2357,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2849069,
+     "name": "Darius"
+    }
+   ]
   },
   {
    "id": 47066468,
@@ -1522,7 +2375,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2849069,
+     "name": "Darius"
+    }
+   ]
   },
   {
    "id": 47066474,
@@ -1535,7 +2393,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2849069,
+     "name": "Darius"
+    }
+   ]
   },
   {
    "id": 47066482,
@@ -1548,7 +2411,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2849069,
+     "name": "Darius"
+    }
+   ]
   },
   {
    "id": 13542491,
@@ -1561,7 +2429,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2849069,
+     "name": "Darius"
+    }
+   ]
   },
   {
    "id": 56960344,
@@ -1574,7 +2447,12 @@
    "use": "unused",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 9485711,
+     "name": "Ray"
+    }
+   ]
   },
   {
    "id": 95715366,
@@ -1587,7 +2465,12 @@
    "use": "not-a-service",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14318955,
+     "name": "Dog Walker"
+    }
+   ]
   },
   {
    "id": 95709520,
@@ -1600,7 +2483,12 @@
    "use": "not-a-service",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14318955,
+     "name": "Dog Walker"
+    }
+   ]
   },
   {
    "id": 95715308,
@@ -1613,7 +2501,12 @@
    "use": "not-a-service",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 14318955,
+     "name": "Dog Walker"
+    }
+   ]
   },
   {
    "id": 83315988,
@@ -1626,7 +2519,12 @@
    "use": "not-a-service",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 12721429,
+     "name": "DR"
+    }
+   ]
   },
   {
    "id": 101037664,
@@ -1639,7 +2537,12 @@
    "use": "not-a-service",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 12721429,
+     "name": "DR"
+    }
+   ]
   },
   {
    "id": 29402575,
@@ -1652,9 +2555,107 @@
    "use": "not-a-service",
    "onWebsite": false,
    "inNewBookingSite": false,
-   "calendars": null
+   "calendars": [
+    {
+     "id": 2849069,
+     "name": "Darius"
+    }
+   ]
   }
  ],
+ "calendars": [
+  {
+   "id": 14748631,
+   "name": "Chris Paszek",
+   "types": 15
+  },
+  {
+   "id": 10585167,
+   "name": "Marius",
+   "types": 34
+  },
+  {
+   "id": 9485711,
+   "name": "Ray",
+   "types": 24
+  },
+  {
+   "id": 12830544,
+   "name": "Damian",
+   "types": 23
+  },
+  {
+   "id": 9920732,
+   "name": "Dan",
+   "types": 11
+  },
+  {
+   "id": 2849069,
+   "name": "Darius",
+   "types": 18
+  },
+  {
+   "id": 14112106,
+   "name": "Dmitry",
+   "types": 15
+  },
+  {
+   "id": 14318955,
+   "name": "Dog Walker",
+   "types": 3
+  },
+  {
+   "id": 12721429,
+   "name": "DR",
+   "types": 4
+  },
+  {
+   "id": 2798658,
+   "name": "Yuriy (licensed electrician)",
+   "types": 18
+  },
+  {
+   "id": 12960776,
+   "name": "Hardware Store Hero",
+   "types": 1
+  },
+  {
+   "id": 9873266,
+   "name": "Licensed Mason",
+   "types": 1
+  },
+  {
+   "id": 10096401,
+   "name": "Mailbox Installation",
+   "types": 2
+  },
+  {
+   "id": 9347521,
+   "name": "Nic",
+   "types": 1
+  },
+  {
+   "id": 7222268,
+   "name": "Nic's Cleaning Service",
+   "types": 8
+  },
+  {
+   "id": 12768476,
+   "name": "Samuel Rose",
+   "types": 1
+  },
+  {
+   "id": 9873038,
+   "name": "Wallpaper Estimater",
+   "types": 1
+  },
+  {
+   "id": 12749140,
+   "name": "Schedule (V)",
+   "types": 6
+  }
+ ],
+ "calendarsRead": "Acuity calendars page, 2026-12-28",
  "inactive": [
   {
    "name": "Installation - Grab Bars (C)",

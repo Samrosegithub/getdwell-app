@@ -60,6 +60,11 @@ try {
     assert.ok(manual.some((t) => t.id === 83742542 && t.code === 'ScheduleV'));
     assert.ok(DB.types.some((t) => t.id === 47065648 && t.use === 'customers'));
     assert.ok(DB.types.filter((t) => t.use === 'unused').length > 10);
+    // calendars read from Acuity: each staff type lists the calendars it books
+    assert.deepEqual(DB.types.find((t) => t.id === 83742542).calendars, [{ id: 12749140, name: 'Schedule (V)' }]);
+    assert.deepEqual(DB.types.find((t) => t.id === 73352782).calendars.map((c) => c.name), ['Ray']);
+    assert.ok(DB.types.filter((t) => t.use === 'manual').every((t) => t.calendars.length >= 1));
+    assert.ok(DB.types.find((t) => t.id === 74412121).calendars.some((c) => c.name === 'Hardware Store Hero' && c.maybe));
   });
   await check('everything needs the office key', async () => {
     assert.equal((await fetch(live.base + '/admin/schedule')).status, 403);
@@ -111,7 +116,8 @@ try {
   const off = await start({ ACUITY_USER_ID: '', ACUITY_API_KEY: '' });
   await check('without the Acuity keys the list still loads and booking says what is missing', async () => {
     const r = await fetch(off.base + '/admin/api/manual', { headers: K }); const d = await r.json();
-    assert.equal(d.live, false); assert.ok(d.types.length > 100);
+    assert.equal(d.live, false); assert.ok(d.types.length > 100); assert.equal(d.calendars.length, 18);
+    assert.deepEqual(d.types.find((t) => t.id === 61268676).calendars, [{ id: 14112106, name: 'Dmitry' }]); // Dm
     const b = await fetch(off.base + '/admin/api/manual/book', { method: 'POST', headers: { ...K, 'Content-Type': 'application/json' }, body: JSON.stringify({ ...who, type: '73352782', datetime: '2027-01-05T08:00:00-0600' }) });
     assert.equal(b.status, 503); assert.match((await b.json()).message, /ACUITY_USER_ID/);
   });
