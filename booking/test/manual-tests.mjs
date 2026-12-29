@@ -133,6 +133,19 @@ try {
     assert.equal((await get('/admin/api/manual')).body.overrides['96609175'], undefined);
     assert.ok(existsSync(path.join(DATA, 'manual-calendars.json')));
   });
+  await check('going through the list: keep, don\'t keep and not sure marks are saved with notes', async () => {
+    const post = (b, h = K) => fetch(live.base + '/admin/api/manual/marks', { method: 'POST', headers: { ...h, 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
+    assert.equal((await post({ type: '73352782', mark: 'keep' }, {})).status, 403);
+    assert.equal((await post({ type: '73352782', mark: 'like' })).status, 400);
+    const before = calls.length;
+    let d = await (await post({ type: '73352782', mark: 'keep', note: 'Ray books these', by: 'Sam' })).json();
+    assert.equal(d.marks['73352782'].mark, 'keep'); assert.equal(d.marks['73352782'].note, 'Ray books these');
+    d = await (await post({ type: '62506095', mark: 'no' })).json(); assert.equal(d.marks['62506095'].mark, 'no');
+    d = await (await post({ type: '62506095', mark: null, note: 'Ask Marius first' })).json(); assert.deepEqual([d.marks['62506095'].mark, d.marks['62506095'].note], [undefined, 'Ask Marius first']);
+    d = await (await post({ type: '62506095', mark: null, note: '' })).json(); assert.equal(d.marks['62506095'], undefined);
+    assert.ok(calls.slice(before).every((c) => c.method === 'GET'), 'nothing is written to Acuity');
+    assert.equal((await get('/admin/api/manual')).body.marks['73352782'].mark, 'keep');
+  });
   live.child.kill();
   const off = await start({ ACUITY_USER_ID: '', ACUITY_API_KEY: '' });
   await check('without the Acuity keys the list still loads and booking says what is missing', async () => {
@@ -140,6 +153,7 @@ try {
     assert.equal(d.live, false); assert.ok(d.types.length > 100); assert.equal(d.calendars.length, 18);
     assert.deepEqual(d.types.find((t) => t.id === 61268676).calendars, [{ id: 14112106, name: 'Dmitry' }]); // Dm
     assert.deepEqual(d.overrides['73352782'].calendars, [501, 502]); // kept after a restart
+    assert.equal(d.marks['73352782'].mark, 'keep'); // marks kept too
     const b = await fetch(off.base + '/admin/api/manual/book', { method: 'POST', headers: { ...K, 'Content-Type': 'application/json' }, body: JSON.stringify({ ...who, type: '73352782', datetime: '2027-01-05T08:00:00-0600' }) });
     assert.equal(b.status, 503); assert.match((await b.json()).message, /ACUITY_USER_ID/);
   });

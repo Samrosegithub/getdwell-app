@@ -178,6 +178,12 @@ The key leaves the address bar as soon as the page opens and is kept only for th
   lists every edit next to what Acuity has, to copy or download for the move to our own scheduling platform.
   Booking someone Acuity doesn't have on that type yet shows a warning (use the office override).
 
+- **Go through the list**: one appointment type at a time (everything, or just staff, customer, unused types),
+  with its calendars and booking page; mark it **Keep**, **Don't keep** or **Not sure**, add a note, and it moves on
+  (keys: ← → K D S). "Only ones not marked yet" skips what's done; **What we marked** lists the three groups to
+  copy or download. Saved in `DATA_DIR/manual-marks.json`; nothing changes in Acuity. The marks also show as tags
+  and filters in the other tabs.
+
 `/admin/acuity-types?key=YOUR_ADMIN_KEY` (or `.json`) lists every Acuity type straight from the API, private ones
 included, with IDs and booking-page links, for looking up an ID during the review.
 

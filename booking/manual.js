@@ -8,6 +8,7 @@
 //   GET  /admin/api/manual/times         open times for a type (and calendar) on a day
 //   POST /admin/api/manual/book          books it in Acuity
 //   POST /admin/api/manual/calendars     edits which calendars a staff type books, in our list only (Acuity is not changed)
+//   POST /admin/api/manual/marks         marks a type while going through the list: keep, don't keep, not sure (with a note)
 import path from 'node:path';
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 
@@ -19,16 +20,20 @@ export function createManual({ HERE, dataDir, acuity, acuityOn, json, send, read
   const PAGE = path.join(HERE, 'public', 'schedule.html');
   let liveCache = { at: 0, value: null };
   // the office's edits to which calendars each staff type books: { "<typeId>": { calendars: [ids], by, at } }
-  const EDITS_FILE = path.join(dataDir || path.join(HERE, 'data'), 'manual-calendars.json');
-  async function loadEdits() { try { return JSON.parse(await readFile(EDITS_FILE, 'utf8')) || {}; } catch { return {}; } }
+  // and the marks from going through the list: { "<typeId>": { mark: 'keep'|'no'|'unsure', note, by, at } }
+  const DIR = dataDir || path.join(HERE, 'data');
+  const FILES = { calendars: path.join(DIR, 'manual-calendars.json'), marks: path.join(DIR, 'manual-marks.json') };
+  async function load(kind) { try { return JSON.parse(await readFile(FILES[kind], 'utf8')) || {}; } catch { return {}; } }
+  const loadEdits = () => load('calendars');
   let saving = Promise.resolve();
-  function saveEdits(edits) {
+  function store(kind, obj) {
     saving = saving.then(async () => {
-      await mkdir(path.dirname(EDITS_FILE), { recursive: true });
-      const tmp = EDITS_FILE + '.tmp'; await writeFile(tmp, JSON.stringify(edits, null, 1)); await rename(tmp, EDITS_FILE);
+      await mkdir(DIR, { recursive: true });
+      const tmp = FILES[kind] + '.tmp'; await writeFile(tmp, JSON.stringify(obj, null, 1)); await rename(tmp, FILES[kind]);
     });
     return saving;
   }
+  const saveEdits = (edits) => store('calendars', edits);
 
   async function db() { return JSON.parse(await readFile(DB_FILE, 'utf8')); }
 
@@ -69,7 +74,7 @@ export function createManual({ HERE, dataDir, acuity, acuityOn, json, send, read
       id: Number(a.id), name: String(a.name || ''), category: String(a.category || ''), price: a.price ?? '', minutes: Number(a.duration) || null,
       acuityShows: a.private ? 'Private' : 'Public', use: 'new', calendars: (a.calendarIDs || []).map((id) => ({ id: Number(id), name: calName.get(Number(id)) || `Calendar ${id}` })),
     })) : [];
-    return { live: Boolean(L), liveError, overrides: await loadEdits(), owner: base.owner, read: base.read, calendarsRead: L ? 'live from Acuity' : base.calendarsRead, counts: base.counts, types: [...types, ...added], calendars: L ? L.calendars : (base.calendars || []), inactive: base.inactive || [] };
+    return { live: Boolean(L), liveError, overrides: await loadEdits(), marks: await load('marks'), owner: base.owner, read: base.read, calendarsRead: L ? 'live from Acuity' : base.calendarsRead, counts: base.counts, types: [...types, ...added], calendars: L ? L.calendars : (base.calendars || []), inactive: base.inactive || [] };
   }
 
   return async function handleManual(req, res, url) {
@@ -116,6 +121,18 @@ export function createManual({ HERE, dataDir, acuity, acuityOn, json, send, read
       await saveEdits(edits);
       log(`Manual booking: calendars for type ${type} ${raw.calendars === null ? 'reset to Acuity' : 'set to ' + edits[type].calendars.join(', ')}`);
       json(res, 200, { ok: true, overrides: edits }); return true;
+    }
+
+    if (p === '/admin/api/manual/marks' && req.method === 'POST') {
+      const raw = await readBody(req);
+      const type = clean(raw.type, 12), mark = raw.mark === null ? null : clean(raw.mark, 10);
+      if (!ID_RE.test(type)) { json(res, 400, { message: 'Bad appointment type.' }); return true; }
+      if (mark !== null && !['keep', 'no', 'unsure'].includes(mark)) { json(res, 400, { message: 'Mark must be keep, no or unsure.' }); return true; }
+      const marks = await load('marks');
+      if (mark === null && !clean(raw.note, 500)) delete marks[type];
+      else marks[type] = { ...(mark ? { mark } : {}), ...(clean(raw.note, 500) ? { note: clean(raw.note, 500) } : {}), by: clean(raw.by, 60), at: new Date().toISOString() };
+      await store('marks', marks);
+      json(res, 200, { ok: true, marks }); return true;
     }
 
     if (p === '/admin/api/manual/book' && req.method === 'POST') {

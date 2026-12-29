@@ -13,6 +13,7 @@ header{background:#fff;border-bottom:1px solid var(--line);padding:18px 24px 0}
 h1{font-size:24px;margin:0}header p{margin:4px 0 12px;color:var(--soft)}
 .tabs{display:flex;gap:4px}.tabs button{font:700 16px var(--f);padding:12px 18px;border:0;border-bottom:3px solid transparent;background:none;color:var(--soft);cursor:pointer;min-height:48px}
 .tabs button[aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue)}
+@media (max-width:700px){.tabs{flex-wrap:wrap;gap:0 2px}.tabs button{padding:10px 10px;font-size:15px;min-height:44px}header{padding:14px 16px 0}main{padding:16px 14px 70px}}
 main{max-width:1100px;margin:0 auto;padding:20px 24px 80px}
 .banner{border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:16px}.banner.warn{background:var(--warnbg);color:var(--warn)}.banner.ok{background:var(--okbg);color:var(--ok)}.banner.bad{background:var(--badbg);color:var(--bad)}
 .steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
@@ -70,6 +71,17 @@ th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vert
 .trow2{display:flex;gap:10px;align-items:center}
 #changesBox{margin:0 0 14px}#changesBox h2{margin:0 0 4px;font-size:19px}
 @media (max-width:560px){.trow{flex-direction:column;align-items:stretch}.ract{justify-content:space-between}.trow2{flex-direction:column;align-items:stretch}}
+.mtag{display:inline-block;font:800 12px var(--f);padding:2px 8px;border-radius:6px;margin:2px 6px 0 0}.mtag.keep{background:var(--okbg);color:var(--ok)}.mtag.no{background:var(--badbg);color:var(--bad)}.mtag.unsure{background:var(--warnbg);color:var(--warn)}.mtag.open{background:#eef0f3;color:var(--soft)}
+.gostats{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}.gotrack{flex:1;min-width:160px;height:10px;background:#e6eaf0;border-radius:6px;overflow:hidden}#goBar{height:100%;background:var(--ok);width:0;transition:width .2s}
+.gocard{max-width:760px}.gohead{display:flex;justify-content:space-between;align-items:center;gap:8px}.goname{font-size:24px;margin:6px 0 4px}.gometa{color:var(--soft);font-size:15px}
+.gouse,.gofacts,.gocals{margin-top:10px;font-size:15px}a.bk.big{display:inline-block;margin-top:12px;font-size:16px}
+.gomarks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 4px}
+.gm{font:800 18px var(--f);min-height:60px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.gm.keep[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}.gm.no[aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:#fff}.gm.unsure[aria-pressed=true]{background:#b98900;border-color:#b98900;color:#fff}
+.gm.keep{border-color:#9cc3a9}.gm.no{border-color:#e3a6a6}.gm.unsure{border-color:#e5cf8a}
+.gonav{display:flex;justify-content:space-between;margin-top:14px}.gonav .chip{min-width:120px;text-align:center}
+#goSummary h2{margin:0 0 6px;font-size:19px}#goSummary h3{font-size:16px;margin:14px 0 4px}#goSummary ul{margin:0;padding-left:20px}#goSummary li{margin:4px 0}
+@media (max-width:520px){.gomarks{grid-template-columns:1fr}.goname{font-size:21px}}
 tr.grp td{background:#f2f5f9;font:800 13px var(--f);text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
 [hidden]{display:none!important}
 </style>
@@ -81,6 +93,7 @@ tr.grp td{background:#f2f5f9;font:800 13px var(--f);text-transform:uppercase;let
   <div class="tabs" role="tablist">
     <button type="button" role="tab" id="tabBook" aria-selected="true">Book someone</button>
     <button type="button" role="tab" id="tabStaff" aria-selected="false">Staff types and calendars</button>
+    <button type="button" role="tab" id="tabGo" aria-selected="false">Go through the list</button>
     <button type="button" role="tab" id="tabAll" aria-selected="false">All appointment types</button>
   </div>
 </header>
@@ -130,6 +143,15 @@ tr.grp td{background:#f2f5f9;font:800 13px var(--f);text-transform:uppercase;let
     <table id="staffTable" hidden><thead><tr><th>Staff appointment type</th><th>Calendars it books</th><th>ID</th><th>Check it</th></tr></thead><tbody id="staffRows"></tbody></table>
   </div>
 
+  <div id="viewGo" hidden>
+    <p class="muted">Go through the appointment types one at a time and mark the ones to keep. Nothing changes in Acuity; this is the list for cleaning it up after the review. Keys: ← → to move, K keep, D don’t keep, S not sure.</p>
+    <div class="filters"><div class="chips" id="goLists"></div></div>
+    <div class="sbar"><label class="check" style="margin:0"><input type="checkbox" id="goOpenBox"> <span>Only ones not marked yet</span></label><label class="check" style="margin:0"><input type="checkbox" id="goAutoBox" checked> <span>Go to the next one after marking</span></label><label class="sby">Your name <input type="text" id="goby" placeholder="For the change log"></label></div>
+    <div class="gostats"><div id="goCounts"></div><div class="gotrack"><div id="goBar"></div></div><span id="goSaved" class="muted"></span><button type="button" class="chip" id="goSumBtn">What we marked</button></div>
+    <section class="card gocard" id="goCard"></section>
+    <section class="card" id="goSummary" hidden></section>
+  </div>
+
   <div id="viewAll" hidden>
     <p class="muted" id="allIntro"></p>
     <div class="filters">
@@ -164,33 +186,46 @@ tr.grp td{background:#f2f5f9;font:800 13px var(--f);text-transform:uppercase;let
   const link = (id) => `https://app.acuityscheduling.com/schedule.php?owner=${encodeURIComponent(OWNER)}&appointmentType=${encodeURIComponent(id)}`;
   const st = { person: null, type: null, day: null, time: null, calendarForTime: null, open: new Set(), month: '' };
 
-  // ---------- calendar edits: which calendars each staff type books, in our list (Acuity is not changed)
-  let OV = {};
+  // ---------- our own data: calendar edits and keep marks (Acuity is not changed)
+  let OV = {}, MK = {};
   const calName = (id) => ((D.calendars || []).find((c) => String(c.id) === String(id)) || {}).name || ('Calendar ' + id);
   const effCals = (t) => OV[t.id] ? OV[t.id].calendars.map((id) => ({ id: Number(id), name: calName(id) })) : (Array.isArray(t.calendars) ? t.calendars : []);
   const acuityHas = (t, calId) => (Array.isArray(t.calendars) ? t.calendars : []).some((c) => String(c.id) === String(calId));
+  const markOf = (t) => (MK[t.id] && MK[t.id].mark) || '';
+  const MARKS = { keep: ['Keep', 'keep'], no: ['Don’t keep', 'no'], unsure: ['Not sure', 'unsure'] };
+  const markTag = (t) => markOf(t) ? `<span class="mtag ${markOf(t)}">${esc(MARKS[markOf(t)][0])}</span>` : '';
+  const KINDS = {
+    calendars: { get: () => OV, set: (o) => { OV = o || {}; }, api: '/admin/api/manual/calendars', local: 'dwellCalEdits', col: 'calendars' },
+    marks: { get: () => MK, set: (o) => { MK = o || {}; }, api: '/admin/api/manual/marks', local: 'dwellTypeMarks', col: 'marks' },
+  };
+  const whoAmI = () => { try { return localStorage.getItem('dwellBookedBy') || ''; } catch (e) { return ''; } };
   const Store = {
     mode: 'none', db: null,
     async init() {
-      if (!D.preview) { OV = D.overrides || {}; this.mode = 'server'; return; }
-      try { OV = JSON.parse(localStorage.getItem('dwellCalEdits') || '{}') || {}; } catch (e) { OV = {}; }
+      if (!D.preview) { OV = D.overrides || {}; MK = D.marks || {}; this.mode = 'server'; return; }
+      for (const k of Object.values(KINDS)) { try { k.set(JSON.parse(localStorage.getItem(k.local) || '{}')); } catch (e) { k.set({}); } }
       const c = window.claude;
       if (c && c.use) { try { this.db = await Promise.race([c.use('db'), new Promise((r) => setTimeout(() => r(null), 8000))]); } catch (e) { this.db = null; } }
       if (this.db) {
         this.mode = 'db';
-        try { this.db.collection('calendars').onSnapshot((snap) => { const o = {}; snap.docs.forEach((d) => { o[d.id] = d.data(); }); OV = o; rerender(); }, () => {}); } catch (e) {}
+        for (const k of Object.values(KINDS)) {
+          try { this.db.collection(k.col).onSnapshot((snap) => { const o = {}; snap.docs.forEach((d) => { o[d.id] = d.data(); }); k.set(o); rerender(); }, () => {}); } catch (e) {}
+        }
       } else this.mode = 'local';
     },
-    async save(typeId, rec) {
-      const id = String(typeId);
-      if (rec) OV[id] = rec; else delete OV[id];
-      if (this.mode === 'server') { const r = await api('/admin/api/manual/calendars', { method: 'POST', body: JSON.stringify({ type: id, calendars: rec ? rec.calendars : null, by: rec ? rec.by : '' }) }); OV = r.overrides || OV; }
-      else if (this.mode === 'db') await (rec ? this.db.doc('calendars/' + id).set(rec) : this.db.doc('calendars/' + id).delete());
-      else { try { localStorage.setItem('dwellCalEdits', JSON.stringify(OV)); } catch (e) {} }
+    async put(kind, typeId, rec) {
+      const K = KINDS[kind], id = String(typeId), o = K.get();
+      if (rec) o[id] = rec; else delete o[id];
+      if (this.mode === 'server') {
+        const body = kind === 'calendars' ? { type: id, calendars: rec ? rec.calendars : null, by: rec ? rec.by : '' } : { type: id, mark: (rec && rec.mark) || null, note: (rec && rec.note) || '', by: rec ? rec.by : '' };
+        const r = await api(K.api, { method: 'POST', body: JSON.stringify(body) }); K.set(kind === 'calendars' ? r.overrides : r.marks);
+      } else if (this.mode === 'db') await (rec ? this.db.doc(K.col + '/' + id).set(rec) : this.db.doc(K.col + '/' + id).delete());
+      else { try { localStorage.setItem(K.local, JSON.stringify(o)); } catch (e) {} }
     },
+    save(typeId, rec) { return this.put('calendars', typeId, rec); },
     where() { return this.mode === 'server' ? 'Saved on the booking server, for everyone' : this.mode === 'db' ? 'Saved with this page, for everyone who opens it' : 'Saved in this browser only'; },
   };
-  function rerender() { renderPeople(); renderTypes(); renderSum(); if (!$('viewStaff').hidden) renderStaff(); if (!$('viewAll').hidden) renderAll(); }
+  function rerender() { renderPeople(); renderTypes(); renderSum(); if (!$('viewStaff').hidden) renderStaff(); if (!$('viewAll').hidden) renderAll(); if (!$('viewGo').hidden) renderGo(); }
   const isMine = (t, calId) => { const cs = effCals(t); return cs.length === 1 && String(cs[0].id) === String(calId); };
 
   // ---------- people: each calendar a staff type books (or the code in the type's name if it has none)
@@ -308,22 +343,32 @@ tr.grp td{background:#f2f5f9;font:800 13px var(--f);text-transform:uppercase;let
     const er = ev.target.closest('[data-ereset]');
     if (er) { const t = er.closest('.editor').dataset.editorType; $('saveState').textContent = 'Saving…'; try { await Store.save(t, null); editing = null; rerender(); renderStaff(); } catch (e) { $('saveState').textContent = 'Not saved: ' + e.message; } return; }
     if (ev.target.closest('#openChanges')) { $('changesBox').hidden = !$('changesBox').hidden; if (!$('changesBox').hidden) { renderChanges(); $('changesBox').scrollIntoView({ block: 'start' }); } return; }
+    const gl = ev.target.closest('[data-gol]');
+    if (gl) { goList = gl.dataset.gol; goId = null; renderGo(); return; }
+    const gm = ev.target.closest('[data-gomark]');
+    if (gm) { markCurrent(gm.dataset.gomark); return; }
+    if (ev.target.closest('#goNext')) { goStep(1); return; }
+    if (ev.target.closest('#goPrev')) { goStep(-1); return; }
+    if (ev.target.closest('#goSumBtn')) { $('goSummary').hidden = !$('goSummary').hidden; if (!$('goSummary').hidden) { renderGoSummary(); $('goSummary').scrollIntoView({ block: 'start' }); } return; }
     const uf = ev.target.closest('[data-use]');
     if (uf) { useF = uf.dataset.use; renderAll(); return; }
   });
   ['fn', 'ln', 'ph', 'em', 'dt'].forEach((id) => $(id).addEventListener('input', renderSum));
+  $('goOpenBox').addEventListener('change', () => { goOpen = $('goOpenBox').checked; if (goOpen) { const t = D.types.find((x) => x.id === goId); if (t && markOf(t)) goStep(1); else renderGo(); } else renderGo(); });
+  $('goAutoBox').addEventListener('change', () => { goAuto = $('goAutoBox').checked; });
   $('override').addEventListener('change', () => { $('overrideBox').hidden = !$('override').checked; renderSum(); });
-  $('tabBook').addEventListener('click', () => tab('book')); $('tabStaff').addEventListener('click', () => tab('staff')); $('tabAll').addEventListener('click', () => tab('all'));
-  function tab(w) { [['tabBook', 'book'], ['tabStaff', 'staff'], ['tabAll', 'all']].forEach(([id, k]) => $(id).setAttribute('aria-selected', String(w === k))); $('viewBook').hidden = w !== 'book'; $('viewStaff').hidden = w !== 'staff'; $('viewAll').hidden = w !== 'all'; if (w === 'all') renderAll(); if (w === 'staff') renderStaff(); window.scrollTo(0, 0); }
+  $('tabBook').addEventListener('click', () => tab('book')); $('tabStaff').addEventListener('click', () => tab('staff')); $('tabGo').addEventListener('click', () => tab('go')); $('tabAll').addEventListener('click', () => tab('all'));
+  function tab(w) { [['tabBook', 'book'], ['tabStaff', 'staff'], ['tabGo', 'go'], ['tabAll', 'all']].forEach(([id, k]) => $(id).setAttribute('aria-selected', String(w === k))); $('viewBook').hidden = w !== 'book'; $('viewStaff').hidden = w !== 'staff'; $('viewGo').hidden = w !== 'go'; $('viewAll').hidden = w !== 'all'; if (w === 'all') renderAll(); if (w === 'staff') renderStaff(); if (w === 'go') { $('goby').value = $('goby').value || whoAmI(); renderGo(); } window.scrollTo(0, 0); }
   // ---------- all appointment types: what each one is used for
   const USE = { manual: ['Manual booking', 'Books one person directly; not on getdwell.com'], customers: ['Customers book it', 'Used by getdwell.com or the new booking site'], unused: ['Not used anywhere', 'Not on getdwell.com, not in the new booking site, not a manual tool: could be removed from Acuity after the review'], 'not-a-service': ['Not a home service', 'Calls, demos, dog walking'], new: ['New in Acuity', 'Made in Acuity after this list was built'] };
   let useF = 'all';
   function renderAll() {
     const q = $('q').value.trim().toLowerCase();
     const counts = {}; D.types.forEach((t) => { counts[t.use] = (counts[t.use] || 0) + 1; });
-    $('useF').innerHTML = [['all', 'All', D.types.length], ...Object.keys(USE).filter((k) => counts[k]).map((k) => [k, USE[k][0], counts[k]])].map(([k, l, n]) => `<button type="button" class="chip" data-use="${k}" aria-pressed="${useF === k}">${esc(l)} <small>${n}</small></button>`).join('');
-    const rows = D.types.filter((t) => (useF === 'all' || t.use === useF) && (!q || `${t.name} ${t.code || ''} ${t.id} ${t.category} ${t.trade || ''}`.toLowerCase().includes(q)));
-    $('allRows').innerHTML = rows.map((t) => `<tr><td><b>${esc(t.name)}</b><div class="muted" style="font-size:13px">${esc(t.category)}${t.code ? ' · code ' + esc(t.code) : ''} · ${[money(t.price), dur(t.minutes), t.acuityShows].filter(Boolean).map(esc).join(' · ')}</div></td><td><code>${esc(t.id)}</code></td><td><span class="tag ${t.use === 'customers' ? 'blue' : t.use === 'manual' ? '' : 'grey'}">${esc((USE[t.use] || [t.use])[0])}</span>${t.onWebsite ? '<div class="muted" style="font-size:13px">on getdwell.com</div>' : ''}${t.inNewBookingSite ? '<div class="muted" style="font-size:13px">in the new booking site</div>' : ''}</td><td>${effCals(t).length ? effCals(t).map((c) => esc(c.name)).join(', ') : '<span class="muted">none</span>'}${OV[t.id] ? ' <span class="tag">edited here</span>' : ''}</td><td><a class="bk" href="${esc(link(t.id))}" target="_blank" rel="noopener noreferrer">Booking page ↗</a></td></tr>`).join('') || '<tr><td colspan="5" class="muted">No types match.</td></tr>';
+    const mc = { keep: 0, no: 0, unsure: 0 }; D.types.forEach((t) => { if (markOf(t)) mc[markOf(t)]++; });
+    $('useF').innerHTML = [['all', 'All', D.types.length], ...Object.keys(USE).filter((k) => counts[k]).map((k) => [k, USE[k][0], counts[k]]), ...Object.entries(MARKS).filter(([v]) => mc[v]).map(([v, [l]]) => ['m:' + v, 'Marked: ' + l, mc[v]])].map(([k, l, n]) => `<button type="button" class="chip" data-use="${k}" aria-pressed="${useF === k}">${esc(l)} <small>${n}</small></button>`).join('');
+    const rows = D.types.filter((t) => (useF === 'all' || t.use === useF || (useF.startsWith('m:') && (markOf(t) || 'open') === useF.slice(2))) && (!q || `${t.name} ${t.code || ''} ${t.id} ${t.category} ${t.trade || ''}`.toLowerCase().includes(q)));
+    $('allRows').innerHTML = rows.map((t) => `<tr><td><b>${esc(t.name)}</b><div class="muted" style="font-size:13px">${esc(t.category)}${t.code ? ' · code ' + esc(t.code) : ''} · ${[money(t.price), dur(t.minutes), t.acuityShows].filter(Boolean).map(esc).join(' · ')}</div></td><td><code>${esc(t.id)}</code></td><td><span class="tag ${t.use === 'customers' ? 'blue' : t.use === 'manual' ? '' : 'grey'}">${esc((USE[t.use] || [t.use])[0])}</span>${markTag(t)}${t.onWebsite ? '<div class="muted" style="font-size:13px">on getdwell.com</div>' : ''}${t.inNewBookingSite ? '<div class="muted" style="font-size:13px">in the new booking site</div>' : ''}</td><td>${effCals(t).length ? effCals(t).map((c) => esc(c.name)).join(', ') : '<span class="muted">none</span>'}${OV[t.id] ? ' <span class="tag">edited here</span>' : ''}</td><td><a class="bk" href="${esc(link(t.id))}" target="_blank" rel="noopener noreferrer">Booking page ↗</a></td></tr>`).join('') || '<tr><td colspan="5" class="muted">No types match.</td></tr>';
   }
   $('q').addEventListener('input', renderAll);
   // ---------- staff types and the calendars they book: by person (their own first) or by type, editable
@@ -347,7 +392,7 @@ tr.grp td{background:#f2f5f9;font:800 13px var(--f);text-transform:uppercase;let
   }
   function personRow(t, calId) {
     const others = effCals(t).filter((c) => String(c.id) !== String(calId)).map((c) => c.name);
-    return `<div class="trow"><div><b>${esc(t.name)}</b><div class="muted" style="font-size:13px">${meta(t)}</div>${others.length ? `<span class="tag grey">Also ${esc(others.join(', '))}</span>` : ''}${editedTag(t)}</div><div class="ract"><button type="button" class="cal" data-bookcal="${esc(calId)}" data-booktype="${esc(t.id)}">Book</button><a class="bk" href="${esc(link(t.id))}" target="_blank" rel="noopener noreferrer">Booking page ↗</a></div></div>`;
+    return `<div class="trow"><div><b>${esc(t.name)}</b><div class="muted" style="font-size:13px">${meta(t)}</div>${markTag(t)}${others.length ? `<span class="tag grey">Also ${esc(others.join(', '))}</span>` : ''}${editedTag(t)}</div><div class="ract"><button type="button" class="cal" data-bookcal="${esc(calId)}" data-booktype="${esc(t.id)}">Book</button><a class="bk" href="${esc(link(t.id))}" target="_blank" rel="noopener noreferrer">Booking page ↗</a></div></div>`;
   }
   function renderStaff() {
     const staff = staffTypes(), q = $('sq').value.trim().toLowerCase();
@@ -430,6 +475,81 @@ tr.grp td{background:#f2f5f9;font:800 13px var(--f);text-transform:uppercase;let
     st.person = p; st.type = p.types.find((t) => String(t.id) === String(typeId)) || null; st.day = null; st.time = null; st.calendarForTime = null;
     renderPeople(); renderTypes(); renderDays(); await loadOpen(); renderDays(); renderSum();
   }
+  // ---------- go through the list, one type at a time, and mark the ones to keep
+  let goList = 'all', goOpen = false, goId = null, goAuto = true, goNoteT = null;
+  const GOLISTS = [['all', 'Everything'], ['manual', 'Staff types'], ['customers', 'Customers book it'], ['unused', 'Not used anywhere'], ['not-a-service', 'Not home services'], ['new', 'New in Acuity']];
+  const goFull = () => D.types.filter((t) => goList === 'all' || t.use === goList);
+  function goCurrent(full) {
+    let t = full.find((x) => x.id === goId);
+    if (!t) t = (goOpen ? full.find((x) => !markOf(x)) : null) || full[0] || null;
+    goId = t ? t.id : null; return t;
+  }
+  function goStep(dir) {
+    const full = goFull(); if (!full.length) return;
+    let k = full.findIndex((x) => x.id === goId); if (k < 0) k = dir > 0 ? -1 : full.length;
+    for (let j = k + dir; j >= 0 && j < full.length; j += dir) { if (!goOpen || !markOf(full[j])) { goId = full[j].id; renderGo(); return; } }
+    renderGo(true);
+  }
+  function renderGo(atEnd) {
+    const full = goFull(), counts = { keep: 0, no: 0, unsure: 0, open: 0 };
+    full.forEach((t) => { counts[markOf(t) || 'open']++; });
+    const all = {}; D.types.forEach((t) => { all[t.use] = (all[t.use] || 0) + 1; });
+    $('goLists').innerHTML = GOLISTS.filter(([k]) => k === 'all' || all[k]).map(([k, l]) => `<button type="button" class="chip" data-gol="${k}" aria-pressed="${goList === k}">${esc(l)} <small>${k === 'all' ? D.types.length : all[k]}</small></button>`).join('');
+    $('goCounts').innerHTML = `<span class="mtag keep">Keep ${counts.keep}</span><span class="mtag no">Don’t keep ${counts.no}</span><span class="mtag unsure">Not sure ${counts.unsure}</span><span class="mtag open">Not marked ${counts.open}</span>`;
+    $('goBar').style.width = full.length ? Math.round(100 * (full.length - counts.open) / full.length) + '%' : '0%';
+    const t = goCurrent(full);
+    if (!t) { $('goCard').innerHTML = '<p class="muted">Nothing in this list.</p>'; return; }
+    const k = full.indexOf(t), m = markOf(t), cs = effCals(t), note = (MK[t.id] && MK[t.id].note) || '';
+    const left = goOpen ? full.filter((x) => !markOf(x) && x !== t).length : null;
+    $('goCard').innerHTML = `${atEnd ? `<div class="banner ok">${goOpen && !counts.open ? 'Every type in this list is marked.' : 'That’s the end of this list.'}</div>` : ''}
+      <div class="gohead"><span class="muted">${k + 1} of ${full.length}${left !== null ? ` · ${left} more not marked` : ''}</span>${markTag(t)}</div>
+      <h2 class="goname">${esc(t.name)}</h2>
+      <div class="gometa">${[t.category, money(t.price), dur(t.minutes), 'ID ' + t.id, t.acuityShows].filter(Boolean).map(esc).join(' · ')}</div>
+      <div class="gouse"><span class="tag ${t.use === 'customers' ? 'blue' : t.use === 'manual' ? '' : 'grey'}">${esc((USE[t.use] || [t.use])[0])}</span> <span class="muted">${esc((USE[t.use] || ['', ''])[1])}</span></div>
+      <div class="gofacts">${t.onWebsite ? '<span class="tag blue">On getdwell.com</span>' : '<span class="tag grey">Not on getdwell.com</span>'}${t.inNewBookingSite ? '<span class="tag blue">In the new booking site</span>' : ''}${t.code ? `<span class="tag grey">Code ${esc(t.code)}</span>` : ''}${t.books ? `<span class="tag">${esc(t.books)}</span>` : ''}${t.sameName ? `<span class="tag grey">${t.sameName} types share this name</span>` : ''}</div>
+      <div class="gocals"><b>Calendars:</b> ${cs.length ? cs.map((c) => esc(c.name) + (c.maybe ? ' ?' : '')).join(', ') : '<span class="muted">none</span>'}${OV[t.id] ? ' <span class="tag">edited here</span>' : ''}</div>
+      <a class="bk big" href="${esc(link(t.id))}" target="_blank" rel="noopener noreferrer">Open its booking page in Acuity ↗</a>
+      <div class="gomarks">${Object.entries(MARKS).map(([v, [l]]) => `<button type="button" class="gm ${v}" data-gomark="${v}" aria-pressed="${m === v}">${esc(l)}</button>`).join('')}</div>
+      <label for="goNote">Note</label><textarea id="goNote" placeholder="Why keep it, or what to change">${esc(note)}</textarea>
+      <div class="gonav"><button type="button" class="chip" id="goPrev"${k === 0 ? ' disabled' : ''}>← Back</button><button type="button" class="chip" id="goNext">Next →</button></div>`;
+    $('goNote').addEventListener('input', () => { clearTimeout(goNoteT); const id = t.id, v = $('goNote').value; goNoteT = setTimeout(() => saveMark(id, markOf(t), v), 600); });
+    $('goSaved').textContent = Store.where();
+    if (!$('goSummary').hidden) renderGoSummary();
+  }
+  async function saveMark(typeId, mark, note) {
+    const by = ($('goby').value || '').trim(); try { localStorage.setItem('dwellBookedBy', by); } catch (e) {}
+    const rec = mark || (note || '').trim() ? { ...(mark ? { mark } : {}), ...((note || '').trim() ? { note: note.trim() } : {}), by, at: new Date().toISOString() } : null;
+    $('goSaved').textContent = 'Saving…';
+    try { await Store.put('marks', typeId, rec); $('goSaved').textContent = Store.where(); } catch (e) { $('goSaved').textContent = 'Not saved: ' + e.message; }
+  }
+  async function markCurrent(v) {
+    const t = D.types.find((x) => x.id === goId); if (!t) return;
+    const next = markOf(t) === v ? '' : v, note = $('goNote') ? $('goNote').value : ((MK[t.id] && MK[t.id].note) || '');
+    clearTimeout(goNoteT);
+    await saveMark(t.id, next, note);
+    renderGo();
+    if (next && goAuto) setTimeout(() => goStep(1), 250);
+  }
+  function renderGoSummary() {
+    const groups = Object.entries(MARKS).map(([v, [l]]) => [v, l, D.types.filter((t) => markOf(t) === v)]);
+    $('goSummary').innerHTML = `<h2>What we marked</h2>` + groups.map(([v, l, ts]) => `<h3><span class="mtag ${v}">${esc(l)}</span> ${ts.length}</h3>${ts.length ? '<ul>' + ts.map((t) => `<li><b>${esc(t.name)}</b> <span class="muted">ID ${esc(t.id)} · ${esc((USE[t.use] || [t.use])[0])}${MK[t.id].note ? ' · ' + esc(MK[t.id].note) : ''}${MK[t.id].by ? ' · ' + esc(MK[t.id].by) : ''}</span></li>`).join('') + '</ul>' : '<p class="muted">None yet.</p>'}`).join('') + `<div class="eact"><button type="button" class="chip" id="goCopy">Copy as text</button><button type="button" class="chip" id="goDl">Download (JSON)</button></div>`;
+    const txt = () => groups.map(([v, l, ts]) => `${l} (${ts.length})\n` + ts.map((t) => `- ${t.name} (${t.id})${MK[t.id].note ? ': ' + MK[t.id].note : ''}`).join('\n')).join('\n\n');
+    $('goCopy').addEventListener('click', () => { navigator.clipboard && navigator.clipboard.writeText(txt()).then(() => { $('goCopy').textContent = 'Copied'; setTimeout(() => { $('goCopy').textContent = 'Copy as text'; }, 1200); }); });
+    $('goDl').addEventListener('click', async () => {
+      const data = JSON.stringify({ read: D.read, marks: Object.fromEntries(Object.entries(MK).map(([id, r]) => [id, { ...r, name: (D.types.find((t) => String(t.id) === id) || {}).name }])) }, null, 1), filename = 'appointment-types-to-keep.json';
+      const c = window.claude;
+      if (D.preview && c && c.use) { try { const d = await c.use('downloads'); if (d) { await d.save({ filename, data }); return; } } catch (e) { return; } }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = filename; a.click();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if ($('viewGo').hidden || e.target.closest('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowRight') { goStep(1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { goStep(-1); e.preventDefault(); }
+    else if (e.key === 'k' || e.key === 'K') markCurrent('keep');
+    else if (e.key === 'd' || e.key === 'D') markCurrent('no');
+    else if (e.key === 's' || e.key === 'S') markCurrent('unsure');
+  });
   // ---------- start
   (async () => {
     try { $('by').value = localStorage.getItem('dwellBookedBy') || ''; } catch (e) {}
