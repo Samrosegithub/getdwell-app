@@ -10,6 +10,7 @@
 import path from 'node:path';
 import { readFileSync, existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
+import { createGuides } from './guides.js';
 
 export function createMarketplace({ HERE, env, acuity, json, send, readBody, clean, tooMany, log, businessTz, jobberForBooking, whenText }) {
   const MASTER = JSON.parse(readFileSync(path.join(HERE, 'config', 'services.json'), 'utf8'));
@@ -138,6 +139,8 @@ export function createMarketplace({ HERE, env, acuity, json, send, readBody, cle
     return send(res, 200, html, 'text/html; charset=utf-8', { 'Cache-Control': 'no-cache' });
   }
 
+  const handleGuide = createGuides({ base: (env.WORDPRESS_URL || 'https://getdwell.com').replace(/\/$/, ''), json, log });
+
   // Returns true when it handled the request
   return async function handleMarketplace(req, res, url) {
     const p = url.pathname;
@@ -160,6 +163,8 @@ export function createMarketplace({ HERE, env, acuity, json, send, readBody, cle
       json(res, 200, out); return true;
     }
     if (p === '/api/mkt/config') { json(res, 200, { acuity: ACUITY, card: STRIPE_ON, stripeKey: STRIPE_ON ? STRIPE.pk : '' }); return true; }
+
+    if (p.startsWith('/api/mkt/guide/') && req.method === 'GET') { await handleGuide(res, p.slice('/api/mkt/guide/'.length)); return true; }
 
     if (p === '/api/mkt/dates' && req.method === 'GET') {
       const r = resolve(url.searchParams.get('kind'), url.searchParams.get('zip'));
