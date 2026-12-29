@@ -12,7 +12,7 @@ check('nothing changes without edits', () => {
   const { master: M, report } = applyReview(master, {});
   assert.deepEqual(M, master); assert.equal(report.length, 0);
   const rows = sheetRows(M); assert.equal(rows.length, 55);
-  assert.deepEqual(rows[7].slice(0, 5), ['Handyman', 'Handyman Services', 'Book online', 'Professional Craftsperson - 2 hours (TN) (one per area)', 'Northshore 47065648 · Chicagoland 47065690 · Less than 20 min 49406610 · 20-40 min 49406417 · Greater than 40 min 64462217']);
+  assert.deepEqual(rows[7].slice(0, 5), ['Craftsman / Handyman', 'Handyman Services', 'Book online', 'Professional Craftsperson - 2 hours (TN) (one per area)', 'Northshore 47065648 · Chicagoland 47065690 · Less than 20 min 49406610 · 20-40 min 49406417 · Greater than 40 min 64462217']);
   assert.equal(rows[0][2], 'Contact form'); assert.match(rows[7][8], /two hours at \$349/);
 });
 

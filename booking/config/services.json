@@ -716,7 +716,7 @@
   },
   {
    "id": "s05",
-   "category": "Carpentry",
+   "category": "Craftsman / Handyman",
    "service": "Carpentry Services",
    "pill": "Carpentry Services",
    "key": "Carpentry Services",
@@ -731,7 +731,7 @@
   },
   {
    "id": "s06",
-   "category": "Carpentry",
+   "category": "Craftsman / Handyman",
    "service": "Custom Cabinets & Built-ins",
    "pill": "Custom Cabinets & Built-ins",
    "key": "Carpentry: Custom Cabinets & Built-ins",
@@ -746,7 +746,7 @@
   },
   {
    "id": "s07",
-   "category": "Carpentry",
+   "category": "Craftsman / Handyman",
    "service": "Bi-fold Door Repair",
    "pill": "Bi-fold Door Repair",
    "key": "Bi-fold Door Repair",
@@ -761,7 +761,7 @@
   },
   {
    "id": "s08",
-   "category": "Handyman",
+   "category": "Craftsman / Handyman",
    "service": "Handyman Services",
    "pill": "Handyman Services",
    "key": "Handyman Services",
@@ -773,7 +773,7 @@
   },
   {
    "id": "s09",
-   "category": "Handyman",
+   "category": "Craftsman / Handyman",
    "service": "Chore Taskers (Handyman Lite)",
    "pill": "Chore Taskers (Handyman Lite)",
    "key": "Chore Taskers (Handyman Lite)",
@@ -785,7 +785,7 @@
   },
   {
    "id": "s10",
-   "category": "Handyman",
+   "category": "Craftsman / Handyman",
    "service": "Drywall Repair",
    "pill": "Drywall Repair",
    "key": "Drywall Repair: Wall & Ceiling",
@@ -797,7 +797,7 @@
   },
   {
    "id": "s11",
-   "category": "Handyman",
+   "category": "Craftsman / Handyman",
    "service": "Grab Bar & Railing Installation",
    "pill": "Grab Bar & Railing Installation",
    "key": "Grab Bar & Railing Installation",
@@ -809,7 +809,7 @@
   },
   {
    "id": "s12",
-   "category": "Handyman",
+   "category": "Craftsman / Handyman",
    "service": "Junk Pickup",
    "pill": "Junk Pickup",
    "key": "Junk Pickup",
@@ -821,7 +821,7 @@
   },
   {
    "id": "s13",
-   "category": "Handyman",
+   "category": "Craftsman / Handyman",
    "service": "Move Out Cleanup",
    "pill": "Move Out Cleanup",
    "key": "Move Out Cleanup",
@@ -833,7 +833,7 @@
   },
   {
    "id": "s14",
-   "category": "Handyman",
+   "category": "Craftsman / Handyman",
    "service": "Attic Vacuum & Cleanup",
    "pill": "Attic Vacuum & Cleanup",
    "key": "Attic: Vacuum & Cleanup",
@@ -845,7 +845,7 @@
   },
   {
    "id": "s15",
-   "category": "Handyman",
+   "category": "Craftsman / Handyman",
    "service": "Basement & Crawlspace Cleanup",
    "pill": "Basement & Crawlspace Cleanup",
    "key": "Basement & Crawlspace: Vacuum & Cleanup",
@@ -885,7 +885,7 @@
    "service": "Pressure Washing",
    "pill": "Pressure Washing",
    "key": "Pressure Washing",
-   "booksBy": "book",
+   "booksBy": "request",
    "kind": "press",
    "zips": "all",
    "price": "Free estimate visit",
@@ -897,7 +897,7 @@
    "service": "Window Washing",
    "pill": "Window Washing",
    "key": "Window Washing",
-   "booksBy": "book",
+   "booksBy": "request",
    "kind": "winwash",
    "zips": "all",
    "price": "Free estimate visit",
