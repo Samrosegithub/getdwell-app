@@ -7,16 +7,28 @@
 //   GET  /admin/api/manual/dates         open days for a type (and calendar) in a month
 //   GET  /admin/api/manual/times         open times for a type (and calendar) on a day
 //   POST /admin/api/manual/book          books it in Acuity
+//   POST /admin/api/manual/calendars     edits which calendars a staff type books, in our list only (Acuity is not changed)
 import path from 'node:path';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/, MONTH_RE = /^\d{4}-\d{2}$/, ID_RE = /^\d{1,12}$/;
 
-export function createManual({ HERE, acuity, acuityOn, json, send, readBody, clean, tooMany, log, isAdminReq, businessTz }) {
+export function createManual({ HERE, dataDir, acuity, acuityOn, json, send, readBody, clean, tooMany, log, isAdminReq, businessTz }) {
   const TZ = businessTz || 'America/Chicago';
   const DB_FILE = path.join(HERE, 'config', 'manual-booking.json');
   const PAGE = path.join(HERE, 'public', 'schedule.html');
   let liveCache = { at: 0, value: null };
+  // the office's edits to which calendars each staff type books: { "<typeId>": { calendars: [ids], by, at } }
+  const EDITS_FILE = path.join(dataDir || path.join(HERE, 'data'), 'manual-calendars.json');
+  async function loadEdits() { try { return JSON.parse(await readFile(EDITS_FILE, 'utf8')) || {}; } catch { return {}; } }
+  let saving = Promise.resolve();
+  function saveEdits(edits) {
+    saving = saving.then(async () => {
+      await mkdir(path.dirname(EDITS_FILE), { recursive: true });
+      const tmp = EDITS_FILE + '.tmp'; await writeFile(tmp, JSON.stringify(edits, null, 1)); await rename(tmp, EDITS_FILE);
+    });
+    return saving;
+  }
 
   async function db() { return JSON.parse(await readFile(DB_FILE, 'utf8')); }
 
@@ -57,19 +69,16 @@ export function createManual({ HERE, acuity, acuityOn, json, send, readBody, cle
       id: Number(a.id), name: String(a.name || ''), category: String(a.category || ''), price: a.price ?? '', minutes: Number(a.duration) || null,
       acuityShows: a.private ? 'Private' : 'Public', use: 'new', calendars: (a.calendarIDs || []).map((id) => ({ id: Number(id), name: calName.get(Number(id)) || `Calendar ${id}` })),
     })) : [];
-    return { live: Boolean(L), liveError, owner: base.owner, read: base.read, calendarsRead: L ? 'live from Acuity' : base.calendarsRead, counts: base.counts, types: [...types, ...added], calendars: L ? L.calendars : (base.calendars || []), inactive: base.inactive || [] };
+    return { live: Boolean(L), liveError, overrides: await loadEdits(), owner: base.owner, read: base.read, calendarsRead: L ? 'live from Acuity' : base.calendarsRead, counts: base.counts, types: [...types, ...added], calendars: L ? L.calendars : (base.calendars || []), inactive: base.inactive || [] };
   }
 
   return async function handleManual(req, res, url) {
     const p = url.pathname;
     if (p !== '/admin/schedule' && !p.startsWith('/admin/api/manual')) return false;
     const noStore = { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex', 'X-Frame-Options': 'DENY' };
-    if (!isAdminReq(req, url)) {
-      if (p === '/admin/schedule') send(res, 403, 'Add ?key=YOUR_ADMIN_KEY to the address.', 'text/plain; charset=utf-8', noStore);
-      else json(res, 403, { message: 'Office key needed.' });
-      return true;
-    }
+    // the page holds no data (everything comes from the API below, which needs the key), so a refresh works after the key leaves the address bar
     if (p === '/admin/schedule' && req.method === 'GET') { send(res, 200, await readFile(PAGE), 'text/html; charset=utf-8', noStore); return true; }
+    if (!isAdminReq(req, url)) { json(res, 403, { message: 'Office key needed.' }); return true; }
 
     if (p === '/admin/api/manual' && req.method === 'GET') { json(res, 200, await merged()); return true; }
 
@@ -92,6 +101,21 @@ export function createManual({ HERE, acuity, acuityOn, json, send, readBody, cle
         }
       } catch (e) { json(res, 502, { message: `Acuity said: ${e.message}` }); }
       return true;
+    }
+
+    if (p === '/admin/api/manual/calendars' && req.method === 'POST') {
+      const raw = await readBody(req);
+      const type = clean(raw.type, 12), by = clean(raw.by, 60);
+      if (!ID_RE.test(type)) { json(res, 400, { message: 'Bad appointment type.' }); return true; }
+      const edits = await loadEdits();
+      if (raw.calendars === null) delete edits[type];  // back to what Acuity says
+      else {
+        if (!Array.isArray(raw.calendars) || raw.calendars.length > 60 || !raw.calendars.every((c) => ID_RE.test(String(c)))) { json(res, 400, { message: 'Bad calendars.' }); return true; }
+        edits[type] = { calendars: [...new Set(raw.calendars.map(Number))], by, at: new Date().toISOString() };
+      }
+      await saveEdits(edits);
+      log(`Manual booking: calendars for type ${type} ${raw.calendars === null ? 'reset to Acuity' : 'set to ' + edits[type].calendars.join(', ')}`);
+      json(res, 200, { ok: true, overrides: edits }); return true;
     }
 
     if (p === '/admin/api/manual/book' && req.method === 'POST') {

@@ -278,7 +278,7 @@ function validateBooking(raw) {
 
 const pendingStates = new Map();
 const handleMarketplace = createMarketplace({ HERE, env, acuity, json, send, readBody, clean, tooMany, log, businessTz: CFG.businessTz, jobberForBooking, whenText });
-const handleManual = createManual({ HERE, acuity, acuityOn: () => Boolean(CFG.acuity.user && CFG.acuity.key), json, send, readBody, clean, tooMany, log, isAdminReq, businessTz: CFG.businessTz });
+const handleManual = createManual({ HERE, dataDir: CFG.dataDir, acuity, acuityOn: () => Boolean(CFG.acuity.user && CFG.acuity.key), json, send, readBody, clean, tooMany, log, isAdminReq, businessTz: CFG.businessTz });
 
 async function handle(req, res) {
   const url = new URL(req.url, 'http://local');

@@ -172,6 +172,12 @@ The key leaves the address bar as soon as the page opens and is kept only for th
   `ACUITY_USER_ID` and `ACUITY_API_KEY` set, the page reads Acuity live: each type's calendars (a type with one
   calendar books one person), calendar names, open days and times, and any types made since.
 
+- **Staff types and calendars**: every staff type with the calendars it books, *by person* (each person's own
+  types, the ones only they are connected to, first; then the shared ones) or *by type*. **Edit** changes which
+  calendars a type books in our list only (`DATA_DIR/manual-calendars.json`); Acuity is not changed. **Changes**
+  lists every edit next to what Acuity has, to copy or download for the move to our own scheduling platform.
+  Booking someone Acuity doesn't have on that type yet shows a warning (use the office override).
+
 `/admin/acuity-types?key=YOUR_ADMIN_KEY` (or `.json`) lists every Acuity type straight from the API, private ones
 included, with IDs and booking-page links, for looking up an ID during the review.
 

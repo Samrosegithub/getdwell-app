@@ -5,11 +5,13 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DB = JSON.parse(readFileSync(path.join(HERE, '..', 'config', 'manual-booking.json'), 'utf8'));
 let pass = 0;
+const DATA = mkdtempSync(path.join(tmpdir(), 'dwell-manual-'));
 async function check(name, fn) { await fn(); pass++; console.log('  ok', name); }
 
 const calls = [];
@@ -41,7 +43,7 @@ const aPort = acuity.address().port;
 
 async function start(extra) {
   const port = 19000 + Math.floor(Math.random() * 900);
-  const child = spawn(process.execPath, [path.join(HERE, '..', 'server.js')], { env: { ...process.env, PORT: String(port), ADMIN_KEY: 'office-test-key', STRIPE_SECRET_KEY: '', STRIPE_PUBLISHABLE_KEY: '', ...extra }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const child = spawn(process.execPath, [path.join(HERE, '..', 'server.js')], { env: { ...process.env, PORT: String(port), ADMIN_KEY: 'office-test-key', DATA_DIR: DATA, STRIPE_SECRET_KEY: '', STRIPE_PUBLISHABLE_KEY: '', ...extra }, stdio: ['ignore', 'pipe', 'pipe'] });
   let out = ''; child.stdout.on('data', (d) => { out += d; }); child.stderr.on('data', (d) => { out += d; });
   await new Promise((r) => { const t = setInterval(() => { if (out.includes('Booking server on port')) { clearInterval(t); r(); } }, 50); });
   return { child, base: `http://127.0.0.1:${port}`, out: () => out };
@@ -67,7 +69,7 @@ try {
     assert.ok(DB.types.find((t) => t.id === 74412121).calendars.some((c) => c.name === 'Hardware Store Hero' && c.maybe));
   });
   await check('everything needs the office key', async () => {
-    assert.equal((await fetch(live.base + '/admin/schedule')).status, 403);
+    const bare = await fetch(live.base + '/admin/schedule'); assert.equal(bare.status, 200); assert.ok(!(await bare.text()).includes('Professional Carpenter'), 'the page alone has no data');
     assert.equal((await get('/admin/api/manual', {})).status, 403);
     assert.equal((await get('/admin/api/manual', { 'x-admin-key': 'wrong-key-xxxxx' })).status, 403);
     const page = await fetch(live.base + '/admin/schedule?key=office-test-key');
@@ -112,12 +114,32 @@ try {
     assert.equal(post.query.admin, 'true'); assert.equal(post.query.noEmail, 'true'); assert.match(post.body.notes, /Booked by hand/); assert.equal(post.body.email, undefined);
     assert.equal((await book({ ...who, type: '73352782', datetime: '2027-01-07T07:00:00', override: true })).status, 400); // the override needs a person
   });
+  await check('calendar edits are saved in our list (not in Acuity), and can go back to what Acuity says', async () => {
+    const post = (b, h = K) => fetch(live.base + '/admin/api/manual/calendars', { method: 'POST', headers: { ...h, 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
+    assert.equal((await post({ type: '73352782', calendars: [502] }, {})).status, 403);
+    assert.equal((await post({ type: 'x', calendars: [502] })).status, 400);
+    assert.equal((await post({ type: '73352782', calendars: ['abc'] })).status, 400);
+    const before = calls.length;
+    const r = await post({ type: '73352782', calendars: [501, 502, 502], by: 'Sam' });
+    assert.equal(r.status, 200); const d = await r.json();
+    assert.deepEqual(d.overrides['73352782'].calendars, [501, 502]); assert.equal(d.overrides['73352782'].by, 'Sam');
+    assert.ok(calls.slice(before).every((c) => c.method === 'GET'), 'nothing is written to Acuity');
+    const m = (await get('/admin/api/manual')).body;
+    assert.deepEqual(m.overrides['73352782'].calendars, [501, 502]);
+    assert.deepEqual(m.types.find((t) => t.id === 73352782).calendars, [{ id: 501, name: 'Rob (carpenter)' }]); // Acuity's own list stays as it is
+    await post({ type: '96609175', calendars: [] }); // nobody
+    assert.deepEqual((await get('/admin/api/manual')).body.overrides['96609175'].calendars, []);
+    await post({ type: '96609175', calendars: null }); // back to Acuity's list
+    assert.equal((await get('/admin/api/manual')).body.overrides['96609175'], undefined);
+    assert.ok(existsSync(path.join(DATA, 'manual-calendars.json')));
+  });
   live.child.kill();
   const off = await start({ ACUITY_USER_ID: '', ACUITY_API_KEY: '' });
   await check('without the Acuity keys the list still loads and booking says what is missing', async () => {
     const r = await fetch(off.base + '/admin/api/manual', { headers: K }); const d = await r.json();
     assert.equal(d.live, false); assert.ok(d.types.length > 100); assert.equal(d.calendars.length, 18);
     assert.deepEqual(d.types.find((t) => t.id === 61268676).calendars, [{ id: 14112106, name: 'Dmitry' }]); // Dm
+    assert.deepEqual(d.overrides['73352782'].calendars, [501, 502]); // kept after a restart
     const b = await fetch(off.base + '/admin/api/manual/book', { method: 'POST', headers: { ...K, 'Content-Type': 'application/json' }, body: JSON.stringify({ ...who, type: '73352782', datetime: '2027-01-05T08:00:00-0600' }) });
     assert.equal(b.status, 503); assert.match((await b.json()).message, /ACUITY_USER_ID/);
   });
