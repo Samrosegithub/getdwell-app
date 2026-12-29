@@ -1155,7 +1155,7 @@
    "service": "Air Duct Cleaning",
    "pill": "Air Duct Cleaning",
    "key": "Air Duct Cleaning",
-   "booksBy": "book",
+   "booksBy": "request",
    "kind": "duct",
    "zips": "all",
    "price": "Free estimate visit",
