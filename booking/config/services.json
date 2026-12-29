@@ -960,7 +960,7 @@
    "service": "Door & Window Installation",
    "pill": "Door & Window Installation",
    "key": "Door & Window Installation",
-   "booksBy": "book",
+   "booksBy": "request",
    "kind": "doors",
    "zips": "all",
    "price": "From $68 an hour",
@@ -987,7 +987,7 @@
    "service": "Shutter Repair or Replacement",
    "pill": "Shutter Repair or Replacement",
    "key": "Shutter Repair or Replacement",
-   "booksBy": "book",
+   "booksBy": "request",
    "kind": "doors",
    "zips": "all",
    "price": "From $68 an hour",
@@ -1067,7 +1067,7 @@
   },
   {
    "id": "s33",
-   "category": "Siding & Exteriors",
+   "category": "Siding, Roofing & Gutters",
    "service": "Home Exterior & Siding Repair",
    "pill": "Home Exterior & Siding Repair",
    "key": "Home Exterior Repair & Siding Repair",
@@ -1079,7 +1079,7 @@
   },
   {
    "id": "s34",
-   "category": "Roofing, Gutters & Downspouts",
+   "category": "Siding, Roofing & Gutters",
    "service": "Roof Repair",
    "pill": "Roof Repair",
    "key": "Roof Repair",
@@ -1091,7 +1091,7 @@
   },
   {
    "id": "s35",
-   "category": "Roofing, Gutters & Downspouts",
+   "category": "Siding, Roofing & Gutters",
    "service": "Roof Replacement",
    "pill": "Roof Replacement",
    "key": "Roof Replacement",
@@ -1103,7 +1103,7 @@
   },
   {
    "id": "s36",
-   "category": "Roofing, Gutters & Downspouts",
+   "category": "Siding, Roofing & Gutters",
    "service": "Skylight Installation",
    "pill": "Skylight Installation",
    "key": "Skylight Installation",
@@ -1115,7 +1115,7 @@
   },
   {
    "id": "s37",
-   "category": "Roofing, Gutters & Downspouts",
+   "category": "Siding, Roofing & Gutters",
    "service": "Gutter & Downspout Repair",
    "pill": "Gutter & Downspout Repair",
    "key": "Gutter & Downspout Repair",
@@ -1127,7 +1127,7 @@
   },
   {
    "id": "s38",
-   "category": "Roofing, Gutters & Downspouts",
+   "category": "Siding, Roofing & Gutters",
    "service": "Gutter Guard Installation",
    "pill": "Gutter Guard Installation",
    "key": "Gutter Guard Installation",
