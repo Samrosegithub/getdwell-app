@@ -195,3 +195,14 @@ the name shown; the 3 inactive grab bar types have none). Linked in the master l
 fence services (13507991). The review page suggests the other matches first and never suggests staff tools.
 Zip codes not on any area list follow the Greater than 40 min rules (company policy on getdwell.com). If only one
 area of a service books online, the whole service uses the contact form.
+
+
+## New appointment types from the review
+
+Acuity's API can't create appointment types, so the review page drafts them and hands them over:
+**+ New appointment type** (in a service's Acuity section) takes the name, price, length, description, areas,
+calendars, Acuity category and private setting, and saves a draft with the review's edits. **Create it in Acuity**
+opens Acuity's Appointment Types panel with every detail ready to copy; paste the new type's ID back (Scheduling
+Page → Link → Direct Link shows it) and **Link it** fills it in for those areas like any picked type. Until then the
+draft doesn't book: the apply tool keeps it in `draftTypes` in the master list and writes "To create in Acuity: …"
+into the sheet notes.

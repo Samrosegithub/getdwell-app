@@ -88,5 +88,18 @@ check('a type picked from the list brings its name, price, length and descriptio
   assert.deepEqual(pa.kinds.base.types, { northshore: 37636284, chicagoland: 37636284, lt20: null, m20to40: null, gt40: null }); assert.equal(pa.kinds.base.type, undefined);
   assert.equal(rows[10][8], 'We charge $259.00 for the installation.');
 });
+check('a new type drafted in the review is kept as a draft to create in Acuity, and goes in the sheet notes', () => {
+  const edits = { s31: { newTypes: [{ key: 'nt1', name: 'Plumbing Repair - 2 hour minimum', price: '349', minutes: 120, description: 'A licensed plumber for leaks and drains.', areas: ['northshore', 'chicagoland'], calendars: [9485711], category: '1. Schedule a Plumber', private: true }] } };
+  const { master: M, report } = applyReview(master, edits);
+  assert.equal(M.draftTypes.length, 1);
+  assert.deepEqual([M.draftTypes[0].service, M.draftTypes[0].minutes, M.draftTypes[0].areas, M.draftTypes[0].calendars, M.draftTypes[0].status], ['s31', 120, ['northshore', 'chicagoland'], [9485711], 'to create in Acuity']);
+  assert.ok(report.find((r) => r.id === 's31').changes.some((c) => c.startsWith('new Acuity type to create: Plumbing Repair')));
+  const s31 = M.services.find((s) => s.id === 's31'), k = M.kinds[s31.kind];
+  assert.ok(!k || (!k.type && !Object.values(k.types || {}).some(Boolean)), 'a draft does not make it bookable');
+  const rows = sheetRows(M, edits, []);
+  assert.match(rows[M.services.indexOf(s31)][7], /To create in Acuity: Plumbing Repair - 2 hour minimum \(\$349, 120 min\) for Northshore, Chicagoland\./);
+  const cleared = applyReview(M, { s31: { newTypes: [] } }).master; assert.equal(cleared.draftTypes, undefined);
+});
+
 
 console.log(`${passed} apply-review checks passed`);

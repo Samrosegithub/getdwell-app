@@ -2,7 +2,7 @@
 //
 //   node tools/apply-review.mjs <edits.json> [--write]
 //
-// edits.json is what the review page saved: { "s08": { name, how, price, priceChi, areas, ids, typeName, typeInfo, desc, included, excluded, contactAreas, verdict, note, tasks }, ... }
+// edits.json is what the review page saved: { "s08": { name, how, price, priceChi, areas, ids, typeName, typeInfo, newTypes, desc, included, excluded, contactAreas, verdict, note, tasks }, ... }
 // Without --write it prints what would change. With --write it saves config/services.json and
 // config/sheet-rows.json (the services sheet's rows, Category to Description, in sheet order) for the sheet update.
 // A description edited in the review replaces the Acuity description on the booking site (not in Acuity itself).
@@ -65,6 +65,16 @@ export function applyReview(master, edits) {
         changes.push(`areas: ${a.length === AREAS.length ? 'all 5' : a.join(', ') || 'none'}`);
       }
       if (e.contactAreas !== undefined) { const cf = AREAS.filter((x) => (e.contactAreas || []).includes(x)); if (cf.length) k.contactAreas = cf; else delete k.contactAreas; }
+    }
+    // new appointment types drafted in the review, still to be created in Acuity (they don't book until they have an ID)
+    if (e.newTypes !== undefined) {
+      M.draftTypes = (M.draftTypes || []).filter((d) => d.service !== s.id);
+      for (const d of e.newTypes || []) {
+        const areas = AREAS.filter((x) => (d.areas || []).includes(x));
+        M.draftTypes.push({ service: s.id, name: d.name, minutes: Number(d.minutes) || 60, price: String(d.price || '0'), ...(d.description ? { description: d.description } : {}), areas, calendars: (d.calendars || []).map(Number), ...(d.category ? { category: d.category } : {}), private: d.private !== false, status: 'to create in Acuity' });
+        changes.push(`new Acuity type to create: ${d.name} ($${d.price || 0}, ${Number(d.minutes) || 60} min) for ${areas.length === AREAS.length ? 'all 5 areas' : areas.join(', ')}`);
+      }
+      if (!M.draftTypes.length) delete M.draftTypes;
     }
     if (e.areas !== undefined) { const a = AREAS.filter((x) => e.areas.includes(x)); s.zips = a.length === AREAS.length ? 'all' : a.length ? a : null; }
     // areas decided as contact form (no Acuity type there on purpose)
@@ -131,7 +141,8 @@ export function sheetRows(M, edits = {}, oldRows = []) {
     const todo = (e.tasks || []).filter(t => (t.t || '').trim() && !t.done).map(t => `To do: ${t.t.trim()}${t.who || t.due ? ' (' + [t.who, t.due].filter(Boolean).join(', ') + ')' : ''}.`).join(' ');
     const cfa = (s.contactAreas || []).length ? `Contact form in ${s.contactAreas.map((a) => (M.areas[a] || {}).label || a).join(', ')} (decided in review).` : '';
     const inc = [(s.included || []).length ? `Included: ${s.included.join('; ')}.` : '', (s.excluded || []).length ? `Not included: ${s.excluded.join('; ')}.` : ''].filter(Boolean).join(' ');
-    const review = [e.verdict ? `Review: ${e.verdict[0].toUpperCase() + e.verdict.slice(1)}.` : '', e.note || '', todo, cfa, inc].filter(Boolean).join(' ');
+    const drafts = (M.draftTypes || []).filter((d) => d.service === s.id).map((d) => `To create in Acuity: ${d.name} ($${d.price}, ${d.minutes} min) for ${d.areas.length === Object.keys(M.areas).length ? 'all 5 areas' : d.areas.map((a) => AL[a]).join(', ')}.`).join(' ');
+    const review = [e.verdict ? `Review: ${e.verdict[0].toUpperCase() + e.verdict.slice(1)}.` : '', e.note || '', todo, cfa, inc, drafts].filter(Boolean).join(' ');
     let notes = old[7] || null;
     if (review) notes = notes && !notes.includes(review) ? `${notes} | ${review}` : review;
     return [s.category, s.service, s.booksBy === 'book' ? 'Book online' : 'Contact form', d, id, zips, old[6] || null, notes, (s.booksBy === 'book' && descOf(M, s)) || s.desc || null];
