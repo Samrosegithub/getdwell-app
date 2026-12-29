@@ -179,7 +179,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .cphead h3{margin:0;font:900 24px/1.2 'Nunito Sans',sans-serif;color:#1F2430}
 .cmode{font-size:15px;font-weight:800;padding:4px 12px;border-radius:999px;background:#fff;color:var(--ac);border:1.5px solid var(--ab)}
 .cpx{margin-left:auto;background:none;border:0;font:700 16px 'Open Sans',sans-serif;color:#3D3B3F;min-height:40px;padding:0 6px;cursor:pointer;text-decoration:underline}
-.cguides{flex-basis:100%;margin:2px 0 6px}.cgl{display:block;font-size:15px;font-weight:800;color:var(--ac);margin-bottom:8px}.cguide{text-decoration:none;color:inherit;cursor:pointer}.cguide:hover{box-shadow:0 2px 8px rgba(20,35,70,.16)}.cguide:hover .cgread{background:#E8F0FE}.cgread{display:inline-flex;align-items:center}.cguide:focus-visible{outline:3px solid #F9A429;outline-offset:2px}
+.cguides{flex-basis:100%;margin:2px 0 6px}.cgl{display:block;font-size:15px;font-weight:800;color:var(--ac);margin-bottom:8px}.cguide{text-decoration:none;color:inherit;cursor:pointer}.cguide{min-height:72px}@media (hover:hover){.cguide:hover{box-shadow:0 3px 10px rgba(20,35,70,.18)}.cguide:hover .crow-n{color:#004EC2;text-decoration:underline;text-underline-offset:3px}}.cguide:focus-visible{outline:3px solid #F9A429;outline-offset:2px}
 .cpx:focus-visible{outline:3px solid #F9A429;outline-offset:2px;border-radius:8px}
 .cpnote{flex-basis:100%;margin:0;font-size:17px;color:#3D3B3F}
 .clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -207,7 +207,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .cphead{padding:0 4px}
   .cphead h3{font-size:21px}
   .cpnote{font-size:16px}
-  .cgread{min-height:42px}.cguides{margin:2px -4px 6px;flex-basis:calc(100% + 8px)}
+  .cguides{margin:2px -4px 6px;flex-basis:calc(100% + 8px)}
   .clist{grid-template-columns:minmax(0,1fr);gap:8px}
   .crow{padding:10px 10px 10px 12px}
   .crow-n{font-size:16px}
@@ -417,7 +417,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
               <h3>{{ v.cpTitle }}</h3>
               <template v-if="v.cpNoGuides"><span class="cmode">{{ v.cpMode }}</span></template>
               <button type="button" class="cpx" @click="v.cpClose">Close</button>
-              <template v-if="v.cpHasGuides"><div class="cguides"><span class="cgl">Read our guides</span><div class="clist"><template v-for="(gd, idx_gd) in v.cpGuides" :key="idx_gd"><a class="crow cguide" :href="gd.url" target="_blank" rel="noopener" :aria-label="gd.aria"><span class="crow-t"><span class="crow-n">{{ gd.t }}</span><span class="crow-p">Guide on getdwell.com</span></span><span class="cbtn req cgread" aria-hidden="true">Read ↗</span></a></template></div></div></template>
+              <template v-if="v.cpHasGuides"><div class="cguides"><span class="cgl">Read our guides</span><div class="clist"><template v-for="(gd, idx_gd) in v.cpGuides" :key="idx_gd"><a class="crow cguide" :href="gd.url" target="_blank" rel="noopener" :aria-label="gd.aria"><span class="crow-t"><span class="crow-n">{{ gd.t }}</span><span class="crow-p">Guide on getdwell.com <span aria-hidden="true">↗</span></span></span></a></template></div></div></template>
               <p class="cpnote">{{ v.cpNote }}</p>
             </div>
             <template v-if="v.cpIsReq">
