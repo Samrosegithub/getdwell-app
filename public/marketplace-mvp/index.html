@@ -948,6 +948,9 @@ class Component extends DCLogic {
       if (x.w === 5) return 1.05;
       return 1;
     };
+    var HID = { 'Carpentry Services': 1, 'Carpentry: Custom Cabinets & Built-ins': 1, 'Bi-fold Door Repair': 1, 'Grab Bar & Railing Installation': 1, 'Chore Taskers (Handyman Lite)': 1, 'Junk Pickup': 1, 'Move Out Cleanup': 1, 'Attic: Vacuum & Cleanup': 1, 'Basement & Crawlspace: Vacuum & Cleanup': 1 };
+    var CARPW = SV.filter(function (v) { return HID[v[0]] && /^(Carpentry|Bi-fold)/.test(v[0]); });
+    var SVS = SV.filter(function (v) { return !HID[v[0]]; }).map(function (v) { if (v[0] !== 'Handyman Services') return v; var w = v.slice(); CARPW.forEach(function (c) { w[3] += ' ' + c[3]; w[4] = w[4].concat(c[4]); }); return w; });
     var find = function (n) { return SV.filter(function (v) { return v[0] === n; })[0]; };
     var pillarOf = function (n) { for (var a = 0; a < PILLARS.length; a++) { for (var b = 0; b < PILLARS[a][4].length; b++) { if (PILLARS[a][4][b][2].indexOf(n) >= 0) return PILLARS[a]; } } return PILLARS[0]; };
     var price = function (l, x) { var m = mult(x); return m === null ? null : Math.round(l.rate * m); };
@@ -968,7 +971,7 @@ class Component extends DCLogic {
     };
     var q = s.q.trim().toLowerCase();
     var words = q.split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 2 && STOP.indexOf(w) < 0; });
-    var scored; scored = words.length === 0 ? [] : SV.map(function (v) {
+    var scored; scored = words.length === 0 ? [] : SVS.map(function (v) {
       var nameT = v[0].toLowerCase().split(/[^a-z0-9]+/), keyT = v[3].split(/[^a-z0-9]+/);
       var score = 0, hit = 0;
       words.forEach(function (w) {
