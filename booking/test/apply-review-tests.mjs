@@ -12,7 +12,7 @@ check('nothing changes without edits', () => {
   const { master: M, report } = applyReview(master, {});
   assert.deepEqual(M, master); assert.equal(report.length, 0);
   const rows = sheetRows(M); assert.equal(rows.length, 55);
-  assert.deepEqual(rows[7].slice(0, 5), ['Handyman', 'Handyman Services', 'Book online', 'Professional Craftsperson - 2 hours (TN) (one per area)', 'Northshore 47065648 · Chicagoland 47065690 · Less than 20 min 49406610 · 20-40 min 49406417']);
+  assert.deepEqual(rows[7].slice(0, 5), ['Handyman', 'Handyman Services', 'Book online', 'Professional Craftsperson - 2 hours (TN) (one per area)', 'Northshore 47065648 · Chicagoland 47065690 · Less than 20 min 49406610 · 20-40 min 49406417 · Greater than 40 min 64462217']);
   assert.equal(rows[0][2], 'Contact form'); assert.match(rows[7][8], /two hours at \$349/);
 });
 
@@ -68,6 +68,25 @@ check('what is included goes to the master list; follow-ups go to the sheet note
   assert.ok(rows[7][7].includes('Included: Up to 2 hours of work; All tools.') && rows[7][7].includes('Not included: Materials.'));
   const again = applyReview(M, { s08: { included: '' } }).master;
   assert.equal(byId(again, 's08').included, undefined);
+});
+
+check('a type picked from the list brings its name, price, length and description; contact-form areas are recorded', () => {
+  const edits = {
+    s11: { ids: { all: '71112223' }, typeInfo: { 71112223: { name: 'Installation - Grab Bars (B)', price: '259', minutes: 120, description: 'We charge $259.00 for the installation.' } } },
+    s08: { contactAreas: ['gt40'] },
+  };
+  const { master: M, report } = applyReview(master, edits);
+  assert.equal(byId(M, 's11').kind, 'k_s11'); assert.equal(M.kinds.k_s11.type, 71112223);
+  assert.deepEqual(M.types['71112223'], { name: 'Installation - Grab Bars (B)', minutes: 120, price: '259', forms: [], description: 'We charge $259.00 for the installation.', fromReview: true });
+  assert.deepEqual(byId(M, 's08').contactAreas, ['gt40']); assert.deepEqual(M.kinds.handy.contactAreas, ['gt40']);
+  assert.ok(report.find((r) => r.id === 's08').changes.includes('contact form in: gt40'));
+  const rows = sheetRows(M, edits);
+  assert.ok(rows[7][7].includes('Contact form in Greater than 40 min (decided in review).'));
+  const st = applyReview(master, { s10: { contactAreas: ['gt40'] } }).master;
+  assert.equal(byId(st, 's10').kind, 'k_s10'); assert.deepEqual(st.kinds.k_s10.contactAreas, ['gt40']); assert.equal(st.kinds.handy.contactAreas, undefined);
+  const pa = applyReview(master, { s15: { perArea: true, areas: ['northshore', 'chicagoland'], ids: { northshore: '37636284', chicagoland: '37636284', lt20: '', m20to40: '', gt40: '' } } }).master;
+  assert.deepEqual(pa.kinds.base.types, { northshore: 37636284, chicagoland: 37636284, lt20: null, m20to40: null, gt40: null }); assert.equal(pa.kinds.base.type, undefined);
+  assert.equal(rows[10][8], 'We charge $259.00 for the installation.');
 });
 
 console.log(`${passed} apply-review checks passed`);

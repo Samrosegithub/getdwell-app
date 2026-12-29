@@ -229,7 +229,7 @@
     "chicagoland": 47065690,
     "lt20": 49406610,
     "m20to40": 49406417,
-    "gt40": null
+    "gt40": 64462217
    },
    "main": "s08"
   },
@@ -309,13 +309,20 @@
   },
   "drone": {
    "label": "Roof drone video",
-   "type": null,
+   "type": 34596234,
    "main": "s21"
   },
   "atticA": {
    "label": "Attic assessment",
    "type": null,
-   "main": "s22"
+   "main": "s22",
+   "types": {
+    "northshore": 34596479,
+    "chicagoland": 47066514,
+    "lt20": 47066571,
+    "m20to40": 47066554,
+    "gt40": null
+   }
   },
   "press": {
    "label": "Pressure washing",
@@ -344,8 +351,14 @@
   },
   "fence": {
    "label": "Fences & gates",
-   "type": null,
+   "type": 13507991,
    "main": "s48"
+  },
+  "k_s11": {
+   "label": "Grab Bar & Railing Installation",
+   "main": "s11",
+   "from": "handy",
+   "type": 47066259
   }
  },
  "types": {
@@ -467,6 +480,14 @@
    "description": "We charge a minimum of $349.00 for the first 2 hours and $149.00 per hour thereafter. This is in addition to any materials, expenses, etc. You will only be charged for the actual amount of time worked and we bill to the half hour. Your credit card will be charged once your electrician has finished for the day.",
    "acuityName": "New Licensed Electrician (B)"
   },
+  "47066259": {
+   "name": "Installation - Grab Bars (B)",
+   "minutes": 120,
+   "price": "259",
+   "forms": [],
+   "description": "Accidents happen, and when they do, we hope everyone has something to hold onto especially in the shower. We can help your home be safe where you need it most. We charge $259.00 for the installation of any grab bar you have purchased from one of our family-owned hardware stores. Each additional grab bar can be installed for $129.00.",
+   "fromReview": true
+  },
   "49406395": {
    "name": "Professional Carpenter - 2 hour minimum (TLT)",
    "minutes": 120,
@@ -537,6 +558,22 @@
    "description": "Our chore taskers have a minimum charge of $129.00 for the first hour, followed by an hourly rate of $65. Billing is done in half-hour increments, and your credit card is charged upon project completion or at the end of the day. Materials and expenses charged separately.",
    "acuityName": "Chore Tasker"
   },
+  "60424264": {
+   "name": "Wallpaper Estimate",
+   "minutes": 60,
+   "price": "0.00",
+   "forms": [],
+   "description": "Your free wallpaper assessment and estimate includes an on-site visit from a Get Dwell professional wallpaper expert.",
+   "acuityName": "Wallpaper Estimate"
+  },
+  "60425945": {
+   "name": "Masonry Estimate",
+   "minutes": 60,
+   "price": "0.00",
+   "forms": [],
+   "description": "Your masonry assessment and estimate includes an on-site visit from a Get Dwell professional masonry expert.",
+   "acuityName": "Masonry Estimate"
+  },
   "62522379": {
    "name": "Mailbox and Post Installation",
    "minutes": 60,
@@ -565,21 +602,61 @@
    "description": "Preventative healthcare isn’t just good for you — it’s also good for your home.\nA regular home checkup by our professionals can identify small problems that when ignored can become major expenses down the road. Over the last 20 years, Get Dwell has helped clients enjoy their homes even more by keeping them maintained and healthy throughout the year, even during Chicago’s most extreme weather conditions.",
    "acuityName": "Get Dwell’s Trustable Home Whole House Assessment (Existing Get Dwell client $99.00)"
   },
-  "60424264": {
-   "name": "Wallpaper Estimate",
+  "34596234": {
+   "name": "Roof assessment by drone",
    "minutes": 60,
-   "price": "0.00",
+   "price": "49",
    "forms": [],
-   "description": "Your free wallpaper assessment and estimate includes an on-site visit from a Get Dwell professional wallpaper expert.",
-   "acuityName": "Wallpaper Estimate"
+   "description": "Video photography performed by drone gives a birds eye view of your entire roof allowing a quick and safe examine of it's details. Once this data is analyzed we can best advise you on it's care and maintenance. If you decide to move forward with any roof related proposal from Get Dwell the $49 assessment fee would be deducted from that price.",
+   "fromMatching": "Acuity link picker, 2026-12-28"
   },
-  "60425945": {
-   "name": "Masonry Estimate",
-   "minutes": 60,
-   "price": "0.00",
+  "34596479": {
+   "name": "Assessment - Attic and Insulation Assessment and Estimate",
+   "minutes": 120,
+   "price": "99",
    "forms": [],
-   "description": "Your masonry assessment and estimate includes an on-site visit from a Get Dwell professional masonry expert.",
-   "acuityName": "Masonry Estimate"
+   "description": "",
+   "fromMatching": "Acuity link picker, 2026-12-28"
+  },
+  "47066514": {
+   "name": "Assessment - Attic and Insulation Assessment and Estimate (B)",
+   "minutes": 120,
+   "price": "149",
+   "forms": [],
+   "description": "",
+   "fromMatching": "Acuity link picker, 2026-12-28"
+  },
+  "47066554": {
+   "name": "Assessment - Attic and Insulation Assessment and Estimate (C)",
+   "minutes": 120,
+   "price": "149",
+   "forms": [],
+   "description": "",
+   "fromMatching": "Acuity link picker, 2026-12-28"
+  },
+  "47066571": {
+   "name": "Assessment - Attic and Insulation Assessment and Estimate (D)",
+   "minutes": 120,
+   "price": "149",
+   "forms": [],
+   "description": "",
+   "fromMatching": "Acuity link picker, 2026-12-28"
+  },
+  "64462217": {
+   "name": "Professional Handyperson - 2 Hours (TF)",
+   "minutes": 120,
+   "price": "349",
+   "forms": [],
+   "description": "Our local professional handyman services have a minimum charge of two hours at $349.00, followed by an hourly rate of $149.00. Billing is done in half-hour increments, and your credit card is charged upon project completion or at the end of the day. Materials and expenses charged separately.",
+   "fromMatching": "Acuity link picker, 2026-12-28"
+  },
+  "13507991": {
+   "name": "Fence and Gate Repair or Replacement Estimate",
+   "minutes": 60,
+   "price": "99",
+   "forms": [],
+   "description": "",
+   "fromMatching": "Acuity link picker, 2026-12-28"
   }
  },
  "services": [
@@ -710,10 +787,10 @@
    "pill": "Grab Bar & Railing Installation",
    "key": "Grab Bar & Railing Installation",
    "booksBy": "book",
-   "kind": "handy",
+   "kind": "k_s11",
    "zips": "all",
-   "price": "$349 for the first 2 hours, then $149 an hour",
-   "priceChi": "$395 for the first 2 hours, then $149 an hour"
+   "price": "$259 for the first grab bar, then $129 for each additional one",
+   "priceChi": ""
   },
   {
    "id": "s12",
@@ -897,7 +974,7 @@
   },
   {
    "id": "s27",
-   "category": "Electrical",
+   "category": "Electrical & Plumbing",
    "service": "Electrical Services",
    "pill": "Electrical Services",
    "key": "Electrical Services",
@@ -909,7 +986,7 @@
   },
   {
    "id": "s28",
-   "category": "Electrical",
+   "category": "Electrical & Plumbing",
    "service": "Electrical Safety Assessment",
    "pill": "Electrical Safety Assessment",
    "key": "Electrical Safety Assessment",
@@ -921,7 +998,7 @@
   },
   {
    "id": "s29",
-   "category": "Electrical",
+   "category": "Electrical & Plumbing",
    "service": "Car Charging Station Installation",
    "pill": "Car Charging Station Installation",
    "key": "Car Charging Station Installation",
@@ -933,7 +1010,7 @@
   },
   {
    "id": "s30",
-   "category": "Electrical",
+   "category": "Electrical & Plumbing",
    "service": "Home Backup Generator Installation",
    "pill": "Home Backup Generator Installation",
    "key": "Home Backup Generator Installation",
@@ -945,7 +1022,7 @@
   },
   {
    "id": "s31",
-   "category": "Plumbing",
+   "category": "Electrical & Plumbing",
    "service": "Plumbing Repair",
    "pill": "Plumbing Repair",
    "key": "Plumbing Repair",
@@ -957,7 +1034,7 @@
   },
   {
    "id": "s32",
-   "category": "Plumbing",
+   "category": "Electrical & Plumbing",
    "service": "Sump Pump & Backup System",
    "pill": "Sump Pump & Backup System",
    "key": "Basement: Sump Pump & Backup System",
@@ -981,7 +1058,7 @@
   },
   {
    "id": "s34",
-   "category": "Roofing",
+   "category": "Roofing, Gutters & Downspouts",
    "service": "Roof Repair",
    "pill": "Roof Repair",
    "key": "Roof Repair",
@@ -993,7 +1070,7 @@
   },
   {
    "id": "s35",
-   "category": "Roofing",
+   "category": "Roofing, Gutters & Downspouts",
    "service": "Roof Replacement",
    "pill": "Roof Replacement",
    "key": "Roof Replacement",
@@ -1005,7 +1082,7 @@
   },
   {
    "id": "s36",
-   "category": "Roofing",
+   "category": "Roofing, Gutters & Downspouts",
    "service": "Skylight Installation",
    "pill": "Skylight Installation",
    "key": "Skylight Installation",
@@ -1017,7 +1094,7 @@
   },
   {
    "id": "s37",
-   "category": "Gutters & Downspouts",
+   "category": "Roofing, Gutters & Downspouts",
    "service": "Gutter & Downspout Repair",
    "pill": "Gutter & Downspout Repair",
    "key": "Gutter & Downspout Repair",
@@ -1029,7 +1106,7 @@
   },
   {
    "id": "s38",
-   "category": "Gutters & Downspouts",
+   "category": "Roofing, Gutters & Downspouts",
    "service": "Gutter Guard Installation",
    "pill": "Gutter Guard Installation",
    "key": "Gutter Guard Installation",

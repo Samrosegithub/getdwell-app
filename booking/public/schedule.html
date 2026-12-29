@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Get Dwell scheduling: manual booking</title>
+<style>
+:root{--ink:#1d1d1f;--soft:#5b5f66;--line:#dfe3e8;--bg:#f5f7fa;--blue:#1f5fa8;--blue2:#e8f0fb;--ok:#1e7a46;--okbg:#e6f4ec;--warn:#7a5b00;--warnbg:#fff3cd;--bad:#a12a2a;--badbg:#fbe9e9;--f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}body{font:17px/1.45 var(--f);color:var(--ink);background:var(--bg)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px 24px 0}
+h1{font-size:24px;margin:0}header p{margin:4px 0 12px;color:var(--soft)}
+.tabs{display:flex;gap:4px}.tabs button{font:700 16px var(--f);padding:12px 18px;border:0;border-bottom:3px solid transparent;background:none;color:var(--soft);cursor:pointer;min-height:48px}
+.tabs button[aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue)}
+main{max-width:1100px;margin:0 auto;padding:20px 24px 80px}
+.banner{border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:16px}.banner.warn{background:var(--warnbg);color:var(--warn)}.banner.ok{background:var(--okbg);color:var(--ok)}.banner.bad{background:var(--badbg);color:var(--bad)}
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+section.card{min-width:0}
+@media (max-width:560px){#types>div{flex-direction:column;align-items:stretch!important}#types a.bk{align-self:flex-end}}
+section.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+section.card h2{font-size:19px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-size:15px;flex:none}
+.card .hint{color:var(--soft);font-size:15px;margin:0 0 12px}
+.grp{margin:12px 0 4px;font:800 13px var(--f);text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:700 16px var(--f);min-height:48px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-align:left}
+.chip small{display:block;font-weight:500;font-size:13px;color:var(--soft)}
+#people .chip{min-height:52px;padding:6px 12px}
+.chip[aria-pressed=true]{border-color:var(--blue);background:var(--blue2);color:var(--blue)}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.opt{display:flex;flex-direction:column;gap:8px}
+.type{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff;cursor:pointer;text-align:left;font:inherit;min-height:56px;width:100%}
+.type[aria-pressed=true]{border-color:var(--blue);background:var(--blue2)}
+.type b{display:block}.type span{font-size:14px;color:var(--soft)}
+.tag{display:inline-block;font:700 12px var(--f);padding:1px 7px;border-radius:6px;background:var(--warnbg);color:var(--warn);margin:2px 4px 0 0}
+.tag.blue{background:var(--blue2);color:var(--blue)}.tag.grey{background:#eef0f3;color:var(--soft)}
+a{color:var(--blue)}a.bk{font:700 14px var(--f);white-space:nowrap}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.day{flex:none;width:76px;min-height:72px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.day b{font-size:20px}.day span{font-size:13px;color:var(--soft)}.day.open{border-color:#9cc3a9}.day.open span:last-child{color:var(--ok);font-weight:700}
+.day[aria-pressed=true]{border-color:var(--blue);background:var(--blue2)}.day:disabled{opacity:.4}
+.times{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.times .chip{min-width:96px;text-align:center}
+label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+input[type=text],input[type=tel],input[type=email],input[type=search],input[type=datetime-local],textarea,select{font:inherit;width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;min-height:48px}
+textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:520px){.row2{grid-template-columns:1fr}}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-top:12px}.check input{width:22px;height:22px;flex:none;margin-top:2px}
+.go{font:800 18px var(--f);width:100%;min-height:56px;margin-top:16px;border:0;border-radius:12px;background:var(--blue);color:#fff;cursor:pointer}
+.go:disabled{background:#9db3cf;cursor:not-allowed}
+.sum{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:12px}
+.done{background:var(--okbg);color:var(--ok);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:16px}
+.err{background:var(--badbg);color:var(--bad);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:15px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}th{font-size:12px;text-transform:uppercase;color:var(--soft);background:#fafbfc}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.filters input{max-width:340px}
+.muted{color:var(--soft)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>Get Dwell scheduling</h1>
+  <p>Book a specific person directly. These appointment types book one person's calendar and don't show on getdwell.com.</p>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tabBook" aria-selected="true">Book someone</button>
+    <button type="button" role="tab" id="tabAll" aria-selected="false">All appointment types</button>
+  </div>
+</header>
+<main>
+  <div id="status" class="banner warn" hidden></div>
+
+  <div id="viewBook">
+    <div class="steps">
+      <section class="card">
+        <h2><span class="num">1</span>Who should do the job?</h2>
+        <p class="hint" id="whoHint">Pick the person. Their Acuity calendar is booked directly, with no automatic assignment.</p>
+        <div id="people"></div>
+      </section>
+      <section class="card">
+        <h2><span class="num">2</span>What kind of visit?</h2>
+        <p class="hint" id="typeHint">Pick a person first.</p>
+        <div class="opt" id="types"></div>
+      </section>
+      <section class="card">
+        <h2><span class="num">3</span>When?</h2>
+        <p class="hint" id="whenHint">Pick a visit first.</p>
+        <div class="days" id="days"></div>
+        <div class="times" id="times"></div>
+        <label class="check"><input type="checkbox" id="override"> <span><b>Office override:</b> book a time that isn't open in Acuity (books the person's calendar as the office).</span></label>
+        <div id="overrideBox" hidden><label for="dt">Date and time</label><input type="datetime-local" id="dt" step="900"></div>
+      </section>
+      <section class="card">
+        <h2><span class="num">4</span>Who is the client?</h2>
+        <div class="row2"><div><label for="fn">First name</label><input type="text" id="fn" autocomplete="off"></div><div><label for="ln">Last name</label><input type="text" id="ln" autocomplete="off"></div></div>
+        <div class="row2"><div><label for="ph">Phone</label><input type="tel" id="ph" autocomplete="off" placeholder="847-555-0100"></div><div><label for="em">Email</label><input type="email" id="em" autocomplete="off" placeholder="Needed unless the override is on"></div></div>
+        <label for="ad">Job address</label><input type="text" id="ad" autocomplete="off" placeholder="Street, town, zip">
+        <label for="nt">Notes for the crew</label><textarea id="nt" placeholder="What needs doing, parking, gate codes…"></textarea>
+        <div class="row2"><div><label for="by">Booked by</label><input type="text" id="by" placeholder="Your name"></div><div><label class="check" style="margin-top:34px"><input type="checkbox" id="sendEmail" checked> <span>Email the client Acuity's confirmation</span></label></div></div>
+        <div class="sum" id="sum">Nothing picked yet.</div>
+        <button type="button" class="go" id="go" disabled>Book it</button>
+        <div id="result"></div>
+      </section>
+    </div>
+  </div>
+
+  <div id="viewAll" hidden>
+    <p class="muted" id="allIntro"></p>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Search by name, code or ID" aria-label="Search appointment types">
+      <div class="chips" id="useF"></div>
+    </div>
+    <table><thead><tr><th>Appointment type</th><th>ID</th><th>Use</th><th>Calendars</th><th>Check it</th></tr></thead><tbody id="allRows"></tbody></table>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // the office key: taken from the address once, kept for this tab only, and removed from the address bar
+  const u = new URL(location.href);
+  let KEY = u.searchParams.get('key') || '';
+  try { if (KEY) sessionStorage.setItem('dwellOfficeKey', KEY); else KEY = sessionStorage.getItem('dwellOfficeKey') || ''; } catch (e) {}
+  if (u.searchParams.has('key')) { u.searchParams.delete('key'); history.replaceState(null, '', u.pathname + (u.search || '') + u.hash); }
+  const api = async (p, opt = {}) => {
+    const r = await fetch(p, { ...opt, headers: { 'x-admin-key': KEY, ...(opt.body ? { 'Content-Type': 'application/json' } : {}) } });
+    const d = await r.json().catch(() => ({ message: 'The server sent something unexpected.' }));
+    if (!r.ok) throw Object.assign(new Error(d.message || ('Error ' + r.status)), { status: r.status, data: d });
+    return d;
+  };
+  const TZ = 'America/Chicago';
+  const fmtDay = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  const fmtTime = (iso) => new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: TZ });
+  const fmtWhen = (iso) => new Date(iso).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: TZ });
+  const money = (p) => (p === '' || p == null) ? '' : '$' + Number(p).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const dur = (m) => !m ? '' : m >= 60 ? (m / 60) + ' hr' + (m === 60 ? '' : 's') : m + ' min';
+  let D = null, OWNER = '15437659';
+  const link = (id) => `https://app.acuityscheduling.com/schedule.php?owner=${encodeURIComponent(OWNER)}&appointmentType=${encodeURIComponent(id)}`;
+  const st = { person: null, type: null, day: null, time: null, calendarForTime: null, open: new Set(), month: '' };
+
+  // ---------- people: a calendar from Acuity when the type books one, otherwise the code in the type's name
+  function people() {
+    const manual = D.types.filter((t) => t.use === 'manual');
+    const map = new Map();
+    for (const t of manual) {
+      const cals = Array.isArray(t.calendars) ? t.calendars : null;
+      const keys = cals && cals.length ? cals.map((c) => ({ key: 'cal:' + c.id, label: c.name, calendar: c.id, sub: '' })) : [{ key: 'code:' + (t.code || 'none'), label: t.code ? 'Code ' + t.code : 'No code in name', calendar: null, sub: 'calendar shows once Acuity is connected' }];
+      for (const k of keys) {
+        if (!map.has(k.key)) map.set(k.key, { ...k, trades: new Set(), types: [] });
+        const p = map.get(k.key); p.trades.add(t.trade); p.types.push(t);
+      }
+    }
+    return [...map.values()].sort((a, b) => (a.calendar ? 0 : 1) - (b.calendar ? 0 : 1) || a.label.localeCompare(b.label));
+  }
+  function renderPeople() {
+    const ps = people(), byTrade = {};
+    for (const p of ps) { const tr = [...p.trades][0]; (byTrade[tr] = byTrade[tr] || []).push(p); }
+    const order = ['Carpentry', 'Handyman', 'Chore help', 'Estimates and assessments', 'Other'];
+    $('people').innerHTML = Object.keys(byTrade).sort((a, b) => order.indexOf(a) - order.indexOf(b)).map((tr) => `<div class="grp">${esc(tr)}</div><div class="chips">${byTrade[tr].map((p) => `<button type="button" class="chip" data-person="${esc(p.key)}" aria-pressed="${st.person && st.person.key === p.key}">${esc(p.label)}<small>${p.types.length} type${p.types.length === 1 ? '' : 's'}</small></button>`).join('')}</div>`).join('') || '<p class="muted">No manual booking types found.</p>';
+    st._people = ps;
+    const coded = ps.filter((p) => !p.calendar).length;
+    $('whoHint').textContent = 'Pick the person. Their Acuity calendar is booked directly, with no automatic assignment.' + (coded ? ` ${coded === ps.length ? 'People show' : coded + ' show'} by the code in the type's name until Acuity says which calendar each type books.` : '');
+  }
+  function renderTypes() {
+    const p = st.person;
+    if (!p) { $('types').innerHTML = ''; $('typeHint').textContent = 'Pick a person first.'; return; }
+    $('typeHint').textContent = `${p.types.length} appointment type${p.types.length === 1 ? '' : 's'} book ${p.calendar ? p.label : 'this code'} directly. Open a booking page to check it.`;
+    $('types').innerHTML = p.types.map((t) => `<div style="display:flex;gap:10px;align-items:center"><button type="button" class="type" data-type="${esc(t.id)}" aria-pressed="${st.type && st.type.id === t.id}"><span style="flex:1"><b>${esc(t.name)}</b><span>${[money(t.price), dur(t.minutes), 'ID ' + t.id, t.acuityShows].filter(Boolean).map(esc).join(' · ')}</span><br>${t.books ? `<span class="tag">${esc(t.books)}</span>` : ''}${t.sameName ? `<span class="tag grey">${t.sameName} types share this name</span>` : ''}${t.inAcuity === false ? '<span class="tag">Not in Acuity any more</span>' : ''}</span></button><a class="bk" href="${esc(link(t.id))}" target="_blank" rel="noopener noreferrer">Booking page ↗</a></div>`).join('');
+  }
+  // ---------- days and times
+  const isoDay = (dt) => dt.toLocaleDateString('en-CA', { timeZone: TZ });
+  function nextDays(n) { const out = [], d = new Date(); for (let k = 0; k < n; k++) { const x = new Date(d.getTime() + k * 86400000); out.push(isoDay(x)); } return out; }
+  async function loadOpen() {
+    st.open = new Set();
+    if (!st.type || !D.live) return;
+    const months = [...new Set(nextDays(21).map((d) => d.slice(0, 7)))];
+    try {
+      for (const m of months) { const r = await api(`/admin/api/manual/dates?type=${st.type.id}&month=${m}${st.person && st.person.calendar ? '&calendar=' + st.person.calendar : ''}`); r.dates.forEach((d) => st.open.add(d)); }
+    } catch (e) { $('whenHint').textContent = 'Could not read open days: ' + e.message; }
+  }
+  function renderDays() {
+    if (!st.type) { $('days').innerHTML = ''; $('times').innerHTML = ''; $('whenHint').textContent = 'Pick a visit first.'; return; }
+    $('whenHint').textContent = D.live ? 'Days with open times are marked. Tap a day, then a time.' : 'Acuity isn’t connected on the server yet, so open times can’t be shown. Use the office override to type a time.';
+    $('days').innerHTML = nextDays(21).map((d) => { const dt = new Date(d + 'T12:00:00'); const open = st.open.has(d); return `<button type="button" class="day${open ? ' open' : ''}" data-day="${d}" aria-pressed="${st.day === d}" ${D.live ? '' : 'disabled'}><span>${dt.toLocaleDateString('en-US', { weekday: 'short' })}</span><b>${dt.getDate()}</b><span>${open ? 'Open' : dt.toLocaleDateString('en-US', { month: 'short' })}</span></button>`; }).join('');
+  }
+  async function loadTimes() {
+    $('times').innerHTML = '<p class="muted">Looking up open times…</p>';
+    try {
+      const r = await api(`/admin/api/manual/times?type=${st.type.id}&date=${st.day}${st.person && st.person.calendar ? '&calendar=' + st.person.calendar : ''}`);
+      $('times').innerHTML = r.times.length ? r.times.map((t) => `<button type="button" class="chip" data-time="${esc(t.time)}" data-tcal="${esc(t.calendarID || '')}" aria-pressed="${st.time === t.time}">${esc(fmtTime(t.time))}</button>`).join('') : `<p class="muted">No open times on ${esc(fmtDay(st.day))}. Try another day or use the office override.</p>`;
+    } catch (e) { $('times').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  }
+  // ---------- summary and booking
+  function chosenTime() {
+    if ($('override').checked) { const v = $('dt').value; if (!v) return ''; return v.length === 16 ? v + ':00' : v; }
+    return st.time || '';
+  }
+  function renderSum() {
+    const t = chosenTime(), p = st.person, ty = st.type;
+    const bits = [];
+    bits.push(p ? `<b>${esc(p.label)}</b>` : 'No person yet');
+    bits.push(ty ? esc(ty.name) + ` (ID ${ty.id})` : 'no visit yet');
+    bits.push(t ? ($('override').checked ? esc(t.replace('T', ' at ')) + ' (office override)' : esc(fmtWhen(t))) : 'no time yet');
+    $('sum').innerHTML = bits.join(' · ');
+    const ok = p && ty && t && $('fn').value.trim() && $('ln').value.trim() && $('ph').value.trim() && ($('em').value.trim() || $('override').checked) && (!$('override').checked || p.calendar);
+    $('go').disabled = !ok || !D.live;
+    $('go').textContent = D.live ? 'Book it' : 'Booking needs Acuity connected on the server';
+  }
+  $('go').addEventListener('click', async () => {
+    $('go').disabled = true; $('result').innerHTML = '<p class="muted">Booking in Acuity…</p>';
+    const body = { type: st.type.id, calendar: ($('override').checked ? (st.person && st.person.calendar) : (st.calendarForTime || (st.person && st.person.calendar))) || '', datetime: chosenTime(), override: $('override').checked,
+      firstName: $('fn').value, lastName: $('ln').value, phone: $('ph').value, email: $('em').value, address: $('ad').value, notes: $('nt').value, by: $('by').value, sendEmail: $('sendEmail').checked };
+    try { localStorage.setItem('dwellBookedBy', $('by').value); } catch (e) {}
+    try {
+      const r = await api('/admin/api/manual/book', { method: 'POST', body: JSON.stringify(body) });
+      $('result').innerHTML = `<div class="done"><b>Booked.</b> Acuity appointment #${esc(r.id)}: ${esc(fmtWhen(r.datetime))}${r.calendar ? ' with ' + esc(r.calendar) : ''}. <a href="https://secure.acuityscheduling.com/appointments.php?view=day&day=${esc(isoDay(new Date(r.datetime)))}" target="_blank" rel="noopener noreferrer">See the day in Acuity ↗</a></div>`;
+      ['fn', 'ln', 'ph', 'em', 'ad', 'nt'].forEach((id) => { $(id).value = ''; });
+      st.time = null; st.calendarForTime = null; renderSum(); if (st.day && D.live) loadTimes();
+    } catch (e) { $('result').innerHTML = `<div class="err">${esc(e.message)}</div>`; renderSum(); }
+  });
+  // ---------- events
+  document.addEventListener('click', async (ev) => {
+    const pb = ev.target.closest('[data-person]');
+    if (pb) { st.person = st._people.find((p) => p.key === pb.dataset.person); st.type = st.person.types.length === 1 ? st.person.types[0] : null; st.day = null; st.time = null; st.calendarForTime = null; renderPeople(); renderTypes(); if (st.type) await loadOpen(); renderDays(); renderSum(); return; }
+    const tb = ev.target.closest('[data-type]');
+    if (tb) { st.type = st.person.types.find((t) => String(t.id) === tb.dataset.type); st.day = null; st.time = null; st.calendarForTime = null; renderTypes(); renderDays(); await loadOpen(); renderDays(); renderSum(); return; }
+    const db = ev.target.closest('[data-day]');
+    if (db) { st.day = db.dataset.day; st.time = null; st.calendarForTime = null; renderDays(); loadTimes(); renderSum(); return; }
+    const tm = ev.target.closest('[data-time]');
+    if (tm) { st.time = tm.dataset.time; st.calendarForTime = tm.dataset.tcal || null; document.querySelectorAll('[data-time]').forEach((b) => b.setAttribute('aria-pressed', String(b === tm))); renderSum(); return; }
+    const uf = ev.target.closest('[data-use]');
+    if (uf) { useF = uf.dataset.use; renderAll(); return; }
+  });
+  ['fn', 'ln', 'ph', 'em', 'dt'].forEach((id) => $(id).addEventListener('input', renderSum));
+  $('override').addEventListener('change', () => { $('overrideBox').hidden = !$('override').checked; renderSum(); });
+  $('tabBook').addEventListener('click', () => tab('book')); $('tabAll').addEventListener('click', () => tab('all'));
+  function tab(w) { $('tabBook').setAttribute('aria-selected', String(w === 'book')); $('tabAll').setAttribute('aria-selected', String(w === 'all')); $('viewBook').hidden = w !== 'book'; $('viewAll').hidden = w !== 'all'; if (w === 'all') renderAll(); }
+  // ---------- all appointment types: what each one is used for
+  const USE = { manual: ['Manual booking', 'Books one person directly; not on getdwell.com'], customers: ['Customers book it', 'Used by getdwell.com or the new booking site'], unused: ['Not used anywhere', 'Not on getdwell.com, not in the new booking site, not a manual tool: could be removed from Acuity after the review'], 'not-a-service': ['Not a home service', 'Calls, demos, dog walking'], new: ['New in Acuity', 'Made in Acuity after this list was built'] };
+  let useF = 'all';
+  function renderAll() {
+    const q = $('q').value.trim().toLowerCase();
+    const counts = {}; D.types.forEach((t) => { counts[t.use] = (counts[t.use] || 0) + 1; });
+    $('useF').innerHTML = [['all', 'All', D.types.length], ...Object.keys(USE).filter((k) => counts[k]).map((k) => [k, USE[k][0], counts[k]])].map(([k, l, n]) => `<button type="button" class="chip" data-use="${k}" aria-pressed="${useF === k}">${esc(l)} <small>${n}</small></button>`).join('');
+    const rows = D.types.filter((t) => (useF === 'all' || t.use === useF) && (!q || `${t.name} ${t.code || ''} ${t.id} ${t.category} ${t.trade || ''}`.toLowerCase().includes(q)));
+    $('allRows').innerHTML = rows.map((t) => `<tr><td><b>${esc(t.name)}</b><div class="muted" style="font-size:13px">${esc(t.category)}${t.code ? ' · code ' + esc(t.code) : ''} · ${[money(t.price), dur(t.minutes), t.acuityShows].filter(Boolean).map(esc).join(' · ')}</div></td><td><code>${esc(t.id)}</code></td><td><span class="tag ${t.use === 'customers' ? 'blue' : t.use === 'manual' ? '' : 'grey'}">${esc((USE[t.use] || [t.use])[0])}</span>${t.onWebsite ? '<div class="muted" style="font-size:13px">on getdwell.com</div>' : ''}${t.inNewBookingSite ? '<div class="muted" style="font-size:13px">in the new booking site</div>' : ''}</td><td>${Array.isArray(t.calendars) ? (t.calendars.length ? t.calendars.map((c) => esc(c.name)).join(', ') : '<span class="muted">none</span>') : '<span class="muted">shows once Acuity is connected</span>'}</td><td><a class="bk" href="${esc(link(t.id))}" target="_blank" rel="noopener noreferrer">Booking page ↗</a></td></tr>`).join('') || '<tr><td colspan="5" class="muted">No types match.</td></tr>';
+  }
+  $('q').addEventListener('input', renderAll);
+  // ---------- start
+  (async () => {
+    try { $('by').value = localStorage.getItem('dwellBookedBy') || ''; } catch (e) {}
+    try { D = await api('/admin/api/manual'); }
+    catch (e) { $('status').hidden = false; $('status').className = 'banner bad'; $('status').textContent = e.status === 403 ? 'This page needs the office key: open it as /admin/schedule?key=YOUR_ADMIN_KEY.' : 'Could not load: ' + e.message; return; }
+    OWNER = D.owner || OWNER;
+    const s = $('status'); s.hidden = false;
+    if (D.live) { s.className = 'banner ok'; s.textContent = `Connected to Acuity: ${D.calendars.length} calendars. ${D.types.filter((t) => t.use === 'manual').length} manual booking types.`; }
+    else { s.className = 'banner warn'; s.textContent = 'Acuity isn’t connected on this server yet' + (D.liveError ? ` (${D.liveError})` : '') + ', so people show by the code in each type’s name and booking is off. Set ACUITY_USER_ID and ACUITY_API_KEY on the server to turn it on.'; }
+    $('allIntro').textContent = `Every active Acuity appointment type (read ${D.read}), sorted by what it's used for. Nothing is changed or deleted here.`;
+    renderPeople(); renderTypes(); renderDays(); renderSum();
+  })();
+})();
+</script>
+</body>
+</html>

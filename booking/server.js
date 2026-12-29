@@ -10,6 +10,7 @@ import path from 'node:path';
 import { readFile, writeFile, appendFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { createMarketplace } from './marketplace.js';
+import { createManual } from './manual.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const env = process.env;
@@ -277,6 +278,7 @@ function validateBooking(raw) {
 
 const pendingStates = new Map();
 const handleMarketplace = createMarketplace({ HERE, env, acuity, json, send, readBody, clean, tooMany, log, businessTz: CFG.businessTz, jobberForBooking, whenText });
+const handleManual = createManual({ HERE, acuity, acuityOn: () => Boolean(CFG.acuity.user && CFG.acuity.key), json, send, readBody, clean, tooMany, log, isAdminReq, businessTz: CFG.businessTz });
 
 async function handle(req, res) {
   const url = new URL(req.url, 'http://local');
@@ -290,6 +292,7 @@ async function handle(req, res) {
   }
   if (req.method === 'OPTIONS') return send(res, 204, '');
   if (await handleMarketplace(req, res, url)) return;
+  if (await handleManual(req, res, url)) return;
 
   if (req.method === 'GET' && (p === '/' || p === '/book' || p === '/index.html')) {
     const html = await readFile(path.join(HERE, 'public', 'index.html'));
@@ -373,6 +376,19 @@ async function handle(req, res) {
     });
   }
 
+  // ---- Acuity appointment types with IDs and booking links, private ones included (office use only, protected by ADMIN_KEY)
+  if (p === '/admin/acuity-types' || p === '/admin/acuity-types.json') {
+    const asJson = p.endsWith('.json') || url.searchParams.get('format') === 'json';
+    if (!isAdmin(url)) return asJson ? json(res, 403, { message: 'Admin key needed.' }) : send(res, 403, 'Add ?key=YOUR_ADMIN_KEY to the address.');
+    if (!(CFG.acuity.user && CFG.acuity.key)) return asJson ? json(res, 400, { message: 'Acuity is not connected: set ACUITY_USER_ID and ACUITY_API_KEY.' }) : send(res, 400, 'Acuity is not connected: set ACUITY_USER_ID and ACUITY_API_KEY.');
+    let list;
+    try { list = await acuity('/appointment-types'); } catch (e) { return send(res, 502, 'Acuity did not answer: ' + e.message); }
+    const types = acuityTypeRows(list, url.searchParams.get('q') || '');
+    const noRef = { 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
+    if (asJson) return send(res, 200, JSON.stringify({ owner: ACUITY_OWNER, count: types.length, types }), 'application/json; charset=utf-8', noRef);
+    return send(res, 200, acuityTypesPage(types, url.searchParams.get('q') || ''), 'text/html; charset=utf-8', noRef);
+  }
+
   // ---- Jobber connection (office use only, protected by ADMIN_KEY)
   if (p === '/jobber/connect') {
     if (!isAdmin(url)) return send(res, 403, 'Add ?key=YOUR_ADMIN_KEY to the address.');
@@ -416,6 +432,54 @@ async function handle(req, res) {
   return json(res, 404, { message: 'Not found' });
 }
 
+// ---- Acuity type list for the office lookup page
+const ACUITY_OWNER = env.ACUITY_OWNER_ID || '15437659';
+const bookingLink = (id) => `https://app.acuityscheduling.com/schedule.php?owner=${encodeURIComponent(ACUITY_OWNER)}&appointmentType=${encodeURIComponent(id)}`;
+// A type that books one person's calendar directly (staff use, not shown to customers)
+function staffReason(t) {
+  const cat = String(t.category || ''), name = String(t.name || '');
+  if (/by trade partner/i.test(cat)) return 'Books one trade partner directly';
+  if (/by equipment needed/i.test(cat)) return 'Staff picks by equipment needed';
+  if (/\(schedule(v)?\)/i.test(name) || /schedulev/i.test(name)) return 'Manual scheduling tool';
+  if (/carpenter estimate/i.test(cat) && /\((?:[A-Z]{1,3}|Dm)\)/.test(name)) return 'Books one estimator directly';
+  return '';
+}
+function acuityTypeRows(list, q) {
+  const words = String(q).toLowerCase().split(/\s+/).filter(Boolean);
+  return (Array.isArray(list) ? list : []).map((t) => ({
+    id: t.id, name: String(t.name || ''), price: t.price ?? '', minutes: Number(t.duration) || null,
+    category: String(t.category || ''), private: Boolean(t.private), active: t.active !== false,
+    staff: staffReason(t), description: stripHtml(t.description || ''), bookingUrl: t.schedulingUrl || bookingLink(t.id), link: bookingLink(t.id),
+  })).filter((t) => words.every((w) => `${t.name} ${t.category} ${t.id}`.toLowerCase().includes(w)))
+    .sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name) || a.id - b.id);
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function acuityTypesPage(types, q) {
+  const rows = types.map((t) => `<tr${t.staff ? ' class="staff"' : ''}><td><b>${esc(t.name)}</b><div class="sub">${esc(t.category)}${t.staff ? ' · <span class="tag">' + esc(t.staff) + '</span>' : ''}</div></td>`
+    + `<td class="id"><code>${esc(t.id)}</code> <button type="button" data-copy="${esc(t.id)}">Copy</button></td>`
+    + `<td>${t.price !== '' ? '$' + esc(t.price) : ''}</td><td>${t.minutes ? esc(t.minutes) + ' min' : ''}</td>`
+    + `<td>${t.active ? (t.private ? 'Private' : 'Public') : 'Inactive'}</td>`
+    + `<td><a href="${esc(t.link)}" target="_blank" rel="noopener noreferrer">Open booking page</a></td></tr>`).join('');
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Acuity appointment types</title>
+<style>body{font:16px/1.4 system-ui,sans-serif;margin:0;padding:24px;color:#1d1d1f}h1{font-size:24px;margin:0 0 6px}p{margin:0 0 14px;color:#555}
+input{font:inherit;padding:10px 12px;width:min(520px,100%);border:1px solid #bbb;border-radius:8px}table{border-collapse:collapse;width:100%;margin-top:14px}
+td,th{text-align:left;padding:10px 8px;border-bottom:1px solid #e5e5e5;vertical-align:top}th{font-size:13px;text-transform:uppercase;color:#666}
+.sub{font-size:13px;color:#666;margin-top:2px}.tag{background:#fff2cc;padding:1px 6px;border-radius:4px;color:#6b5200}tr.staff b{color:#555}
+code{font-size:15px}button{font:inherit;font-size:13px;padding:3px 8px;border:1px solid #bbb;border-radius:6px;background:#fff;cursor:pointer}a{color:#0b57d0}</style>
+<h1>Acuity appointment types</h1><p>${types.length} types, straight from Acuity, private ones included. Highlighted ones book one person directly, for office use.</p>
+<form method="get"><input type="hidden" name="key" value=""><input name="q" value="${esc(q)}" placeholder="Search by name, category or ID" autofocus></form>
+<table><thead><tr><th>Type</th><th>ID</th><th>Price</th><th>Length</th><th>Shown</th><th>Check it</th></tr></thead><tbody>${rows}</tbody></table>
+<script>
+const k=new URLSearchParams(location.search).get('key')||'';document.querySelector('input[name=key]').value=k;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)})});
+</script></html>`;
+}
+
+// the office key, from the address (?key=) or the x-admin-key header the office pages send
+function isAdminReq(req, url) {
+  const k = String(req.headers['x-admin-key'] || url.searchParams.get('key') || '');
+  return Boolean(CFG.adminKey) && k.length === CFG.adminKey.length && crypto.timingSafeEqual(Buffer.from(k), Buffer.from(CFG.adminKey));
+}
 function isAdmin(url) {
   const k = url.searchParams.get('key') || '';
   return Boolean(CFG.adminKey) && k.length === CFG.adminKey.length && crypto.timingSafeEqual(Buffer.from(k), Buffer.from(CFG.adminKey));

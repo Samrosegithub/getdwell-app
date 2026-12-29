@@ -7,6 +7,6 @@
   "engines": { "node": ">=18.17" },
   "scripts": {
     "start": "node server.js",
-    "test": "node test/run-tests.mjs && node test/marketplace-tests.mjs && node test/apply-review-tests.mjs"
+    "test": "node test/run-tests.mjs && node test/marketplace-tests.mjs && node test/apply-review-tests.mjs && node test/manual-tests.mjs"
   }
 }

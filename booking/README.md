@@ -153,3 +153,33 @@ This runs the real server against stand-in Acuity and Jobber servers. It covers:
 - A returning customer gets the new address added as another property, even if it's the same house.
 - To also copy answers into Acuity intake-form questions, set `ACUITY_FIELD_MAP`. See `.env.example`.
 - Keys are only read from environment settings and never reach the browser.
+
+
+## Scheduling tool: manual booking (office only)
+
+`/admin/schedule?key=YOUR_ADMIN_KEY` books a specific person directly, without Acuity's automatic assignment.
+The key leaves the address bar as soon as the page opens and is kept only for that browser tab.
+
+- **Book someone**: pick the person, the visit, a day and an open time, then the client. With the office override,
+  a time that isn't open can be booked on that person's calendar (Acuity books it as the office: `admin=true`).
+  The job address, notes and who booked it go into the Acuity appointment notes.
+- **All appointment types**: every active Acuity type, sorted by use, with its ID and a link to its booking page:
+  - *Manual booking*: books one person directly (Acuity categories "By Trade Partner" / "By Equipment Needed",
+    ScheduleV-style tools, estimator codes) and is not on getdwell.com.
+  - *Customers book it*: used by getdwell.com or the new booking site.
+  - *Not used anywhere*: candidates to remove from Acuity after the services review. Nothing is deleted here.
+- The database is `config/manual-booking.json` (built from Acuity's type list, read 2026-12-28). With
+  `ACUITY_USER_ID` and `ACUITY_API_KEY` set, the page reads Acuity live: each type's calendars (a type with one
+  calendar books one person), calendar names, open days and times, and any types made since.
+
+`/admin/acuity-types?key=YOUR_ADMIN_KEY` (or `.json`) lists every Acuity type straight from the API, private ones
+included, with IDs and booking-page links, for looking up an ID during the review.
+
+## Matching Acuity types (2026-12-28)
+
+All 118 active Acuity types now have their IDs (read one by one from Acuity's direct-link picker, checked against
+the name shown; the 3 inactive grab bar types have none). Linked in the master list: Roof Drone Video & Assessment
+(34596234), Attic Assessment (one type per area; none over 40 min), Handyman over 40 min (TF 64462217) and both
+fence services (13507991). The review page suggests the other matches first and never suggests staff tools.
+Zip codes not on any area list follow the Greater than 40 min rules (company policy on getdwell.com). If only one
+area of a service books online, the whole service uses the contact form.

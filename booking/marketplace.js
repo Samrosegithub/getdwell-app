@@ -83,19 +83,24 @@ export function createMarketplace({ HERE, env, acuity, json, send, readBody, cle
     const k = KINDS[kind];
     if (!k) return { status: 400, code: 'bad_kind', error: 'Unknown service.' };
     if (!/^\d{5}$/.test(zip || '')) return { status: 400, code: 'bad_zip', error: 'Please enter a 5-digit zip code.' };
-    const area = areaOf(zip);
-    if (!area) return { status: 404, code: 'out_of_area', error: 'We don’t serve that zip code yet.' };
+    // company policy (same as getdwell.com): a zip that isn't on any list follows the Greater than 40 min territory's rules
+    const listed = areaOf(zip), area = listed || 'gt40', fallback = !listed;
     const o = OVERRIDE[kind];
     let typeId = o ? (typeof o === 'object' ? o[area] : o) : null;
     const anyType = Boolean(o || k.type || Object.values(k.types || {}).some(Boolean));
     if (!anyType) return { status: 404, code: 'not_online', error: 'This service is booked by request for now.' };
+    // only one territory with a type while the others use the contact form: the whole service uses the contact form
+    const offered = k.areas || Object.keys(MASTER.areas);
+    const typedIn = offered.filter((a) => !(k.contactAreas || []).includes(a) && ((o ? (typeof o === 'object' ? o[a] : o) : null) || (k.types ? k.types[a] : k.type)));
+    if (offered.length > 1 && typedIn.length === 1) return { status: 404, code: 'not_online', error: 'This service is booked through our contact form.' };
     if (!typeId) {
       if (k.areas && !k.areas.includes(area)) return { status: 404, code: 'not_offered', error: 'This service isn’t booked online in your area yet.' };
+      if ((k.contactAreas || []).includes(area)) return { status: 404, code: 'not_offered', error: 'In your area this service is booked through our contact form.' };
       typeId = k.types ? k.types[area] : k.type;
     }
     if (!typeId) return { status: 404, code: 'not_offered', error: 'This service isn’t booked online in your area yet.' };
     const type = MASTER.types[String(typeId)] || { name: k.label, price: '0', forms: [] };
-    return { typeId: Number(typeId), type, area, areaLabel: MASTER.areas[area].label, label: k.label };
+    return { typeId: Number(typeId), type, area, areaLabel: MASTER.areas[area].label, label: k.label, ...(fallback ? { fallback: true } : {}) };
   }
   const needsCard = (r) => Number(r.type.price) > 0;
 

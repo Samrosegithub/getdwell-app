@@ -2,7 +2,7 @@
 //
 //   node tools/apply-review.mjs <edits.json> [--write]
 //
-// edits.json is what the review page saved: { "s08": { name, how, price, priceChi, areas, ids, typeName, desc, included, excluded, verdict, note, tasks }, ... }
+// edits.json is what the review page saved: { "s08": { name, how, price, priceChi, areas, ids, typeName, typeInfo, desc, included, excluded, contactAreas, verdict, note, tasks }, ... }
 // Without --write it prints what would change. With --write it saves config/services.json and
 // config/sheet-rows.json (the services sheet's rows, Category to Description, in sheet order) for the sheet update.
 // A description edited in the review replaces the Acuity description on the booking site (not in Acuity itself).
@@ -41,7 +41,7 @@ export function applyReview(master, edits) {
     const changes = [];
     if (e.name !== undefined && e.name.trim() && e.name !== s.service) { changes.push(`name: ${s.service} -> ${e.name}`); s.service = e.name.trim(); if (s.kind && s.kind.startsWith('k_') && M.kinds[s.kind]) M.kinds[s.kind].label = s.service; }
     if (e.how !== undefined && e.how !== s.booksBy) { changes.push(`books by: ${s.booksBy} -> ${e.how}`); s.booksBy = e.how; }
-    const touchesKind = (e.ids && Object.keys(e.ids).length) || e.areas !== undefined || (e.price !== undefined && e.price !== s.price) || (e.priceChi !== undefined && e.priceChi !== s.priceChi);
+    const touchesKind = (e.ids && Object.keys(e.ids).length) || e.areas !== undefined || (e.price !== undefined && e.price !== s.price) || (e.priceChi !== undefined && e.priceChi !== s.priceChi) || (e.contactAreas !== undefined && JSON.stringify(e.contactAreas || []) !== JSON.stringify(s.contactAreas || []));
     if (s.booksBy === 'book' && (touchesKind || !s.kind)) {
       const before = s.kind;
       const k = (before && users(before).length > 1 && mainOf(before) !== s) || !before ? ownKind(s) : M.kinds[before];
@@ -51,6 +51,12 @@ export function applyReview(master, edits) {
         if ('all' in clean) { k.type = clean.all ? Number(clean.all) : null; delete k.types; }
         else { k.types = Object.fromEntries(AREAS.map((a) => [a, clean[a] ? Number(clean[a]) : (k.types && k.types[a]) || null])); delete k.type; }
         changes.push(`Acuity type: ${JSON.stringify(k.types || k.type)}`);
+        // a type picked from the review's list comes with its Acuity name, price, length and description
+        for (const [id, info] of Object.entries(e.typeInfo || {})) {
+          if (M.types[String(id)] || !Object.values(clean).includes(String(id))) continue;
+          M.types[String(id)] = { name: info.name, minutes: Number(info.minutes) || 60, price: String(info.price ?? '0'), forms: [], ...(info.description ? { description: info.description } : {}), fromReview: true };
+          changes.push(`new Acuity type ${id}: ${info.name}`);
+        }
         if (e.typeName && k.type && !M.types[String(k.type)]) M.types[String(k.type)] = { name: e.typeName, minutes: 60, price: '0', forms: [], fromReview: true };
       }
       if (e.areas !== undefined) {
@@ -58,8 +64,17 @@ export function applyReview(master, edits) {
         if (a.length === AREAS.length) delete k.areas; else k.areas = a;
         changes.push(`areas: ${a.length === AREAS.length ? 'all 5' : a.join(', ') || 'none'}`);
       }
+      if (e.contactAreas !== undefined) { const cf = AREAS.filter((x) => (e.contactAreas || []).includes(x)); if (cf.length) k.contactAreas = cf; else delete k.contactAreas; }
     }
     if (e.areas !== undefined) { const a = AREAS.filter((x) => e.areas.includes(x)); s.zips = a.length === AREAS.length ? 'all' : a.length ? a : null; }
+    // areas decided as contact form (no Acuity type there on purpose)
+    if (e.contactAreas !== undefined) {
+      const cf = AREAS.filter((x) => (e.contactAreas || []).includes(x));
+      if (JSON.stringify(cf) !== JSON.stringify(s.contactAreas || [])) {
+        changes.push(`contact form in: ${cf.length ? cf.join(', ') : 'none'}`);
+        if (cf.length) s.contactAreas = cf; else delete s.contactAreas;
+      }
+    }
     if (e.price !== undefined && e.price !== s.price) { changes.push(`price: ${s.price || '(none)'} -> ${e.price || '(none)'}`); s.price = e.price; }
     if (e.priceChi !== undefined && e.priceChi !== s.priceChi) { changes.push(`Chicagoland price: ${s.priceChi || '(none)'} -> ${e.priceChi || '(none)'}`); s.priceChi = e.priceChi; }
     if (e.desc !== undefined && e.desc !== (s.desc || '')) { changes.push('description: ' + (e.desc ? 'changed' : 'back to the Acuity description')); if (e.desc) s.desc = e.desc; else delete s.desc; }
@@ -114,8 +129,9 @@ export function sheetRows(M, edits = {}, oldRows = []) {
     const zips = s.zips === 'all' ? `All 5 areas (${total} zips)` : Array.isArray(s.zips) ? s.zips.map((a) => AL[a]).join(', ') : s.zips ? `${AL[s.zips]} only (${M.areas[s.zips].zips.length} zips)` : null;
     const e = edits[s.id] || {};
     const todo = (e.tasks || []).filter(t => (t.t || '').trim() && !t.done).map(t => `To do: ${t.t.trim()}${t.who || t.due ? ' (' + [t.who, t.due].filter(Boolean).join(', ') + ')' : ''}.`).join(' ');
+    const cfa = (s.contactAreas || []).length ? `Contact form in ${s.contactAreas.map((a) => (M.areas[a] || {}).label || a).join(', ')} (decided in review).` : '';
     const inc = [(s.included || []).length ? `Included: ${s.included.join('; ')}.` : '', (s.excluded || []).length ? `Not included: ${s.excluded.join('; ')}.` : ''].filter(Boolean).join(' ');
-    const review = [e.verdict ? `Review: ${e.verdict[0].toUpperCase() + e.verdict.slice(1)}.` : '', e.note || '', todo, inc].filter(Boolean).join(' ');
+    const review = [e.verdict ? `Review: ${e.verdict[0].toUpperCase() + e.verdict.slice(1)}.` : '', e.note || '', todo, cfa, inc].filter(Boolean).join(' ');
     let notes = old[7] || null;
     if (review) notes = notes && !notes.includes(review) ? `${notes} | ${review}` : review;
     return [s.category, s.service, s.booksBy === 'book' ? 'Book online' : 'Contact form', d, id, zips, old[6] || null, notes, (s.booksBy === 'book' && descOf(M, s)) || s.desc || null];

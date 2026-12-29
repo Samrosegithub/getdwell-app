@@ -22,7 +22,7 @@ const acuity = http.createServer(async (req, res) => {
   acuityCalls.push(call);
   const send = (s, o) => { res.writeHead(s, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(o)); };
   if (req.headers.authorization !== 'Basic ' + Buffer.from('111:secret').toString('base64')) return send(401, { message: 'Unauthorized' });
-  if (url.pathname === '/api/v1/appointment-types') return send(200, [{ id: 47065648, name: 'Professional Craftsperson - 2 hours (TN)', price: '349.00', duration: 120, description: 'Fresh from Acuity: two-hour minimum.', formIDs: [1149236] }, { id: 99999, name: 'Unused type', price: '1.00', duration: 30, description: 'x' }]);
+  if (url.pathname === '/api/v1/appointment-types') return send(200, [{ id: 47065648, name: 'Professional Craftsperson - 2 hours (TN)', price: '349.00', duration: 120, description: 'Fresh from Acuity: two-hour minimum.', formIDs: [1149236] }, { id: 99999, name: 'Unused type', price: '1.00', duration: 30, description: 'x' }, { id: 73352782, name: 'Professional Carpenter -2 hour minimum (R)', price: '349.00', duration: 120, category: 'Schedule a Carpenter (By Trade Partner)', private: true, description: '<b>Staff</b> & co' }]);
   if (url.pathname === '/api/v1/availability/dates') return send(200, [{ date: '2026-12-22' }, { date: '2026-12-23' }]);
   if (url.pathname === '/api/v1/availability/times') return send(200, [{ time: '2026-12-22T08:00:00-0600', slotsAvailable: 1 }, { time: '2026-12-22T10:00:00-0600', slotsAvailable: 1 }]);
   if (url.pathname === '/api/v1/appointments' && req.method === 'POST') {
@@ -90,7 +90,7 @@ const port = 18000 + Math.floor(Math.random() * 1000);
 const child = spawn(process.execPath, [path.join(HERE, '..', 'server.js')], { env: { ...process.env, PORT: String(port),
   ACUITY_BASE_URL: `http://127.0.0.1:${aPort}/api/v1`, ACUITY_USER_ID: '111', ACUITY_API_KEY: 'secret',
   STRIPE_BASE_URL: `http://127.0.0.1:${sPort}`, STRIPE_SECRET_KEY: 'sk_test_123', STRIPE_PUBLISHABLE_KEY: 'pk_test_abc',
-  JOBBER_BASE_URL: `http://127.0.0.1:${jPort}`, JOBBER_CLIENT_ID: 'jid', JOBBER_CLIENT_SECRET: 'jsec', JOBBER_REFRESH_TOKEN: 'jrt1', DATA_DIR: dataDir,
+  JOBBER_BASE_URL: `http://127.0.0.1:${jPort}`, JOBBER_CLIENT_ID: 'jid', JOBBER_CLIENT_SECRET: 'jsec', JOBBER_REFRESH_TOKEN: 'jrt1', DATA_DIR: dataDir, ADMIN_KEY: 'office-test-key',
 }, stdio: ['ignore', 'pipe', 'pipe'] });
 let out = ''; child.stdout.on('data', (d) => { out += d; }); child.stderr.on('data', (d) => { out += d; });
 await new Promise((r) => { const t = setInterval(() => { if (out.includes('Booking server on port')) { clearInterval(t); r(); } }, 50); });
@@ -132,7 +132,7 @@ try {
     const typeFor = async (kind, zip) => { const r = await get(`/api/mkt/times?kind=${kind}&zip=${zip}&date=2026-12-22`); return r.body.code || acuityCalls.at(-1).query.appointmentTypeID; };
     // Northshore, Chicagoland, Less than 20 min, 20-40 min, Greater than 40 min
     assert.deepEqual([await typeFor('handy', '60091'), await typeFor('handy', '60657'), await typeFor('handy', '60025'), await typeFor('handy', '60062'), await typeFor('handy', '60010')],
-      ['47065648', '47065690', '49406610', '49406417', 'not_offered']);
+      ['47065648', '47065690', '49406610', '49406417', '64462217']);
     assert.deepEqual([await typeFor('carp', '60201'), await typeFor('carp', '60302'), await typeFor('carp', '60077'), await typeFor('carp', '60004'), await typeFor('carp', '60067')],
       ['6104291', '47065521', '49406395', '47065581', 'not_offered']);
     assert.deepEqual([await typeFor('chore', '60093'), await typeFor('chore', '60618'), await typeFor('chore', '60053'), await typeFor('chore', '60089'), await typeFor('chore', '60014')],
@@ -142,12 +142,17 @@ try {
     assert.equal(await typeFor('mail', '60010'), '40528316'); assert.equal(await typeFor('mailnew', '60010'), '62522379');
     assert.equal(await typeFor('base', '60091'), '37636284'); assert.equal(await typeFor('wha', '60623'), '85083215');
   });
-  await check('zips outside the areas, area gaps and services with no type yet are refused clearly', async () => {
-    assert.equal((await get('/api/mkt/dates?kind=handy&zip=53140&month=2026-12')).body.code, 'out_of_area');
-    assert.equal((await get('/api/mkt/dates?kind=handy&zip=60002&month=2026-12')).body.code, 'out_of_area'); // not in the 5 areas
+  await check('zips not on any list follow the Greater than 40 min rules; area gaps and services with no type yet are refused clearly', async () => {
+    const typeFor = async (kind, zip) => { const r = await get(`/api/mkt/times?kind=${kind}&zip=${zip}&date=2026-12-22`); return r.body.code || acuityCalls.at(-1).query.appointmentTypeID; };
+    assert.equal(await typeFor('handy', '53140'), '64462217'); // falls back to Greater than 40 min: the TF handyperson type
+    assert.equal((await get('/api/mkt/dates?kind=carp&zip=53140&month=2026-12')).body.code, 'not_offered'); // no carpenter type there
+    assert.equal(await typeFor('chore', '60002'), '58800997'); // not in the 5 areas: the Greater than 40 min chore type, as on getdwell.com
+    assert.equal(await typeFor('elec', '53140'), '47065734');
     assert.equal((await get('/api/mkt/dates?kind=base&zip=60614&month=2026-12')).body.code, 'not_offered'); // Northshore only
-    assert.equal((await get('/api/mkt/dates?kind=handy&zip=60010&month=2026-12')).body.code, 'not_offered'); // no type for Greater than 40 min yet
-    for (const k of ['plumb', 'press', 'winwash', 'drone', 'atticA', 'doors', 'duct', 'fence'])
+    assert.equal(await typeFor('handy', '60010'), '64462217'); // Greater than 40 min handyman, linked 2026-12-28
+    assert.equal(await typeFor('drone', '60091'), '34596234'); assert.equal(await typeFor('fence', '60614'), '13507991');
+    assert.equal(await typeFor('atticA', '60091'), '34596479'); assert.equal((await get('/api/mkt/dates?kind=atticA&zip=60010&month=2026-12')).body.code, 'not_offered'); // no attic type over 40 min
+    for (const k of ['plumb', 'press', 'winwash', 'doors', 'duct'])
       assert.equal((await get(`/api/mkt/dates?kind=${k}&zip=60091&month=2026-12`)).body.code, 'not_online', k);
     assert.equal((await get('/api/mkt/dates?kind=nope&zip=60091&month=2026-12')).body.code, 'bad_kind');
   });
@@ -230,6 +235,21 @@ try {
     assert.equal(r.status, 503); assert.match((await r.json()).message, /847-922-3418/);
     const page = await (await fetch(`http://127.0.0.1:${p2}/marketplace/`)).text(); assert.ok(page.includes('window.DWELL_STRIPE_PK=""'));
     c2.kill();
+  });
+  await check('office lookup lists every Acuity type with its ID and booking link, behind the admin key', async () => {
+    assert.equal((await fetch(base + '/admin/acuity-types.json')).status, 403);
+    assert.equal((await fetch(base + '/admin/acuity-types.json?key=wrong-key-xxxxx')).status, 403);
+    const r = await fetch(base + '/admin/acuity-types.json?key=office-test-key');
+    assert.equal(r.status, 200); assert.equal(r.headers.get('referrer-policy'), 'no-referrer');
+    const d = await r.json(); assert.equal(d.count, 3);
+    const staff = d.types.find((t) => t.id === 73352782);
+    assert.equal(staff.private, true); assert.match(staff.staff, /trade partner/i);
+    assert.equal(staff.link, 'https://app.acuityscheduling.com/schedule.php?owner=15437659&appointmentType=73352782');
+    assert.equal(d.types.find((t) => t.id === 47065648).staff, '');
+    const q = await (await fetch(base + '/admin/acuity-types.json?key=office-test-key&q=carpenter%20(r)')).json(); assert.equal(q.count, 1);
+    const page = await (await fetch(base + '/admin/acuity-types?key=office-test-key')).text();
+    assert.ok(page.includes('appointmentType=73352782') && page.includes('Books one trade partner directly'));
+    assert.ok(!page.includes('office-test-key'), 'the key is not written into the page');
   });
   console.log(`\n${pass} marketplace checks passed`);
 } catch (e) {
